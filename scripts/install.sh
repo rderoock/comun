@@ -1,0 +1,186 @@
+#!/usr/bin/env bash
+# Build the engines, download the models and set up Común. Run once, online.
+#
+#   scripts/install.sh                  whisper.cpp, llama.cpp, Qwen3 4B, Común
+#   scripts/install.sh --mixtec         also Omnilingual ASR (CPU PyTorch)
+#     --omni-model=omniASR_CTC_1B       a larger speech model; test which one hears the language better
+#   scripts/install.sh --better-speech  whisper large-v3-turbo instead of small
+#   scripts/install.sh --container      use distrobox even on Ubuntu/Debian
+#
+# On Fedora (any edition) it creates a distrobox container "comun" (Ubuntu 24.04) and
+# re-runs itself inside. Engines and models go to $COMUN_HOME (default ~/comun-engines).
+
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+COMUN_HOME="${COMUN_HOME:-$HOME/comun-engines}"
+WHISPER_TAG="v1.9.6"
+WHISPER_COMMIT="96ec4d9823e9d0211944172da35f9f29134af990"
+LLAMA_TAG="b13133"
+LLAMA_COMMIT="6a7b0a01df6f28d5784e9dfcc6c2cadac60a0839"
+# PyPI has only Omnilingual 0.1.0, without the more accurate v2 models.
+OMNI_SOURCE="https://github.com/facebookresearch/omnilingual-asr/archive/81f51e224ce9e74b02cc2a3eaf21b2d91d743455.tar.gz"
+JOBS="$(nproc 2>/dev/null || echo 4)"
+
+MIXTEC=0
+SPEECH="whisper-small"
+SYSTEM=1
+MODELS=1
+OMNI_MODEL="omniASR_CTC_300M"
+CONTAINER=0
+
+for arg in "$@"; do
+  case "$arg" in
+    --mixtec) MIXTEC=1 ;;
+    --better-speech) SPEECH="whisper-turbo" ;;
+    --skip-system) SYSTEM=0 ;;
+    --no-models) MODELS=0 ;;
+    --container) CONTAINER=1 ;;
+    --omni-model=*) OMNI_MODEL="${arg#*=}" ;;
+    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    *) echo "Unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
+
+say() { printf '\n== %s\n' "$*"; }
+die() { printf '\n!! %s\n' "$*" >&2; exit 1; }
+
+in_container() { [ -f /run/.containerenv ] || [ -f /.dockerenv ] || [ -n "${CONTAINER_ID:-}" ]; }
+
+# Non-apt hosts (Fedora etc.): build in a distrobox container.
+if ! in_container && { [ "$CONTAINER" = 1 ] || [ -f /run/ostree-booted ] || ! command -v apt-get >/dev/null; }; then
+  if ! command -v distrobox >/dev/null; then
+    if command -v dnf >/dev/null && [ ! -f /run/ostree-booted ]; then
+      say "Installing distrobox"
+      sudo dnf install -y distrobox
+    else
+      die "distrobox is missing. On Fedora Atomic: rpm-ostree install distrobox, restart, and run this again."
+    fi
+  fi
+  if ! distrobox list --no-color 2>/dev/null | awk -F'|' 'NR>1 {gsub(/ /,"",$2); print $2}' | grep -qx comun; then
+    say "Making the 'comun' container (Ubuntu 24.04)"
+    distrobox create --yes --name comun --image ubuntu:24.04
+  fi
+  say "Continuing inside the container"
+  exec distrobox enter comun -- "$HERE/scripts/install.sh" "$@"
+fi
+
+SUDO=""
+[ "$(id -u)" -ne 0 ] && SUDO="sudo"
+
+if [ "$SYSTEM" = 1 ] && command -v apt-get >/dev/null; then
+  NEED=(build-essential cmake git python3-venv python3-pip pulseaudio-utils ffmpeg curl ca-certificates)
+  [ "$MIXTEC" = 1 ] && NEED+=(libsndfile1)
+  MISSING=()
+  for pkg in "${NEED[@]}"; do dpkg -s "$pkg" >/dev/null 2>&1 || MISSING+=("$pkg"); done
+  if [ "${#MISSING[@]}" -gt 0 ]; then
+    say "Installing system packages: ${MISSING[*]}"
+    $SUDO apt-get update
+    $SUDO apt-get install -y "${MISSING[@]}"
+  fi
+fi
+
+for tool in git cmake c++ curl python3 sha256sum; do
+  command -v "$tool" >/dev/null || die "$tool is missing. Install it, or run without --skip-system."
+done
+
+mkdir -p "$COMUN_HOME/bin" "$COMUN_HOME/models" "$COMUN_HOME/src"
+
+# Build a pinned release.
+build() {
+  local name="$1" repo="$2" tag="$3" commit="$4" target="$5"; shift 5
+  local src="$COMUN_HOME/src/$name"
+  if [ -x "$COMUN_HOME/bin/$target" ] && [ -f "$src/.comun-tag" ] && [ "$(cat "$src/.comun-tag")" = "$tag" ]; then
+    echo "$target $tag is already built."
+    return
+  fi
+  say "Building $target ($name $tag). This takes a few minutes."
+  rm -rf "$src"
+  git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$tag" "$repo" "$src"
+  # Tags can be moved; the commit cannot.
+  [ "$(git -C "$src" rev-parse HEAD)" = "$commit" ] || die "$name $tag is not the expected commit $commit."
+  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF "$@" >/dev/null
+  cmake --build "$src/build" --target "$target" -j "$JOBS"
+  install -m 755 "$src/build/bin/$target" "$COMUN_HOME/bin/$target"
+  echo "$tag" > "$src/.comun-tag"
+}
+
+build whisper.cpp https://github.com/ggml-org/whisper.cpp "$WHISPER_TAG" "$WHISPER_COMMIT" whisper-server \
+  -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON
+# No bundled web UI (it would be downloaded at build time).
+build llama.cpp https://github.com/ggml-org/llama.cpp "$LLAMA_TAG" "$LLAMA_COMMIT" llama-server \
+  -DLLAMA_BUILD_TESTS=OFF -DLLAMA_CURL=OFF -DLLAMA_USE_PREBUILT_UI=OFF
+
+# Download a model and verify its SHA-256.
+fetch() {
+  local want="$1" name file url sum
+  read -r name file url sum < <(grep -E "^$want[[:space:]]" "$HERE/scripts/models.txt")
+  [ -n "${file:-}" ] || die "No model called $want in scripts/models.txt"
+  local dest="$COMUN_HOME/models/$file"
+  if [ ! -f "$dest" ]; then
+    say "Downloading $file"
+    curl --proto '=https' --tlsv1.2 -fL --retry 3 -C - -o "$dest.part" "$url"
+    mv "$dest.part" "$dest"
+  fi
+  local got
+  got="$(sha256sum "$dest" | cut -d' ' -f1)"
+  if [ "$sum" != "-" ] && [ "$got" != "$sum" ]; then
+    rm -f "$dest"
+    die "$file does not match its pinned fingerprint. It was deleted; run the installer again. If it fails twice, do not use this copy."
+  fi
+  grep -q "  $file\$" "$COMUN_HOME/models/SHA256SUMS" 2>/dev/null || echo "$got  $file" >> "$COMUN_HOME/models/SHA256SUMS"
+  echo "$file  sha256 $got"
+}
+
+if [ "$MODELS" = 1 ]; then
+  fetch "$SPEECH"
+  fetch qwen3-4b
+fi
+
+say "Setting up Sala Común"
+cd "$HERE"
+[ -x .venv/bin/python ] || python3 -m venv .venv
+PY="$HERE/.venv/bin/python"
+"$PY" -m pip install --quiet --upgrade pip
+"$PY" -m pip install --quiet -r requirements.txt
+
+if [ "$MIXTEC" = 1 ]; then
+  # fairseq2n 0.6 needs Python 3.10-3.12 and torch 2.8.0. Install the CPU wheel first so pip
+  # doesn't pull the CUDA build.
+  "$PY" -c 'import sys; sys.exit(0 if (3, 10) <= sys.version_info[:2] <= (3, 12) else 1)' ||
+    die "Omnilingual needs Python 3.10 to 3.12 (Ubuntu 24.04 has 3.12). This Python is $("$PY" -V)."
+  say "Installing Omnilingual ASR (CPU PyTorch 2.8.0, about 1 GB)"
+  "$PY" -m pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+  # PyPI's fairseq2n is built against CUDA torch; use Meta's CPU build.
+  "$PY" -m pip install --quiet "fairseq2n==0.6.*" --no-deps --index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu
+  # fairseq2 needs numpy<2; pyarrow>=21 needs numpy>=2.
+  "$PY" -m pip install --quiet "omnilingual-asr @ $OMNI_SOURCE" "pyarrow>=20,<21"
+  say "Downloading the $OMNI_MODEL speech model from Meta"
+  "$PY" -m comun.omni_server --preload --model "$OMNI_MODEL"
+fi
+
+WHISPER_FILE="$(awk -v n="$SPEECH" '$1==n {print $2}' "$HERE/scripts/models.txt")"
+"$PY" - "$COMUN_HOME" "$WHISPER_FILE" "$MIXTEC" "$OMNI_MODEL" <<'EOF'
+import json, sys
+from pathlib import Path
+home, whisper_file, mixtec, omni_model = sys.argv[1:]
+engines = {
+    "whisper_server": "bin/whisper-server",
+    "whisper_model": f"models/{whisper_file}",
+    "llama_server": "bin/llama-server",
+    "llm_model": "models/Qwen3-4B-Q4_K_M.gguf",
+    "no_think": True,
+    "omni": mixtec == "1",
+    "omni_model": omni_model,
+}
+(Path(home) / "engines.json").write_text(json.dumps(engines, indent=2) + "\n")
+EOF
+
+say "Done"
+echo "Everything is in $COMUN_HOME. From here on no internet is needed."
+echo
+echo "Try it with no models:    .venv/bin/python -m comun up --mock"
+echo "Start a meeting:           .venv/bin/python -m comun up --charter charter.md"
+if [ -f /run/.containerenv ]; then
+  echo "(Run these inside the container: distrobox enter comun)"
+fi

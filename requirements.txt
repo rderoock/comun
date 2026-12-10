@@ -1,0 +1,7 @@
+# Tested versions. Update together and rerun the tests.
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+httpx==0.29.0
+pyyaml==6.0.4
+cryptography==51.0.1
+python-multipart==0.0.34   # the Omnilingual speech server

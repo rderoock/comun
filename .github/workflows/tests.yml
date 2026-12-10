@@ -1,0 +1,103 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      real_models:
+        description: "Install the real models and run a meeting through them"
+        type: boolean
+        default: true
+      mixtec:
+        description: "Score the Omnilingual speech model on Mixtec and Triqui recordings"
+        type: boolean
+        default: true
+      languages:
+        description: "Languages to score (codes from Meta's corpus)"
+        default: "jmx_Latn vmc_Latn trq_Latn"
+      omni_model:
+        description: "Omnilingual model"
+        default: "omniASR_CTC_300M"
+
+permissions:
+  contents: read
+
+jobs:
+  stand-in-models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20   # apt mirrors sometimes hang
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests/
+
+  real-models:
+    # Manual: install as on a laptop, caption a Spanish recording, draft minutes.
+    if: github.event_name == 'workflow_dispatch' && inputs.real_models
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Install (scripts/install.sh, the same as on a laptop)
+        run: scripts/install.sh
+      - name: Make a Spanish test recording
+        run: |
+          sudo apt-get install -y espeak-ng
+          espeak-ng -v es-419 -s 140 -w /tmp/voz.wav \
+            "Buenas tardes a todos. Gracias por venir a la reunión de padres. Primero, la escuela mandó un aviso nuevo sobre el transporte, pero llegó solo en inglés. Propongo que pidamos el aviso en español. Doña Rosa se ofrece a explicarlo en la próxima reunión. ¿Están de acuerdo? Muy bien, queda acordado."
+          ffmpeg -loglevel error -i /tmp/voz.wav -ar 16000 -ac 1 /tmp/reunion.wav
+      - name: Run a meeting through the real models
+        run: |
+          export COMUN_HOME=$HOME/comun-engines
+          .venv/bin/python scripts/smoke.py /tmp/reunion.wav | tee smoke.txt
+      - name: Model fingerprints
+        run: cat $HOME/comun-engines/models/SHA256SUMS | tee -a smoke.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: real-model-run
+          path: smoke.txt
+
+  mixtec:
+    # Manual: score Omnilingual on held-out clips from Meta's corpus.
+    if: github.event_name == 'workflow_dispatch' && inputs.mixtec
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - name: Free disk space for the larger models
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1
+      - name: Install Omnilingual (CPU PyTorch 2.8.0)
+        run: |
+          pip install -r requirements.txt
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "fairseq2n==0.6.*" --no-deps --index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu
+          pip install "omnilingual-asr @ https://github.com/facebookresearch/omnilingual-asr/archive/81f51e224ce9e74b02cc2a3eaf21b2d91d743455.tar.gz" "pyarrow>=20,<21" "datasets~=3.6.0"
+      - run: python -m comun.omni_server --preload --model ${{ inputs.omni_model }}
+      - name: Score each language
+        run: |
+          for lang in ${{ inputs.languages }}; do
+            python scripts/corpus_clips.py $lang clips/$lang --count 20 --max-seconds 39
+            rm -rf ~/.cache/huggingface/datasets ~/.cache/huggingface/hub/datasets--*
+            python -m comun.omni_server --lang $lang --model ${{ inputs.omni_model }} --port 8082 &
+            server=$!
+            for i in $(seq 1 150); do curl -sf http://127.0.0.1:8082/ >/dev/null && break; sleep 2; done
+            echo "== $lang (${{ inputs.omni_model }})" | tee -a mixtec.txt
+            python -m comun.langtest clips/$lang --url http://127.0.0.1:8082 --language $lang | tee -a mixtec.txt
+            cp clips/$lang/results.csv results-$lang.csv || true
+            kill $server; wait $server || true
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: mixtec-run
+          path: |
+            mixtec.txt
+            results-*.csv

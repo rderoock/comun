@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e1430">
+  <title>Sala Común</title>
+  <link rel="preload" href="/static/atkinson-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="group">Sala Común</h1>
+      <p class="sub">Esta computadora es del grupo. Nada sale de este cuarto.
+        <span class="en">This computer belongs to the group. Nothing leaves this room.</span></p>
+    </div>
+    <span id="status" class="status"></span>
+  </header>
+
+  <section id="locked" class="panel hidden">
+    <p class="no">Bloqueado. Nada de la reunión queda en la memoria. Para volver a usarlo, reinicien el programa en la computadora.</p>
+    <p class="en">Locked. Nothing from the meeting remains in memory. To use it again, restart the program on the computer.</p>
+  </section>
+
+  <section id="join" class="panel hidden">
+    <h2>Código para entrar <span class="en">/ Join code</span></h2>
+    <p>Escribe el código que se ve en la sala. <span class="en">Type the code shown in the room.</span></p>
+    <form id="join-form" class="row">
+      <input id="join-input" inputmode="numeric" autocomplete="off" maxlength="7" aria-label="Código / Code">
+      <button type="submit">Entrar <span class="en">/ Join</span></button>
+    </form>
+    <p id="join-msg" class="small"></p>
+  </section>
+
+  <section id="screen-code" class="hidden">
+    <p>Código para entrar <span class="en">/ Join code</span></p>
+    <p id="screen-code-value" class="big-code"></p>
+    <p id="screen-fp" class="small"></p>
+  </section>
+
+  <details id="charter" open>
+    <summary><h2>Reglas del grupo <span class="en">/ The group's rules</span></h2></summary>
+    <ul id="rules"></ul>
+    <p class="small">Versión <span id="version"></span>.
+      <a id="charter-link" href="/charter" target="_blank" rel="noopener">Ver la carta completa <span class="en">/ Read the full charter</span></a></p>
+  </details>
+
+  <section id="amendment" class="panel hidden">
+    <h2>Propuesta para cambiar las reglas <span class="en">/ Proposal to change the rules</span></h2>
+    <ul id="amend-diff" class="diff"></ul>
+    <div id="amend-vote" class="buttons vote">
+      <button data-vote="support">Apoyo <span class="en">Support</span></button>
+      <button data-vote="stand_aside">Me hago a un lado <span class="en">Stand aside</span></button>
+      <button data-vote="block">Bloqueo <span class="en">Block</span></button>
+    </div>
+    <p id="amend-tally" class="tally"></p>
+    <div id="amend-controls" class="buttons hidden">
+      <button id="btn-amend-decide">Decidir según la carta <span class="en">/ Decide under the charter</span></button>
+      <button id="btn-amend-withdraw" class="quiet">Retirar <span class="en">/ Withdraw</span></button>
+    </div>
+  </section>
+
+  <section id="charter-notice" class="panel hidden">
+    <h2>Cambio de reglas <span class="en">/ Rule change</span></h2>
+    <div id="charter-notice-body"></div>
+  </section>
+
+  <section id="controls" class="panel hidden">
+    <h2>Facilitación <span class="en">/ Facilitator</span></h2>
+    <div class="buttons">
+      <button id="btn-start">Empezar <span class="en">/ Start</span></button>
+      <button id="btn-stop">Terminar y escribir el acta <span class="en">/ End and draft minutes</span></button>
+      <button id="btn-finalize">Cerrar según la carta <span class="en">/ Close under the charter</span></button>
+      <button id="btn-discard" class="quiet">Descartar todo <span class="en">/ Discard everything</span></button>
+    </div>
+    <div id="lang-pick" class="grid hidden">
+      <label>Idioma de la reunión <span class="en">Meeting language</span>
+        <select id="speech-lang"></select></label>
+      <label>Traducción <span class="en">Translation</span>
+        <select id="caption-lang"></select></label>
+    </div>
+    <p id="connected" class="small"></p>
+    <div id="code-line" class="hidden">
+      <span>Código para entrar <span class="en">/ Join code</span></span>
+      <strong id="join-code"></strong>
+      <button id="btn-new-code" class="quiet small-btn">Nuevo código <span class="en">/ New code</span></button>
+    </div>
+    <p id="fp-line" class="small hidden"></p>
+    <div class="danger">
+      <h3>En caso de peligro <span class="en">/ In an emergency</span></h3>
+      <div class="buttons">
+        <button id="btn-forget">Olvidar todo ahora <span class="en">/ Forget everything now</span></button>
+        <button id="btn-destroy" class="hidden">Destruir la clave <span class="en">/ Destroy the key</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="captions-card">
+    <div class="section-head">
+      <h2>Subtítulos <span class="en">/ Captions</span></h2>
+      <div class="textsize" role="group" aria-label="Tamaño de letra / Text size">
+        <button id="btn-smaller" class="quiet icon" aria-label="Letra más chica / Smaller text">A−</button>
+        <button id="btn-larger" class="quiet icon" aria-label="Letra más grande / Larger text">A+</button>
+      </div>
+    </div>
+    <p id="lang-now" class="small"></p>
+    <div id="captions" aria-live="polite"></div>
+    <p id="waiting" class="small">Esperando a que empiece la reunión. <span class="en">Waiting for the meeting to start.</span></p>
+  </section>
+
+  <section id="review" class="panel hidden">
+    <h2>Acta para aprobar <span class="en">/ Minutes to approve</span></h2>
+    <p id="drafting" class="small hidden">Escribiendo el acta en esta computadora… <span class="en">Drafting the minutes on this computer…</span></p>
+    <div id="minutes"></div>
+    <details id="editor" class="hidden">
+      <summary>Corregir el acta <span class="en">/ Correct the minutes</span></summary>
+      <textarea id="minutes-text" rows="14" aria-label="Acta / Minutes"></textarea>
+      <button id="btn-save-edit" class="quiet">Guardar cambios (se vuelve a votar) <span class="en">/ Save changes (the group votes again)</span></button>
+    </details>
+    <div id="vote" class="buttons vote">
+      <button data-vote="support">Apoyo <span class="en">Support</span></button>
+      <button data-vote="stand_aside">Me hago a un lado <span class="en">Stand aside</span></button>
+      <button data-vote="block">Bloqueo <span class="en">Block</span></button>
+    </div>
+    <p id="tally" class="tally"></p>
+  </section>
+
+  <section id="receipt" class="panel hidden">
+    <h2>Recibo <span class="en">/ Receipt</span></h2>
+    <div id="receipt-body"></div>
+  </section>
+
+  <section id="ask" class="hidden">
+    <h2>Preguntar a las actas guardadas <span class="en">/ Ask the saved minutes</span></h2>
+    <p class="small">La pregunta y la respuesta no se guardan. <span class="en">The question and answer are not saved.</span></p>
+    <form id="ask-form" class="row">
+      <input id="ask-input" type="text" maxlength="500" placeholder="¿Qué acordamos sobre…? / What did we decide about…?"
+             aria-label="Pregunta / Question">
+      <button type="submit">Preguntar <span class="en">/ Ask</span></button>
+    </form>
+    <div id="ask-answer"></div>
+  </section>
+
+  <section id="workshop" class="hidden">
+    <h2>Taller <span class="en">/ Workshop</span></h2>
+    <p class="small">Traducir y escribir con el modelo de esta computadora. Nada se guarda.
+      <span class="en">Translate and write with the model on this computer. Nothing is saved.</span></p>
+    <form id="workshop-form">
+      <div class="row wrap">
+        <select id="workshop-task" aria-label="Qué hacer / What to do">
+          <option value="translate">Traducir / Translate</option>
+          <option value="plain">Palabras sencillas / Plain words</option>
+          <option value="letter">Carta con mis notas / Letter from notes</option>
+          <option value="summary">Resumir / Summarize</option>
+          <option value="ask">Preguntar / Ask</option>
+        </select>
+        <select id="workshop-target" aria-label="A qué idioma / Into which language">
+          <option value="en">al inglés / into English</option>
+          <option value="es">al español / into Spanish</option>
+          <option value="pt">al portugués / into Portuguese</option>
+          <option value="fr">al francés / into French</option>
+        </select>
+      </div>
+      <textarea id="workshop-text" rows="7" maxlength="6000" spellcheck="false"
+                aria-label="Texto / Text" placeholder="Pega o escribe aquí. / Paste or type here."></textarea>
+      <div class="buttons">
+        <button type="submit" id="btn-workshop"></button>
+        <button type="button" id="btn-workshop-stop" class="quiet hidden">Detener <span class="en">/ Stop</span></button>
+        <button type="button" id="btn-workshop-clear" class="quiet">Borrar todo <span class="en">/ Clear all</span></button>
+      </div>
+    </form>
+    <div id="workshop-out" class="hidden">
+      <p id="workshop-status" class="small" role="status"></p>
+      <textarea id="workshop-result" rows="10" readonly aria-label="Resultado / Result"></textarea>
+      <button type="button" id="btn-workshop-copy" class="quiet small-btn">Copiar <span class="en">/ Copy</span></button>
+    </div>
+  </section>
+
+  <section id="samples" class="hidden">
+    <h2>Muestras de idioma <span class="en">/ Language samples</span></h2>
+    <p class="small">Grabaciones cortas, con permiso, para medir qué tan bien escucha el modelo una lengua.
+      <span class="en">Short recordings, with permission, to measure how well the model hears a language.</span></p>
+    <form id="sample-form">
+      <div class="row wrap">
+        <select id="sample-lang" aria-label="Idioma / Language"></select>
+        <button type="button" id="btn-record" class="quiet">Grabar <span class="en">/ Record</span></button>
+      </div>
+      <p class="small">O un archivo de audio: <span class="en">Or an audio file:</span>
+        <input type="file" id="sample-file" accept="audio/*" aria-label="Archivo / File"></p>
+      <audio id="sample-preview" controls class="hidden"></audio>
+      <textarea id="sample-text" rows="3" maxlength="2000" spellcheck="false" aria-label="Lo que se dijo / What was said"
+                placeholder="Lo que se dijo, escrito como lo escribe la comunidad / What was said, written the community's way"></textarea>
+      <label class="check"><input type="checkbox" id="sample-consent"> La persona grabada está de acuerdo.
+        <span class="en">The person recorded agreed.</span></label>
+      <label class="check hidden" id="train-line"><input type="checkbox" id="sample-train"> También para entrenar el modelo propio del grupo.
+        <span class="en">Also to train the group's own model.</span></label>
+      <div class="buttons"><button type="submit" id="btn-save-sample">Guardar la muestra <span class="en">/ Save the sample</span></button></div>
+    </form>
+    <p id="sample-count" class="small"></p>
+    <div class="buttons"><button type="button" id="btn-test-samples" class="quiet">Probar el modelo con estas muestras <span class="en">/ Test the model on these samples</span></button></div>
+    <div id="sample-results"></div>
+    <div id="group-models" class="hidden">
+      <h3>Modelos propios del grupo <span class="en">/ The group's own models</span></h3>
+      <p class="small">Entrenados con Aprende en las muestras con permiso. Usar uno es un cambio de reglas: el grupo vota.
+        <span class="en">Trained by Aprende on samples with training consent. Using one is a rule change: the group votes.</span></p>
+      <div id="model-list"></div>
+    </div>
+  </section>
+
+  <details id="rules-editor" class="panel hidden">
+    <summary><h2>Proponer un cambio de reglas <span class="en">/ Propose a rule change</span></h2></summary>
+    <form id="rules-form" class="grid">
+      <label>Guardar grabación <span class="en">Keep recording</span>
+        <select name="keep_audio"><option value="false">no</option><option value="true">sí / yes</option></select></label>
+      <label>Guardar subtítulos completos <span class="en">Keep full captions</span>
+        <select name="keep_transcript"><option value="false">no</option><option value="true">sí / yes</option></select></label>
+      <label>Guardar el acta <span class="en">Keep minutes</span>
+        <select name="keep_minutes"><option value="true">sí / yes</option><option value="false">no</option></select></label>
+      <label>Días antes de borrar el acta <span class="en">Days before minutes are deleted</span>
+        <input name="retention_days" type="number" min="1" max="3650"></label>
+      <label>Cómo se aprueba el acta <span class="en">How minutes are approved</span>
+        <select name="decision"><option value="consensus">consenso / consensus</option><option value="majority">mayoría / majority</option><option value="facilitator">facilitación / facilitator</option></select></label>
+      <label>Quién puede sacar copias <span class="en">Who can take copies</span>
+        <select name="export"><option value="anyone">cualquiera / anyone</option><option value="facilitator">facilitación / facilitator</option><option value="nobody">nadie / nobody</option></select></label>
+      <label>Quién puede preguntar a las actas <span class="en">Who can ask the minutes</span>
+        <select name="ask_records"><option value="anyone">cualquiera / anyone</option><option value="facilitator">facilitación / facilitator</option><option value="nobody">nadie / nobody</option></select></label>
+      <label>Cómo se cambian las reglas <span class="en">How rules are changed</span>
+        <select name="amendments"><option value="consensus">consenso / consensus</option><option value="majority">mayoría / majority</option></select></label>
+      <label>Quién puede usar el taller <span class="en">Who can use the workshop</span>
+        <select name="workshop"><option value="anyone">cualquiera / anyone</option><option value="facilitator">facilitación / facilitator</option><option value="nobody">nadie / nobody</option></select></label>
+      <label>Guardar muestras de voz <span class="en">Keep voice samples</span>
+        <select name="samples"><option value="true">sí / yes</option><option value="false">no</option></select></label>
+      <label>Entrenar con las muestras <span class="en">Train on samples</span>
+        <select name="training"><option value="true">sí, con permiso / yes, with consent</option><option value="false">no</option></select></label>
+      <label class="wide">Palabras del grupo <span class="en">The group's words</span>
+        <textarea name="words" rows="5" spellcheck="false" placeholder="tequio&#10;asamblea = assembly"></textarea>
+        <span class="small">Una por línea. Para fijar la traducción: palabra = translation. No está cifrada y todos la ven.
+          <span class="en">One per line. To set a translation: word = translation. Not encrypted; everyone sees it.</span></span></label>
+    </form>
+    <p class="small">El idioma y el cifrado se cambian en el archivo de la carta. <span class="en">Language and encryption are changed in the charter file.</span></p>
+    <button id="btn-propose">Proponer al grupo <span class="en">/ Propose to the group</span></button>
+  </details>
+
+  <div id="notice" class="notice hidden" role="status"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

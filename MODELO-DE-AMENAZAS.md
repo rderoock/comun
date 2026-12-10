@@ -1,0 +1,50 @@
+# Modelo de amenazas
+
+[English](THREAT-MODEL.md)
+
+Para grupos cuyas palabras no están seguras en servidores de empresas, entre ellos personas organizadoras que enfrentan vigilancia o violencia. Ningún programa protege a nadie de un Estado decidido. Común mantiene las palabras del grupo fuera de servidores ajenos, reduce lo que hay para llevarse y hace cumplir las reglas del grupo sobre sus datos. No ha tenido una auditoría.
+
+## De quién protege
+
+| Quién | ¿Protege? |
+| --- | --- |
+| Empresas de IA y de nube, vendedores de datos | Sí. Nada sale de la laptop. Sin cuentas, sin estadísticas. |
+| Órdenes judiciales o pedidos del gobierno a una empresa | Sí. Ninguna empresa tiene una copia. |
+| Quien se lleva la laptop o la USB apagada | Sí, con `encrypt: true` (AES-256-GCM, clave hecha con la frase del grupo). En modo solo memoria no hay nada que llevarse. |
+| Quien obliga a alguien a dar la clave | En parte. Si la carta lo permite, la facilitación puede destruir la clave antes. Puede contar como destruir pruebas; decídanlo antes con una abogada o abogado. |
+| Alguien en el Wi-Fi | Sí, con código para entrar, `https: true` y control solo desde la laptop. |
+| Quien se lleva la laptop encendida | En parte. "Olvidar todo ahora" y el bloqueo automático borran la reunión y la clave de la memoria. Un laboratorio podría recuperar rastros. |
+| Programas espía en teléfonos (Pegasus se ha usado en México) | No. Un teléfono infectado escucha la reunión de todas formas. Es el riesgo más grande. |
+| Una persona participante que filtra | No. |
+| Quien busca dónde es la reunión | No. El nombre del Wi-Fi se ve de cerca. En el riesgo más alto, usen la pantalla de la sala y nada de Wi-Fi. |
+
+## Ajustes para alto riesgo
+
+Empiecen con `charters/alto-riesgo.md`: solo memoria, nada se guarda, conexión cifrada, código para entrar, control solo desde la laptop, destruir la clave permitido, bloqueo tras 15 minutos, taller solo en la laptop.
+
+## Además del programa
+
+- Teléfonos fuera del cuarto, con la pantalla de la sala (`/screen`) en un proyector. Si hacen falta teléfonos: GrapheneOS en un Pixel si se puede, actualizados, en modo avión solo con Wi-Fi, en una pestaña privada.
+- Una laptop que no se usa para nada más, con el disco cifrado y sin swap, en manos de alguien de confianza.
+- Una frase larga de palabras al azar, memorizada. Decidan antes quién la sabe y qué pasa si detienen a alguien que la sabe.
+- Cargos, no nombres, en reuniones de alto riesgo. La voz también identifica.
+- Signal con mensajes temporales fuera de las reuniones.
+- Ayuda: Línea de Ayuda en Seguridad Digital de Access Now (24 horas, en español), Front Line Defenders, SocialTIC, R3D, Artículo 19 México y Centroamérica. La guía Seguridad Holística de Tactical Tech ayuda a un grupo a valorar sus propios riesgos.
+
+## Lo que falta
+
+- Todavía no hay auditoría independiente.
+- La laptop usa un Linux común. Está planeada una USB de arranque al estilo de Tails.
+- Python y los modelos pueden dejar texto en la memoria hasta que se reutiliza.
+- Los archivos borrados en memorias flash se pueden recuperar. Lo que protege lo guardado es el cifrado.
+- Las versiones todavía no están firmadas. El instalador sí revisa los modelos contra huellas SHA-256 fijas.
+- Los teléfonos avisan sobre el certificado de la laptop, y la gente necesita práctica para comparar la huella con la pantalla de la sala.
+- La lista de palabras del grupo no está cifrada y todos la ven. No pongan nombres de personas en riesgo.
+- Las muestras de idioma son grabaciones de voz. Se cifran con `encrypt: true`, y la carta de alto riesgo las apaga.
+- Entrenar un modelo del grupo (Aprende) significa que la computadora que entrena ve las muestras descifradas en su memoria durante una noche. Usen una de confianza, con el swap apagado; una comprometida podría copiarlas. El modelo que escribe se puede comparar con su informe en Sala, pero no revisar qué aprendió.
+- Los teclados y el portapapeles del teléfono pueden guardar el texto del taller. Para algo delicado, usen el taller en la laptop.
+- Los modelos de voz para lenguas indígenas pueden equivocarse con mucha seguridad. Cada comunidad los prueba primero.
+
+## Cómo reportar un problema
+
+Reporten problemas en privado por GitHub (pestaña Security, "Report a vulnerability"), no en un issue público.

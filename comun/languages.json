@@ -1,0 +1,514 @@
+{
+"amu_Latn": {
+"en": "Guerrero Amuzgo",
+"es": "amuzgo (Guerrero)"
+},
+"azg_Latn": {
+"en": "San Pedro Amuzgos Amuzgo",
+"es": "amuzgo (San Pedro Amuzgos)"
+},
+"azz_Latn": {
+"en": "Highland Puebla Nahuatl",
+"es": "náhuatl (Highland Puebla)"
+},
+"cco_Latn": {
+"en": "Comaltepec Chinantec",
+"es": "chinanteco (Comaltepec)"
+},
+"chf_Latn": {
+"en": "Tabasco Chontal",
+"es": "chontal (Tabasco)"
+},
+"chq_Latn": {
+"en": "Quiotepec Chinantec",
+"es": "chinanteco (Quiotepec)"
+},
+"chz_Latn": {
+"en": "Ozumacín Chinantec",
+"es": "chinanteco (Ozumacín)"
+},
+"cle_Latn": {
+"en": "Lealao Chinantec",
+"es": "chinanteco (Lealao)"
+},
+"cly_Latn": {
+"en": "Eastern Highland Chatino",
+"es": "chatino (Eastern Highland)"
+},
+"cnl_Latn": {
+"en": "Lalana Chinantec",
+"es": "chinanteco (Lalana)"
+},
+"cnt_Latn": {
+"en": "Tepetotutla Chinantec",
+"es": "chinanteco (Tepetotutla)"
+},
+"cpa_Latn": {
+"en": "Palantla Chinantec",
+"es": "chinanteco (Palantla)"
+},
+"cso_Latn": {
+"en": "Sochiapam Chinantec",
+"es": "chinanteco (Sochiapam)"
+},
+"cte_Latn": {
+"en": "Tepinapa Chinantec",
+"es": "chinanteco (Tepinapa)"
+},
+"ctl_Latn": {
+"en": "Tlacoatzintepec Chinantec",
+"es": "chinanteco (Tlacoatzintepec)"
+},
+"cuc_Latn": {
+"en": "Usila Chinantec",
+"es": "chinanteco (Usila)"
+},
+"cut_Latn": {
+"en": "Teutila Cuicatec",
+"es": "cuicateco (Teutila)"
+},
+"cux_Latn": {
+"en": "Tepeuxila Cuicatec",
+"es": "cuicateco (Tepeuxila)"
+},
+"cya_Latn": {
+"en": "Nopala Chatino",
+"es": "chatino (Nopala)"
+},
+"hue_Latn": {
+"en": "San Francisco Del Mar Huave",
+"es": "huave (San Francisco Del Mar)"
+},
+"huv_Latn": {
+"en": "San Mateo Del Mar Huave",
+"es": "huave (San Mateo Del Mar)"
+},
+"jmx_Latn": {
+"en": "Western Juxtlahuaca Mixtec",
+"es": "mixteco (Western Juxtlahuaca)"
+},
+"maa_Latn": {
+"en": "San Jerónimo Tecóatl Mazatec",
+"es": "mazateco (San Jerónimo Tecóatl)"
+},
+"mab_Latn": {
+"en": "Yutanduchi Mixtec",
+"es": "mixteco (Yutanduchi)"
+},
+"maj_Latn": {
+"en": "Jalapa De Díaz Mazatec",
+"es": "mazateco (Jalapa De Díaz)"
+},
+"maq_Latn": {
+"en": "Chiquihuitlán Mazatec",
+"es": "mazateco (Chiquihuitlán)"
+},
+"mau_Latn": {
+"en": "Huautla Mazatec",
+"es": "mazateco (Huautla)"
+},
+"mco_Latn": {
+"en": "Coatlán Mixe",
+"es": "mixe (Coatlán)"
+},
+"mdv_Latn": {
+"en": "Santa Lucía Monteverde Mixtec",
+"es": "mixteco (Santa Lucía Monteverde)"
+},
+"meh_Latn": {
+"en": "Southwestern Tlaxiaco Mixtec",
+"es": "mixteco (Southwestern Tlaxiaco)"
+},
+"mib_Latn": {
+"en": "Atatláhuca Mixtec",
+"es": "mixteco (Atatláhuca)"
+},
+"mie_Latn": {
+"en": "Ocotepec Mixtec",
+"es": "mixteco (Ocotepec)"
+},
+"mig_Latn": {
+"en": "San Miguel El Grande Mixtec",
+"es": "mixteco (San Miguel El Grande)"
+},
+"mih_Latn": {
+"en": "Chayuco Mixtec",
+"es": "mixteco (Chayuco)"
+},
+"mil_Latn": {
+"en": "Peñoles Mixtec",
+"es": "mixteco (Peñoles)"
+},
+"mim_Latn": {
+"en": "Alacatlatzala Mixtec",
+"es": "mixteco (Alacatlatzala)"
+},
+"mio_Latn": {
+"en": "Pinotepa Nacional Mixtec",
+"es": "mixteco (Pinotepa Nacional)"
+},
+"mip_Latn": {
+"en": "Apasco-Apoala Mixtec",
+"es": "mixteco (Apasco-Apoala)"
+},
+"mit_Latn": {
+"en": "Southern Puebla Mixtec",
+"es": "mixteco (Southern Puebla)"
+},
+"miu_Latn": {
+"en": "Cacaloxtepec Mixtec",
+"es": "mixteco (Cacaloxtepec)"
+},
+"miy_Latn": {
+"en": "Ayutla Mixtec",
+"es": "mixteco (Ayutla)"
+},
+"miz_Latn": {
+"en": "Coatzospan Mixtec",
+"es": "mixteco (Coatzospan)"
+},
+"mpm_Latn": {
+"en": "Yosondúa Mixtec",
+"es": "mixteco (Yosondúa)"
+},
+"mto_Latn": {
+"en": "Totontepec Mixe",
+"es": "mixe (Totontepec)"
+},
+"mtu_Latn": {
+"en": "Tututepec Mixtec",
+"es": "mixteco (Tututepec)"
+},
+"mtx_Latn": {
+"en": "Tidaá Mixtec",
+"es": "mixteco (Tidaá)"
+},
+"mxb_Latn": {
+"en": "Tezoatlán Mixtec",
+"es": "mixteco (Tezoatlán)"
+},
+"mxq_Latn": {
+"en": "Juquila Mixe",
+"es": "mixe (Juquila)"
+},
+"mxs_Latn": {
+"en": "Huitepec Mixtec",
+"es": "mixteco (Huitepec)"
+},
+"mxt_Latn": {
+"en": "Jamiltepec Mixtec",
+"es": "mixteco (Jamiltepec)"
+},
+"mxv_Latn": {
+"en": "Metlatónoc Mixtec",
+"es": "mixteco (Metlatónoc)"
+},
+"mxy_Latn": {
+"en": "Southeastern Nochixtlán Mixtec",
+"es": "mixteco (Southeastern Nochixtlán)"
+},
+"mza_Latn": {
+"en": "Santa María Zacatepec Mixtec",
+"es": "mixteco (Santa María Zacatepec)"
+},
+"mzi_Latn": {
+"en": "Ixcatlán Mazatec",
+"es": "mazateco (Ixcatlán)"
+},
+"mzl_Latn": {
+"en": "Mazatlán Mixe",
+"es": "mixe (Mazatlán)"
+},
+"nch_Latn": {
+"en": "Central Huasteca Nahuatl",
+"es": "náhuatl (Central Huasteca)"
+},
+"ncj_Latn": {
+"en": "Northern Puebla Nahuatl",
+"es": "náhuatl (Northern Puebla)"
+},
+"ncl_Latn": {
+"en": "Michoacán Nahuatl",
+"es": "náhuatl (Michoacán)"
+},
+"ncx_Latn": {
+"en": "Central Puebla Nahuatl",
+"es": "náhuatl (Central Puebla)"
+},
+"ngu_Latn": {
+"en": "Guerrero Nahuatl",
+"es": "náhuatl (Guerrero)"
+},
+"nhe_Latn": {
+"en": "Eastern Huasteca Nahuatl",
+"es": "náhuatl (Eastern Huasteca)"
+},
+"nhg_Latn": {
+"en": "Tetelcingo Nahuatl",
+"es": "náhuatl (Tetelcingo)"
+},
+"nhi_Latn": {
+"en": "Zacatlán-Ahuacatlán-Tepetzintla Nahuatl",
+"es": "náhuatl (Zacatlán-Ahuacatlán-Tepetzintla)"
+},
+"nhn_Latn": {
+"en": "Central Nahuatl",
+"es": "náhuatl (Central)"
+},
+"nhq_Latn": {
+"en": "Huaxcaleca Nahuatl",
+"es": "náhuatl (Huaxcaleca)"
+},
+"nhw_Latn": {
+"en": "Western Huasteca Nahuatl",
+"es": "náhuatl (Western Huasteca)"
+},
+"nhx_Latn": {
+"en": "Isthmus-Mecayapan Nahuatl",
+"es": "náhuatl (Isthmus-Mecayapan)"
+},
+"nhy_Latn": {
+"en": "Northern Oaxaca Nahuatl",
+"es": "náhuatl (Northern Oaxaca)"
+},
+"nlv_Latn": {
+"en": "Orizaba Nahuatl",
+"es": "náhuatl (Orizaba)"
+},
+"npl_Latn": {
+"en": "Southeastern Puebla Nahuatl",
+"es": "náhuatl (Southeastern Puebla)"
+},
+"nsu_Latn": {
+"en": "Sierra Negra Nahuatl",
+"es": "náhuatl (Sierra Negra)"
+},
+"nuz_Latn": {
+"en": "Tlamacazapa Nahuatl",
+"es": "náhuatl (Tlamacazapa)"
+},
+"pls_Latn": {
+"en": "San Marcos Tlacoyalco Popoloca",
+"es": "popoloca (San Marcos Tlacoyalco)"
+},
+"poe_Latn": {
+"en": "San Juan Atzingo Popoloca",
+"es": "popoloca (San Juan Atzingo)"
+},
+"pow_Latn": {
+"en": "San Felipe Otlaltepec Popoloca",
+"es": "popoloca (San Felipe Otlaltepec)"
+},
+"pps_Latn": {
+"en": "San Luís Temalacayuca Popoloca",
+"es": "popoloca (San Luís Temalacayuca)"
+},
+"pxm_Latn": {
+"en": "Quetzaltepec Mixe",
+"es": "mixe (Quetzaltepec)"
+},
+"trc_Latn": {
+"en": "Copala Triqui",
+"es": "triqui (Copala)"
+},
+"trq_Latn": {
+"en": "San Martín Itunyoso Triqui",
+"es": "triqui (San Martín Itunyoso)"
+},
+"trs_Latn": {
+"en": "Chicahuaxtla Triqui",
+"es": "triqui (Chicahuaxtla)"
+},
+"vmc_Latn": {
+"en": "Juxtlahuaca Mixtec",
+"es": "mixteco (Juxtlahuaca)"
+},
+"vmj_Latn": {
+"en": "Ixtayutla Mixtec",
+"es": "mixteco (Ixtayutla)"
+},
+"vmm_Latn": {
+"en": "Mitlatongo Mixtec",
+"es": "mixteco (Mitlatongo)"
+},
+"vmp_Latn": {
+"en": "Soyaltepec Mazatec",
+"es": "mazateco (Soyaltepec)"
+},
+"vmy_Latn": {
+"en": "Ayautla Mazatec",
+"es": "mazateco (Ayautla)"
+},
+"vmz_Latn": {
+"en": "Mazatlán Mazatec",
+"es": "mazateco (Mazatlán)"
+},
+"xta_Latn": {
+"en": "Alcozauca Mixtec",
+"es": "mixteco (Alcozauca)"
+},
+"xtd_Latn": {
+"en": "Diuxi-Tilantongo Mixtec",
+"es": "mixteco (Diuxi-Tilantongo)"
+},
+"xti_Latn": {
+"en": "Sinicahua Mixtec",
+"es": "mixteco (Sinicahua)"
+},
+"xtm_Latn": {
+"en": "Magdalena Peñasco Mixtec",
+"es": "mixteco (Magdalena Peñasco)"
+},
+"xtn_Latn": {
+"en": "Northern Tlaxiaco Mixtec",
+"es": "mixteco (Northern Tlaxiaco)"
+},
+"xtu_Latn": {
+"en": "Cuyamecalco Mixtec",
+"es": "mixteco (Cuyamecalco)"
+},
+"zaa_Latn": {
+"en": "Sierra de Juárez Zapotec",
+"es": "zapoteco (Sierra de Juárez)"
+},
+"zab_Latn": {
+"en": "Western Tlacolula Valley Zapotec",
+"es": "zapoteco (Western Tlacolula Valley)"
+},
+"zac_Latn": {
+"en": "Ocotlán Zapotec",
+"es": "zapoteco (Ocotlán)"
+},
+"zad_Latn": {
+"en": "Cajonos Zapotec",
+"es": "zapoteco (Cajonos)"
+},
+"zae_Latn": {
+"en": "Yareni Zapotec",
+"es": "zapoteco (Yareni)"
+},
+"zai_Latn": {
+"en": "Isthmus Zapotec",
+"es": "zapoteco (Isthmus)"
+},
+"zam_Latn": {
+"en": "Miahuatlán Zapotec",
+"es": "zapoteco (Miahuatlán)"
+},
+"zao_Latn": {
+"en": "Ozolotepec Zapotec",
+"es": "zapoteco (Ozolotepec)"
+},
+"zaq_Latn": {
+"en": "Aloápam Zapotec",
+"es": "zapoteco (Aloápam)"
+},
+"zar_Latn": {
+"en": "Rincón Zapotec",
+"es": "zapoteco (Rincón)"
+},
+"zas_Latn": {
+"en": "Santo Domingo Albarradas Zapotec",
+"es": "zapoteco (Santo Domingo Albarradas)"
+},
+"zav_Latn": {
+"en": "Yatzachi Zapotec",
+"es": "zapoteco (Yatzachi)"
+},
+"zaw_Latn": {
+"en": "Mitla Zapotec",
+"es": "zapoteco (Mitla)"
+},
+"zca_Latn": {
+"en": "Coatecas Altas Zapotec",
+"es": "zapoteco (Coatecas Altas)"
+},
+"zoc_Latn": {
+"en": "Copainalá Zoque",
+"es": "zoque (Copainalá)"
+},
+"zoh_Latn": {
+"en": "Chimalapa Zoque",
+"es": "zoque (Chimalapa)"
+},
+"zor_Latn": {
+"en": "Rayón Zoque",
+"es": "zoque (Rayón)"
+},
+"zos_Latn": {
+"en": "Francisco León Zoque",
+"es": "zoque (Francisco León)"
+},
+"zpc_Latn": {
+"en": "Choapan Zapotec",
+"es": "zapoteco (Choapan)"
+},
+"zpg_Latn": {
+"en": "Guevea De Humboldt Zapotec",
+"es": "zapoteco (Guevea De Humboldt)"
+},
+"zpi_Latn": {
+"en": "Santa María Quiegolani Zapotec",
+"es": "zapoteco (Santa María Quiegolani)"
+},
+"zpl_Latn": {
+"en": "Lachixío Zapotec",
+"es": "zapoteco (Lachixío)"
+},
+"zpm_Latn": {
+"en": "Mixtepec Zapotec",
+"es": "zapoteco (Mixtepec)"
+},
+"zpo_Latn": {
+"en": "Amatlán Zapotec",
+"es": "zapoteco (Amatlán)"
+},
+"zpt_Latn": {
+"en": "San Vicente Coatlán Zapotec",
+"es": "zapoteco (San Vicente Coatlán)"
+},
+"zpu_Latn": {
+"en": "Yalálag Zapotec",
+"es": "zapoteco (Yalálag)"
+},
+"zpv_Latn": {
+"en": "Chichicapan Zapotec",
+"es": "zapoteco (Chichicapan)"
+},
+"zpy_Latn": {
+"en": "Mazaltepec Zapotec",
+"es": "zapoteco (Mazaltepec)"
+},
+"zpz_Latn": {
+"en": "Texmelucan Zapotec",
+"es": "zapoteco (Texmelucan)"
+},
+"ztg_Latn": {
+"en": "Xanaguía Zapotec",
+"es": "zapoteco (Xanaguía)"
+},
+"ztn_Latn": {
+"en": "Santa Catarina Albarradas Zapotec",
+"es": "zapoteco (Santa Catarina Albarradas)"
+},
+"ztp_Latn": {
+"en": "Loxicha Zapotec",
+"es": "zapoteco (Loxicha)"
+},
+"ztq_Latn": {
+"en": "Quioquitani-Quierí Zapotec",
+"es": "zapoteco (Quioquitani-Quierí)"
+},
+"zts_Latn": {
+"en": "Tilquiapan Zapotec",
+"es": "zapoteco (Tilquiapan)"
+},
+"ztu_Latn": {
+"en": "Güilá Zapotec",
+"es": "zapoteco (Güilá)"
+},
+"zty_Latn": {
+"en": "Yatee Zapotec",
+"es": "zapoteco (Yatee)"
+}
+}

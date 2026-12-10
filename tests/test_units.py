@@ -1,0 +1,188 @@
+"""Charter and storage rules, tested without a server."""
+import datetime as dt
+import shutil
+from pathlib import Path
+
+import pytest
+
+from comun.charter import CharterError, differences, load_charter, proposed, write_amended
+from comun.storage import Storage, Vault, VaultError, rank
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def charter(tmp_path):
+    shutil.copy(ROOT / "charter.md", tmp_path / "charter.md")
+    return load_charter(tmp_path / "charter.md")
+
+
+def test_sample_charter_defaults(charter):
+    assert (charter.keep_audio, charter.keep_transcript, charter.keep_minutes) == (False, False, True)
+    assert (charter.decision, charter.export, charter.ask_records, charter.amendments) == \
+        ("consensus", "facilitator", "facilitator", "consensus")
+    assert not charter.encrypt and len(charter.version) == 8
+
+
+def test_amendment_rewrites_file_and_keeps_old(charter, tmp_path):
+    new = proposed(charter, {"retention_days": 30, "export": "anyone"})
+    keys = {d["key"] for d in differences(charter, new)}
+    assert keys == {"keep_minutes", "export"}
+    loaded = write_amended(charter, new, tmp_path / "archive")
+    assert loaded.retention_days == 30 and loaded.export == "anyone"
+    assert loaded.version != charter.version
+    assert loaded.text == charter.text                      # the group's own words are untouched
+    archived = list((tmp_path / "archive").iterdir())
+    assert len(archived) == 1 and charter.version in archived[0].name
+
+
+@pytest.mark.parametrize("change", [{"encrypt": True}, {"source_language": "en"},
+                                    {"retention_days": 0}, {"decision": "dictator"}])
+def test_invalid_or_file_only_changes_refused(charter, change):
+    with pytest.raises(CharterError):
+        proposed(charter, change)
+
+
+def test_plain_storage_roundtrip_and_expiry(charter, tmp_path):
+    st = Storage(tmp_path / "data")
+    r = st.save(charter, "2026-12-10-100000", "## Acta\n- Pedir el aviso en español", {"support": 2, "stand_aside": 0, "block": 0}, [], b"")
+    assert r["approved"] and r["charter_version"] == charter.version
+    assert "Pedir el aviso" in st.read_minutes("2026-12-10-100000")
+    assert st.purge_expired(today=dt.date.today()) == []
+    assert st.purge_expired(today=dt.date.today() + dt.timedelta(days=91)) == ["2026-12-10-100000"]
+    assert st.read_minutes("2026-12-10-100000") is None and not list((tmp_path / "data/minutes").iterdir())
+
+
+def test_encrypted_storage(charter, tmp_path):
+    enc = proposed(charter, {})
+    enc = enc.__class__(**{**enc.__dict__, "encrypt": True, "keep_transcript": True})
+    data = tmp_path / "data"
+    vault = Vault.create(data, "una clave larga")
+    st = Storage(data, vault)
+    st.save(enc, "2026-12-10-110000", "## Acta\n- Doña Rosa explica el aviso", {"support": 1, "stand_aside": 0, "block": 0},
+            [("hola", "hello")], b"")
+    sealed = (data / "minutes/2026-12-10-110000.md.enc").read_bytes()
+    assert b"Rosa" not in sealed and sealed.startswith(b"CMN1")
+    assert b"hola" not in (data / "transcripts/2026-12-10-110000.txt.enc").read_bytes()
+    with pytest.raises(VaultError):
+        Vault.unlock(data, "clave equivocada")
+    locked = Storage(data)                       # started without the passphrase
+    with pytest.raises(VaultError):
+        locked.read_minutes("2026-12-10-110000")
+    assert locked.search("Rosa") == []           # cannot search what it cannot read
+    reopened = Storage(data, Vault.unlock(data, "una clave larga"))
+    assert "Doña Rosa" in reopened.read_minutes("2026-12-10-110000")
+    assert reopened.search("¿Quién explica el aviso?")[0]["id"] == "2026-12-10-110000"
+    # expiry still works while locked, because only dates are readable
+    assert locked.purge_expired(today=dt.date.today() + dt.timedelta(days=365)) == ["2026-12-10-110000"]
+    assert not any((data / "minutes").iterdir()) and not any((data / "transcripts").iterdir())
+
+
+def test_short_passphrase_refused(tmp_path):
+    with pytest.raises(VaultError):
+        Vault.create(tmp_path, "corta")
+
+
+def test_rank_ignores_accents_and_stopwords():
+    docs = [("a", "Pedir a la escuela el aviso en español"), ("b", "Comprar café para la próxima reunión")]
+    assert [d[0] for d in rank("cafe reunion", docs)] == ["b"]
+    assert [d[0] for d in rank("¿Qué pasó con el aviso de la escuela?", docs)] == ["a"]
+    assert rank("de la el", docs) == []
+
+
+def test_a_phone_that_stops_reading_does_not_hold_up_the_room():
+    import asyncio
+    from comun.server import OUTBOX_LIMIT, Outbox
+
+    class Phone:
+        def __init__(self, stuck):
+            self.stuck, self.got, self.closed = stuck, [], False
+
+        async def send_json(self, message):
+            if self.stuck:
+                await asyncio.Event().wait()      # never returns, like a full network buffer
+            self.got.append(message)
+
+        async def close(self, code=1000):
+            self.closed = True
+
+    async def run():
+        stuck, fine = Phone(True), Phone(False)
+        a, b = Outbox(stuck), Outbox(fine)
+        for i in range(OUTBOX_LIMIT + 5):    # one message at a time, as captions arrive
+            a.put({"n": i})
+            b.put({"n": i})
+            await asyncio.sleep(0)
+        await asyncio.sleep(0.05)
+        await b.flush()
+        return a, stuck, fine
+
+    a, stuck, fine = asyncio.run(run())
+    assert len(fine.got) == OUTBOX_LIMIT + 5 and [m["n"] for m in fine.got][:3] == [0, 1, 2]
+    assert a.gone and stuck.closed and not stuck.got
+
+
+def test_a_long_meeting_is_summarized_part_by_part():
+    import asyncio
+    import json as _json
+    import httpx
+    from comun.engines import MINUTES_PART_WORDS, LocalLLM, split_transcript
+
+    line = "La asamblea habló del agua del pozo y de quién arregla la bomba esta semana"   # 16 words
+    transcript = "\n".join([line] * 400)                                                 # 6,400 words
+    parts = split_transcript(transcript, MINUTES_PART_WORDS)
+    assert len(parts) == 3 and all(len(p.split()) <= MINUTES_PART_WORDS for p in parts)
+    assert "\n".join(parts) == transcript
+
+    calls = []
+
+    def handler(request):
+        body = _json.loads(request.content)
+        calls.append(body["messages"])
+        return httpx.Response(200, json={"choices": [{"message": {"content": f"nota {len(calls)}"}}]})
+
+    llm = LocalLLM("http://127.0.0.1:1")
+    llm.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    asyncio.run(llm.minutes(transcript, "es", "en"))
+    assert len(calls) == 4                               # three parts, then the minutes
+    final_system, final_user = calls[-1][0]["content"], calls[-1][1]["content"]
+    assert "notes taken on consecutive parts" in final_system
+    assert "[Part 1 of 3]\nnota 1" in final_user and "[Part 3 of 3]\nnota 3" in final_user
+
+
+def test_captions_catch_up_when_the_computer_falls_behind(tmp_path):
+    import asyncio
+    from comun.charter import load_charter
+    from comun.server import Room
+    from comun.storage import Storage
+
+    heard = []
+
+    class SlowModels:
+        async def transcribe(self, wav, words=(), language=None):
+            heard.append(len(wav) - 44)              # audio bytes, without the WAV header
+            await asyncio.sleep(0.2)                  # slower than the room speaks
+            return "hola"
+
+        async def translate(self, text, source, target, words=()):
+            return "hello"
+
+    chunk = int(16000 * 2 * 0.1)
+
+    async def room_audio(seconds):                   # 5 seconds of speech, arriving every 10 ms
+        for _ in range(50):
+            await asyncio.sleep(0.01)
+            yield b"\x10\x00" * (chunk // 2)
+
+    async def run():
+        models = SlowModels()
+        room = Room(load_charter(ROOT / "charter.md"), Storage(tmp_path), {"stt": models, "llm": models},
+                    room_audio, 0.1, 0.0, "k")
+        room.session.status = "live"
+        await asyncio.wait_for(room.caption_loop(), 10)
+        return room
+
+    room = asyncio.run(run())
+    assert sum(heard) == 50 * chunk                  # nothing lost
+    assert len(heard) <= 8                           # waiting speech heard together, not one chunk at a time
+    assert len(room.session.captions) == len(heard)

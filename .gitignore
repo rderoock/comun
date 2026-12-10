@@ -1,0 +1,13 @@
+# Meeting data and local settings never go in the repository.
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Recordings and models are large and stay on the laptop.
+*.wav
+*.gguf
+*.bin
+results.csv
+build/
+*.egg-info/

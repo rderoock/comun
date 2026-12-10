@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comun"
+version = "0.1.0"
+description = "Común: community-held, offline AI. Sala is its meeting tool."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.10"
+# Same pins as requirements.txt, which scripts/install.sh uses.
+dependencies = [
+    "fastapi==0.167.0",
+    "uvicorn[standard]==0.56.0",
+    "httpx==0.29.0",
+    "pyyaml==6.0.4",
+    "cryptography==51.0.1",
+    "python-multipart==0.0.34",
+]
+
+[tool.setuptools]
+packages = ["comun"]
+
+[tool.setuptools.package-data]
+comun = ["static/*", "*.json"]

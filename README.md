@@ -1,0 +1,54 @@
+# Sala Común
+
+[Español](LEEME.md)
+
+Sala Común runs a meeting on a laptop the group owns. Phones in the room join the laptop's Wi-Fi and see live captions, Spanish with English underneath. At the end, the laptop drafts minutes in both languages and the group votes on them. The speech and language models run on the laptop, with no internet.
+
+The group's rules live in `charter.md`: what is kept, for how long, how minutes are approved, and who can take a copy. The program enforces them, shows a receipt after every meeting, and lets the group change its rules by vote.
+
+Sala Común is the first tool of Común, community-held AI on devices people already own. The second, Aprende Común, trains a group's own speech model on samples it keeps.
+
+## Try it
+
+```
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m comun --mock
+```
+
+Test mode uses stand-in models. Open the two links it prints, one as facilitator and one as a participant.
+
+## Install
+
+Once, with internet:
+
+```
+scripts/install.sh            # --mixtec adds Oaxacan languages
+```
+
+On Fedora it builds inside a distrobox container; on Ubuntu 24.04 it installs directly. Then, offline:
+
+```
+.venv/bin/python -m comun up --charter charter.md
+```
+
+[SETUP-fedora.md](SETUP-fedora.md) covers the hotspot and a first meeting.
+
+## What else it does
+
+- Keeps a list of the group's own words (names, places, its own language) for captions and translation.
+- A workshop outside meetings: translate, put a letter in plain words, draft a letter, summarize. Nothing is saved.
+- Answers questions about saved minutes, citing meeting dates.
+- The facilitator picks each meeting's language from those the charter lists, and can record short samples, with consent, to measure how well the speech model hears a language.
+- With the charter's `training` rule and each person's consent, samples can train the group's own model with Aprende Común, on another computer, overnight. The group votes on whether to use it.
+- Mixtec, Triqui, Zapotec and other Oaxacan languages through Meta's Omnilingual models. Communities check accuracy on their own recordings with `python -m comun.langtest` first.
+
+## Security
+
+The charter can require a join code, encrypt the connection and saved files, keep everything in memory only, and allow emergency buttons that erase the meeting or destroy the key. Nothing logs who connected. Read [THREAT-MODEL.md](THREAT-MODEL.md) before using it where people are at risk. It has not been audited.
+
+## Status
+
+Early prototype. The tests (`python -m pytest tests/`) run on every change with stand-in models; a GitHub job runs a meeting through the real models on request. [Add real meetings here.]
+
+AGPL-3.0-or-later (see LICENSE). Uses whisper.cpp and llama.cpp (MIT), Qwen3 (Apache 2.0), Meta's Omnilingual ASR (Apache 2.0), and the Atkinson Hyperlegible Next typeface (SIL Open Font License, in `comun/static`).

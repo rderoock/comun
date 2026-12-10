@@ -1,0 +1,54 @@
+# Sala Común
+
+[English](README.md)
+
+Sala Común lleva una reunión en una laptop que es del grupo. Los teléfonos de la sala se conectan al Wi-Fi de la laptop y ven subtítulos en vivo, en español con inglés debajo. Al final, la laptop escribe un borrador del acta en los dos idiomas y el grupo lo vota. Los modelos de voz y de lenguaje corren en la laptop, sin internet.
+
+Las reglas del grupo están en `charter.md`: qué se guarda, por cuánto tiempo, cómo se aprueba el acta y quién puede sacar una copia. El programa las hace cumplir, muestra un recibo después de cada reunión y deja que el grupo cambie sus reglas votando.
+
+Sala Común es la primera herramienta de Común: inteligencia artificial en manos de la comunidad, en aparatos que la gente ya tiene. La segunda, Aprende Común, entrena un modelo de voz propio del grupo con las muestras que guarda.
+
+## Probarlo
+
+```
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m comun --mock
+```
+
+El modo de prueba usa modelos simulados. Abran los dos enlaces que imprime: uno para facilitar y otro como participante.
+
+## Instalarlo
+
+Una vez, con internet:
+
+```
+scripts/install.sh            # --mixtec agrega lenguas de Oaxaca
+```
+
+En Fedora se instala dentro de un contenedor distrobox; en Ubuntu 24.04, directamente. Después, sin internet:
+
+```
+.venv/bin/python -m comun up --charter charter.md
+```
+
+[SETUP-fedora.md](SETUP-fedora.md) explica el punto de acceso Wi-Fi y una primera reunión (en inglés).
+
+## Qué más hace
+
+- Guarda una lista de palabras propias del grupo (nombres, lugares, su lengua) para los subtítulos y la traducción.
+- Un taller fuera de las reuniones: traducir, decir una carta en palabras sencillas, escribir una carta, resumir. Nada se guarda.
+- Responde preguntas sobre las actas guardadas, con las fechas de las reuniones.
+- La facilitación elige el idioma de cada reunión entre los que lista la carta, y puede grabar muestras cortas, con permiso, para medir qué tan bien escucha el modelo una lengua.
+- Con la regla `training` de la carta y el permiso de cada persona, las muestras pueden entrenar un modelo propio del grupo con Aprende Común, en otra computadora, durante la noche. El grupo vota si lo usa.
+- Mixteco, triqui, zapoteco y otras lenguas de Oaxaca con los modelos Omnilingual de Meta. Cada comunidad mide primero qué tan bien funcionan con sus propias grabaciones (`python -m comun.langtest`).
+
+## Seguridad
+
+La carta puede pedir un código para entrar, cifrar la conexión y lo guardado, trabajar solo en la memoria y permitir botones de emergencia que borran la reunión o destruyen la clave. No se anota quién se conecta. Lean [MODELO-DE-AMENAZAS.md](MODELO-DE-AMENAZAS.md) antes de usarlo donde hay personas en riesgo. No ha tenido una auditoría.
+
+## Estado
+
+Prototipo temprano. Las pruebas (`python -m pytest tests/`) corren en cada cambio con modelos simulados; una tarea en GitHub corre una reunión con los modelos reales cuando se pide. [Agregar aquí las reuniones reales.]
+
+AGPL-3.0-or-later (ver LICENSE). Usa whisper.cpp y llama.cpp (MIT), Qwen3 (Apache 2.0), Omnilingual ASR de Meta (Apache 2.0) y la letra Atkinson Hyperlegible Next (SIL Open Font License, en `comun/static`).
