@@ -100,7 +100,7 @@ def test_engine_that_fails_is_explained(up):
 def test_mixtec_charter_without_omnilingual_says_how_to_install(up):
     proc, *_ = up(charter="charters/mixteco.md")
     out, _ = proc.communicate(timeout=30)
-    assert proc.returncode != 0 and "--mixtec" in out
+    assert proc.returncode != 0 and "--omnilingual" in out
 
 
 def test_plan_follows_the_charter(tmp_path):

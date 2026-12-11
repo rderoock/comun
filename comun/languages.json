@@ -1,7 +1,411 @@
 {
+"aae_Latn": {
+"en": "Arbëreshë Albanian",
+"es": "Arbëreshë Albanian"
+},
+"aal_Latn": {
+"en": "Afade",
+"es": "Afade"
+},
+"abb_Latn": {
+"en": "Bankon",
+"es": "Bankon"
+},
+"abi_Latn": {
+"en": "Abidji",
+"es": "Abidji"
+},
+"abk_Cyrl": {
+"en": "Abkhazian",
+"es": "Abkhazian"
+},
+"abn_Latn": {
+"en": "Abua",
+"es": "Abua"
+},
+"abp_Latn": {
+"en": "Abellen Ayta",
+"es": "Abellen Ayta"
+},
+"abr_Latn": {
+"en": "Abron",
+"es": "Abron"
+},
+"abs_Latn": {
+"en": "Ambonese Malay",
+"es": "Ambonese Malay"
+},
+"aca_Latn": {
+"en": "Achagua",
+"es": "Achagua"
+},
+"acd_Latn": {
+"en": "Gikyode",
+"es": "Gikyode"
+},
+"ace_Latn": {
+"en": "Achinese",
+"es": "Achinese"
+},
+"acf_Latn": {
+"en": "Saint Lucian Creole French",
+"es": "Saint Lucian Creole French"
+},
+"ach_Latn": {
+"en": "Acoli",
+"es": "Acoli"
+},
+"acm_Arab": {
+"en": "Mesopotamian Arabic",
+"es": "Mesopotamian Arabic"
+},
+"acn_Latn": {
+"en": "Achang",
+"es": "Achang"
+},
+"acr_Latn": {
+"en": "Achi",
+"es": "Achi"
+},
+"acu_Latn": {
+"en": "Achuar-Shiwiar",
+"es": "Achuar-Shiwiar"
+},
+"acw_Arab": {
+"en": "Hijazi Arabic",
+"es": "Hijazi Arabic"
+},
+"ade_Latn": {
+"en": "Adele",
+"es": "Adele"
+},
+"adh_Latn": {
+"en": "Adhola",
+"es": "Adhola"
+},
+"adj_Latn": {
+"en": "Adioukrou",
+"es": "Adioukrou"
+},
+"adx_Tibt": {
+"en": "Amdo Tibetan",
+"es": "Amdo Tibetan"
+},
+"ady_Cyrl": {
+"en": "Adyghe",
+"es": "Adyghe"
+},
+"aeb_Arab": {
+"en": "Tunisian Arabic",
+"es": "Tunisian Arabic"
+},
+"aec_Arab": {
+"en": "Saidi Arabic",
+"es": "Saidi Arabic"
+},
+"aeu_Latn": {
+"en": "Akeu",
+"es": "Akeu"
+},
+"afb_Arab": {
+"en": "Gulf Arabic",
+"es": "Gulf Arabic"
+},
+"afo_Latn": {
+"en": "Eloyi",
+"es": "Eloyi"
+},
+"afr_Latn": {
+"en": "Afrikaans",
+"es": "Afrikaans"
+},
+"agd_Latn": {
+"en": "Agarabi",
+"es": "Agarabi"
+},
+"agg_Latn": {
+"en": "Angor",
+"es": "Angor"
+},
+"agn_Latn": {
+"en": "Agutaynen",
+"es": "Agutaynen"
+},
+"agr_Latn": {
+"en": "Aguaruna",
+"es": "Aguaruna"
+},
+"agu_Latn": {
+"en": "Aguacateco",
+"es": "Aguacateco"
+},
+"agx_Cyrl": {
+"en": "Aghul",
+"es": "Aghul"
+},
+"aha_Latn": {
+"en": "Ahanta",
+"es": "Ahanta"
+},
+"ahk_Latn": {
+"en": "Akha",
+"es": "Akha"
+},
+"ahl_Latn": {
+"en": "Igo",
+"es": "Igo"
+},
+"ahs_Latn": {
+"en": "Ashe",
+"es": "Ashe"
+},
+"aia_Latn": {
+"en": "Arosi",
+"es": "Arosi"
+},
+"ajg_Latn": {
+"en": "Aja (Benin)",
+"es": "Aja (Benin)"
+},
+"aka_Latn": {
+"en": "Akan",
+"es": "Akan"
+},
+"akb_Latn": {
+"en": "Batak Angkola",
+"es": "Batak Angkola"
+},
+"ake_Latn": {
+"en": "Akawaio",
+"es": "Akawaio"
+},
+"akp_Latn": {
+"en": "Siwu",
+"es": "Siwu"
+},
+"ala_Latn": {
+"en": "Alago",
+"es": "Alago"
+},
+"alj_Latn": {
+"en": "Alangan",
+"es": "Alangan"
+},
+"aln_Latn": {
+"en": "Gheg Albanian",
+"es": "Gheg Albanian"
+},
+"alo_Latn": {
+"en": "Larike-Wakasihu",
+"es": "Larike-Wakasihu"
+},
+"alp_Latn": {
+"en": "Alune",
+"es": "Alune"
+},
+"als_Latn": {
+"en": "Tosk Albanian",
+"es": "Tosk Albanian"
+},
+"alt_Cyrl": {
+"en": "Southern Altai",
+"es": "Southern Altai"
+},
+"alz_Latn": {
+"en": "Alur",
+"es": "Alur"
+},
+"ame_Latn": {
+"en": "Yanesha'",
+"es": "Yanesha'"
+},
+"amf_Latn": {
+"en": "Hamer-Banna",
+"es": "Hamer-Banna"
+},
+"amh_Ethi": {
+"en": "Amharic",
+"es": "Amharic"
+},
+"ami_Latn": {
+"en": "Amis",
+"es": "Amis"
+},
+"amk_Latn": {
+"en": "Ambai",
+"es": "Ambai"
+},
 "amu_Latn": {
 "en": "Guerrero Amuzgo",
 "es": "amuzgo (Guerrero)"
+},
+"anc_Latn": {
+"en": "Ngas",
+"es": "Ngas"
+},
+"ank_Latn": {
+"en": "Goemai",
+"es": "Goemai"
+},
+"ann_Latn": {
+"en": "Obolo",
+"es": "Obolo"
+},
+"anp_Deva": {
+"en": "Angika",
+"es": "Angika"
+},
+"anw_Latn": {
+"en": "Anaang",
+"es": "Anaang"
+},
+"any_Latn": {
+"en": "Anyin",
+"es": "Anyin"
+},
+"aom_Latn": {
+"en": "Ömie",
+"es": "Ömie"
+},
+"aoz_Latn": {
+"en": "Uab Meto",
+"es": "Uab Meto"
+},
+"apb_Latn": {
+"en": "Sa'a",
+"es": "Sa'a"
+},
+"apc_Arab": {
+"en": "Levantine Arabic",
+"es": "Levantine Arabic"
+},
+"apd_Arab": {
+"en": "Sudanese Arabic",
+"es": "Sudanese Arabic"
+},
+"apr_Latn": {
+"en": "Arop-Lokep",
+"es": "Arop-Lokep"
+},
+"arb_Arab": {
+"en": "Standard Arabic",
+"es": "Standard Arabic"
+},
+"arg_Latn": {
+"en": "Aragonese",
+"es": "Aragonese"
+},
+"arl_Latn": {
+"en": "Arabela",
+"es": "Arabela"
+},
+"arq_Arab": {
+"en": "Algerian Arabic",
+"es": "Algerian Arabic"
+},
+"ars_Arab": {
+"en": "Najdi Arabic",
+"es": "Najdi Arabic"
+},
+"ary_Arab": {
+"en": "Moroccan Arabic",
+"es": "Moroccan Arabic"
+},
+"arz_Arab": {
+"en": "Egyptian Arabic",
+"es": "Egyptian Arabic"
+},
+"asa_Latn": {
+"en": "Asu (Tanzania)",
+"es": "Asu (Tanzania)"
+},
+"asg_Latn": {
+"en": "Cishingini",
+"es": "Cishingini"
+},
+"asm_Beng": {
+"en": "Assamese",
+"es": "Assamese"
+},
+"ast_Latn": {
+"en": "Asturian",
+"es": "Asturian"
+},
+"ata_Latn": {
+"en": "Pele-Ata",
+"es": "Pele-Ata"
+},
+"atb_Latn": {
+"en": "Zaiwa",
+"es": "Zaiwa"
+},
+"atg_Latn": {
+"en": "Ivbie North-Okpela-Arhe",
+"es": "Ivbie North-Okpela-Arhe"
+},
+"ati_Latn": {
+"en": "Attié",
+"es": "Attié"
+},
+"atq_Latn": {
+"en": "Aralle-Tabulahan",
+"es": "Aralle-Tabulahan"
+},
+"ava_Cyrl": {
+"en": "Avaric",
+"es": "Avaric"
+},
+"avn_Latn": {
+"en": "Avatime",
+"es": "Avatime"
+},
+"avu_Latn": {
+"en": "Avokaya",
+"es": "Avokaya"
+},
+"awa_Deva": {
+"en": "Awadhi",
+"es": "Awadhi"
+},
+"awb_Latn": {
+"en": "Awa (Papua New Guinea)",
+"es": "Awa (Papua New Guinea)"
+},
+"awo_Latn": {
+"en": "Awak",
+"es": "Awak"
+},
+"ayl_Arab": {
+"en": "Libyan Arabic",
+"es": "Libyan Arabic"
+},
+"ayo_Latn": {
+"en": "Ayoreo",
+"es": "Ayoreo"
+},
+"ayp_Arab": {
+"en": "North Mesopotamian Arabic",
+"es": "North Mesopotamian Arabic"
+},
+"ayr_Latn": {
+"en": "Central Aymara",
+"es": "Central Aymara"
+},
+"ayz_Latn": {
+"en": "Mai Brat",
+"es": "Mai Brat"
+},
+"aze_Arab": {
+"en": "Azerbaijani (Arabic)",
+"es": "Azerbaijani (Arabic)"
+},
+"aze_Cyrl": {
+"en": "Azerbaijani (Cyrillic)",
+"es": "Azerbaijani (Cyrillic)"
+},
+"aze_Latn": {
+"en": "Azerbaijani (Latin)",
+"es": "Azerbaijani (Latin)"
 },
 "azg_Latn": {
 "en": "San Pedro Amuzgos Amuzgo",
@@ -11,9 +415,729 @@
 "en": "Highland Puebla Nahuatl",
 "es": "náhuatl (Highland Puebla)"
 },
+"bag_Latn": {
+"en": "Tuki",
+"es": "Tuki"
+},
+"bak_Cyrl": {
+"en": "Bashkir",
+"es": "Bashkir"
+},
+"bam_Latn": {
+"en": "Bambara",
+"es": "Bambara"
+},
+"ban_Latn": {
+"en": "Balinese",
+"es": "Balinese"
+},
+"bao_Latn": {
+"en": "Waimaha",
+"es": "Waimaha"
+},
+"bas_Latn": {
+"en": "Basa (Cameroon)",
+"es": "Basa (Cameroon)"
+},
+"bav_Latn": {
+"en": "Vengo",
+"es": "Vengo"
+},
+"bax_Latn": {
+"en": "Bamun",
+"es": "Bamun"
+},
+"bba_Latn": {
+"en": "Baatonum",
+"es": "Baatonum"
+},
+"bbb_Latn": {
+"en": "Barai",
+"es": "Barai"
+},
+"bbc_Latn": {
+"en": "Batak Toba",
+"es": "Batak Toba"
+},
+"bbj_Latn": {
+"en": "Ghomálá'",
+"es": "Ghomálá'"
+},
+"bbl_Geor": {
+"en": "Bats",
+"es": "Bats"
+},
+"bbo_Latn": {
+"en": "Northern Bobo Madaré",
+"es": "Northern Bobo Madaré"
+},
+"bbu_Latn": {
+"en": "Kulung (Nigeria)",
+"es": "Kulung (Nigeria)"
+},
+"bcc_Arab": {
+"en": "Southern Balochi (Arabic)",
+"es": "Southern Balochi (Arabic)"
+},
+"bcc_Latn": {
+"en": "Southern Balochi (Latin)",
+"es": "Southern Balochi (Latin)"
+},
+"bce_Latn": {
+"en": "Bamenyam",
+"es": "Bamenyam"
+},
+"bci_Latn": {
+"en": "Baoulé",
+"es": "Baoulé"
+},
+"bcl_Latn": {
+"en": "Central Bikol",
+"es": "Central Bikol"
+},
+"bcs_Latn": {
+"en": "Kohumono",
+"es": "Kohumono"
+},
+"bcw_Latn": {
+"en": "Bana",
+"es": "Bana"
+},
+"bcy_Latn": {
+"en": "Bacama",
+"es": "Bacama"
+},
+"bcz_Latn": {
+"en": "Bainouk-Gunyaamolo",
+"es": "Bainouk-Gunyaamolo"
+},
+"bda_Latn": {
+"en": "Bayot",
+"es": "Bayot"
+},
+"bde_Latn": {
+"en": "Bade",
+"es": "Bade"
+},
+"bdg_Latn": {
+"en": "Bonggi",
+"es": "Bonggi"
+},
+"bdh_Latn": {
+"en": "Baka (South Sudan)",
+"es": "Baka (South Sudan)"
+},
+"bdm_Latn": {
+"en": "Buduma",
+"es": "Buduma"
+},
+"bdq_Latn": {
+"en": "Bahnar",
+"es": "Bahnar"
+},
+"bdu_Latn": {
+"en": "Oroko",
+"es": "Oroko"
+},
+"beb_Latn": {
+"en": "Bebele",
+"es": "Bebele"
+},
+"beh_Latn": {
+"en": "Biali",
+"es": "Biali"
+},
+"bel_Cyrl": {
+"en": "Belarusian",
+"es": "Belarusian"
+},
+"bem_Latn": {
+"en": "Bemba (Zambia)",
+"es": "Bemba (Zambia)"
+},
+"ben_Beng": {
+"en": "Bengali",
+"es": "Bengali"
+},
+"bep_Latn": {
+"en": "Besoa",
+"es": "Besoa"
+},
+"bew_Latn": {
+"en": "Betawi",
+"es": "Betawi"
+},
+"bex_Latn": {
+"en": "Jur Modo",
+"es": "Jur Modo"
+},
+"bfa_Latn": {
+"en": "Bari",
+"es": "Bari"
+},
+"bfd_Latn": {
+"en": "Bafut",
+"es": "Bafut"
+},
+"bfo_Latn": {
+"en": "Malba Birifor",
+"es": "Malba Birifor"
+},
+"bft_Arab": {
+"en": "Balti",
+"es": "Balti"
+},
+"bfy_Deva": {
+"en": "Bagheli",
+"es": "Bagheli"
+},
+"bfz_Deva": {
+"en": "Mahasu Pahari",
+"es": "Mahasu Pahari"
+},
+"bgc_Deva": {
+"en": "Haryanvi",
+"es": "Haryanvi"
+},
+"bgp_Arab": {
+"en": "Eastern Balochi",
+"es": "Eastern Balochi"
+},
+"bgq_Deva": {
+"en": "Bagri",
+"es": "Bagri"
+},
+"bgr_Latn": {
+"en": "Bawm Chin",
+"es": "Bawm Chin"
+},
+"bgt_Latn": {
+"en": "Bughotu",
+"es": "Bughotu"
+},
+"bgw_Deva": {
+"en": "Bhatri",
+"es": "Bhatri"
+},
+"bha_Deva": {
+"en": "Bharia",
+"es": "Bharia"
+},
+"bhb_Deva": {
+"en": "Bhili",
+"es": "Bhili"
+},
+"bhh_Cyrl": {
+"en": "Bukharic",
+"es": "Bukharic"
+},
+"bho_Deva": {
+"en": "Bhojpuri",
+"es": "Bhojpuri"
+},
+"bhp_Latn": {
+"en": "Bima",
+"es": "Bima"
+},
+"bht_Deva": {
+"en": "Bhattiyali",
+"es": "Bhattiyali"
+},
+"bhz_Latn": {
+"en": "Bada (Indonesia)",
+"es": "Bada (Indonesia)"
+},
+"bib_Latn": {
+"en": "Bissa",
+"es": "Bissa"
+},
+"bim_Latn": {
+"en": "Bimoba",
+"es": "Bimoba"
+},
+"bis_Latn": {
+"en": "Bislama",
+"es": "Bislama"
+},
+"biv_Latn": {
+"en": "Southern Birifor",
+"es": "Southern Birifor"
+},
+"bjj_Deva": {
+"en": "Kanauji",
+"es": "Kanauji"
+},
+"bjk_Latn": {
+"en": "Barok",
+"es": "Barok"
+},
+"bjn_Latn": {
+"en": "Banjar",
+"es": "Banjar"
+},
+"bjr_Latn": {
+"en": "Binumarien",
+"es": "Binumarien"
+},
+"bjt_Latn": {
+"en": "Balanta-Ganja",
+"es": "Balanta-Ganja"
+},
+"bjv_Latn": {
+"en": "Bedjond",
+"es": "Bedjond"
+},
+"bjw_Latn": {
+"en": "Bakwé",
+"es": "Bakwé"
+},
+"bjz_Latn": {
+"en": "Baruga",
+"es": "Baruga"
+},
+"bkd_Latn": {
+"en": "Binukid",
+"es": "Binukid"
+},
+"bkh_Latn": {
+"en": "Bakoko",
+"es": "Bakoko"
+},
+"bkm_Latn": {
+"en": "Kom (Cameroon)",
+"es": "Kom (Cameroon)"
+},
+"bkv_Latn": {
+"en": "Bekwarra",
+"es": "Bekwarra"
+},
+"bky_Latn": {
+"en": "Bokyi",
+"es": "Bokyi"
+},
+"ble_Latn": {
+"en": "Balanta-Kentohe",
+"es": "Balanta-Kentohe"
+},
+"blh_Latn": {
+"en": "Kuwaa",
+"es": "Kuwaa"
+},
+"blt_Latn": {
+"en": "Tai Dam",
+"es": "Tai Dam"
+},
+"blx_Latn": {
+"en": "Mag-Indi Ayta",
+"es": "Mag-Indi Ayta"
+},
+"blz_Latn": {
+"en": "Balantak",
+"es": "Balantak"
+},
+"bmm_Latn": {
+"en": "Northern Betsimisaraka Malagasy",
+"es": "Northern Betsimisaraka Malagasy"
+},
+"bmq_Latn": {
+"en": "Bomu",
+"es": "Bomu"
+},
+"bmr_Latn": {
+"en": "Muinane",
+"es": "Muinane"
+},
+"bmu_Latn": {
+"en": "Somba-Siawari",
+"es": "Somba-Siawari"
+},
+"bmv_Latn": {
+"en": "Bum",
+"es": "Bum"
+},
+"bng_Beng": {
+"en": "Benga",
+"es": "Benga"
+},
+"bnm_Latn": {
+"en": "Batanga",
+"es": "Batanga"
+},
+"bnn_Latn": {
+"en": "Bunun",
+"es": "Bunun"
+},
+"bno_Latn": {
+"en": "Bantoanon",
+"es": "Bantoanon"
+},
+"bnp_Latn": {
+"en": "Bola",
+"es": "Bola"
+},
+"bns_Deva": {
+"en": "Bundeli",
+"es": "Bundeli"
+},
+"boa_Latn": {
+"en": "Bora",
+"es": "Bora"
+},
+"bod_Tibt": {
+"en": "Tibetan",
+"es": "Tibetan"
+},
+"boj_Latn": {
+"en": "Anjam",
+"es": "Anjam"
+},
+"bom_Latn": {
+"en": "Berom",
+"es": "Berom"
+},
+"bor_Latn": {
+"en": "Borôro",
+"es": "Borôro"
+},
+"bos_Latn": {
+"en": "Bosnian",
+"es": "Bosnian"
+},
+"bou_Latn": {
+"en": "Bondei",
+"es": "Bondei"
+},
+"bov_Latn": {
+"en": "Tuwuli",
+"es": "Tuwuli"
+},
+"box_Latn": {
+"en": "Buamu",
+"es": "Buamu"
+},
+"bpr_Latn": {
+"en": "Koronadal Blaan",
+"es": "Koronadal Blaan"
+},
+"bps_Latn": {
+"en": "Sarangani Blaan",
+"es": "Sarangani Blaan"
+},
+"bqc_Latn": {
+"en": "Boko (Benin)",
+"es": "Boko (Benin)"
+},
+"bqg_Latn": {
+"en": "Bago-Kusuntu",
+"es": "Bago-Kusuntu"
+},
+"bqi_Arab": {
+"en": "Bakhtiari",
+"es": "Bakhtiari"
+},
+"bqj_Latn": {
+"en": "Bandial",
+"es": "Bandial"
+},
+"bqp_Latn": {
+"en": "Busa",
+"es": "Busa"
+},
+"bra_Deva": {
+"en": "Braj",
+"es": "Braj"
+},
+"bre_Latn": {
+"en": "Breton",
+"es": "Breton"
+},
+"brh_Arab": {
+"en": "Brahui",
+"es": "Brahui"
+},
+"bri_Latn": {
+"en": "Mokpwe",
+"es": "Mokpwe"
+},
+"bru_Latn": {
+"en": "Eastern Bru",
+"es": "Eastern Bru"
+},
+"brx_Deva": {
+"en": "Bodo (India)",
+"es": "Bodo (India)"
+},
+"bsc_Latn": {
+"en": "Bassari",
+"es": "Bassari"
+},
+"bsh_Arab": {
+"en": "Kati",
+"es": "Kati"
+},
+"bsj_Latn": {
+"en": "Bangwinji",
+"es": "Bangwinji"
+},
+"bsk_Latn": {
+"en": "Burushaski",
+"es": "Burushaski"
+},
+"bsq_Latn": {
+"en": "Bassa",
+"es": "Bassa"
+},
+"bss_Latn": {
+"en": "Akoose",
+"es": "Akoose"
+},
+"bsy_Latn": {
+"en": "Sabah Bisaya",
+"es": "Sabah Bisaya"
+},
+"btd_Latn": {
+"en": "Batak Dairi",
+"es": "Batak Dairi"
+},
+"btm_Latn": {
+"en": "Batak Mandailing",
+"es": "Batak Mandailing"
+},
+"bts_Latn": {
+"en": "Batak Simalungun",
+"es": "Batak Simalungun"
+},
+"btt_Latn": {
+"en": "Bete-Bendi",
+"es": "Bete-Bendi"
+},
+"btv_Arab": {
+"en": "Bateri",
+"es": "Bateri"
+},
+"btx_Latn": {
+"en": "Batak Karo",
+"es": "Batak Karo"
+},
+"bud_Latn": {
+"en": "Ntcham",
+"es": "Ntcham"
+},
+"bug_Latn": {
+"en": "Buginese",
+"es": "Buginese"
+},
+"bul_Cyrl": {
+"en": "Bulgarian",
+"es": "Bulgarian"
+},
+"bum_Latn": {
+"en": "Bulu (Cameroon)",
+"es": "Bulu (Cameroon)"
+},
+"buo_Latn": {
+"en": "Terei",
+"es": "Terei"
+},
+"bus_Latn": {
+"en": "Bokobaru",
+"es": "Bokobaru"
+},
+"bux_Latn": {
+"en": "Boghom",
+"es": "Boghom"
+},
+"bvb_Latn": {
+"en": "Bube",
+"es": "Bube"
+},
+"bvc_Latn": {
+"en": "Baelelea",
+"es": "Baelelea"
+},
+"bvz_Latn": {
+"en": "Bauzi",
+"es": "Bauzi"
+},
+"bwq_Latn": {
+"en": "Southern Bobo Madaré",
+"es": "Southern Bobo Madaré"
+},
+"bwr_Latn": {
+"en": "Bura-Pabir",
+"es": "Bura-Pabir"
+},
+"bwu_Latn": {
+"en": "Buli (Ghana)",
+"es": "Buli (Ghana)"
+},
+"bxf_Latn": {
+"en": "Bilur",
+"es": "Bilur"
+},
+"bxk_Latn": {
+"en": "Bukusu",
+"es": "Bukusu"
+},
+"byc_Latn": {
+"en": "Ubaghara",
+"es": "Ubaghara"
+},
+"byr_Latn": {
+"en": "Baruya",
+"es": "Baruya"
+},
+"bys_Latn": {
+"en": "Burak",
+"es": "Burak"
+},
+"byv_Latn": {
+"en": "Medumba",
+"es": "Medumba"
+},
+"byx_Latn": {
+"en": "Qaqet",
+"es": "Qaqet"
+},
+"bzh_Latn": {
+"en": "Mapos Buang",
+"es": "Mapos Buang"
+},
+"bzi_Thai": {
+"en": "Bisu",
+"es": "Bisu"
+},
+"bzj_Latn": {
+"en": "Belize Kriol English",
+"es": "Belize Kriol English"
+},
+"bzw_Latn": {
+"en": "Basa (Nigeria)",
+"es": "Basa (Nigeria)"
+},
+"caa_Latn": {
+"en": "Chortí",
+"es": "Chortí"
+},
+"cab_Latn": {
+"en": "Garifuna",
+"es": "Garifuna"
+},
+"cac_Latn": {
+"en": "Chuj",
+"es": "Chuj"
+},
+"cak_Latn": {
+"en": "Kaqchikel",
+"es": "Kaqchikel"
+},
+"cap_Latn": {
+"en": "Chipaya",
+"es": "Chipaya"
+},
+"car_Latn": {
+"en": "Galibi Carib",
+"es": "Galibi Carib"
+},
+"cas_Latn": {
+"en": "Tsimané",
+"es": "Tsimané"
+},
+"cat_Latn": {
+"en": "Catalan",
+"es": "Catalan"
+},
+"cax_Latn": {
+"en": "Chiquitano",
+"es": "Chiquitano"
+},
+"cbc_Latn": {
+"en": "Carapana",
+"es": "Carapana"
+},
+"cbi_Latn": {
+"en": "Chachi",
+"es": "Chachi"
+},
+"cbr_Latn": {
+"en": "Cashibo-Cacataibo",
+"es": "Cashibo-Cacataibo"
+},
+"cbs_Latn": {
+"en": "Cashinahua",
+"es": "Cashinahua"
+},
+"cbt_Latn": {
+"en": "Chayahuita",
+"es": "Chayahuita"
+},
+"cbu_Latn": {
+"en": "Candoshi-Shapra",
+"es": "Candoshi-Shapra"
+},
+"cbv_Latn": {
+"en": "Cacua",
+"es": "Cacua"
+},
+"cce_Latn": {
+"en": "Chopi",
+"es": "Chopi"
+},
+"ccg_Latn": {
+"en": "Samba Daka",
+"es": "Samba Daka"
+},
 "cco_Latn": {
 "en": "Comaltepec Chinantec",
 "es": "chinanteco (Comaltepec)"
+},
+"cdj_Deva": {
+"en": "Churahi",
+"es": "Churahi"
+},
+"cdo_Hans": {
+"en": "Min Dong Chinese",
+"es": "Min Dong Chinese"
+},
+"ceb_Latn": {
+"en": "Cebuano",
+"es": "Cebuano"
+},
+"ceg_Latn": {
+"en": "Chamacoco",
+"es": "Chamacoco"
+},
+"cek_Latn": {
+"en": "Eastern Khumi Chin",
+"es": "Eastern Khumi Chin"
+},
+"cen_Latn": {
+"en": "Cen",
+"es": "Cen"
+},
+"ces_Latn": {
+"en": "Czech",
+"es": "Czech"
+},
+"cfa_Latn": {
+"en": "Dijim-Bwilim",
+"es": "Dijim-Bwilim"
+},
+"cfm_Latn": {
+"en": "Falam Chin",
+"es": "Falam Chin"
+},
+"cgc_Latn": {
+"en": "Kagayanen",
+"es": "Kagayanen"
+},
+"cgg_Latn": {
+"en": "Chiga",
+"es": "Chiga"
+},
+"che_Cyrl": {
+"en": "Chechen",
+"es": "Chechen"
 },
 "chf_Latn": {
 "en": "Tabasco Chontal",
@@ -23,9 +1147,57 @@
 "en": "Quiotepec Chinantec",
 "es": "chinanteco (Quiotepec)"
 },
+"chv_Cyrl": {
+"en": "Chuvash",
+"es": "Chuvash"
+},
 "chz_Latn": {
 "en": "Ozumacín Chinantec",
 "es": "chinanteco (Ozumacín)"
+},
+"cjk_Latn": {
+"en": "Chokwe",
+"es": "Chokwe"
+},
+"cjo_Latn": {
+"en": "Ashéninka Pajonal",
+"es": "Ashéninka Pajonal"
+},
+"cjp_Latn": {
+"en": "Cabécar",
+"es": "Cabécar"
+},
+"cjs_Cyrl": {
+"en": "Shor",
+"es": "Shor"
+},
+"ckb_Arab": {
+"en": "Central Kurdish",
+"es": "Central Kurdish"
+},
+"ckl_Latn": {
+"en": "Cibak",
+"es": "Cibak"
+},
+"cko_Latn": {
+"en": "Anufo",
+"es": "Anufo"
+},
+"ckr_Latn": {
+"en": "Kairak",
+"es": "Kairak"
+},
+"ckt_Cyrl": {
+"en": "Chukot",
+"es": "Chukot"
+},
+"cky_Latn": {
+"en": "Cakfem-Mushere",
+"es": "Cakfem-Mushere"
+},
+"cla_Latn": {
+"en": "Ron",
+"es": "Ron"
 },
 "cle_Latn": {
 "en": "Lealao Chinantec",
@@ -35,6 +1207,38 @@
 "en": "Eastern Highland Chatino",
 "es": "chatino (Eastern Highland)"
 },
+"cme_Latn": {
+"en": "Cerma",
+"es": "Cerma"
+},
+"cmn_Hans": {
+"en": "Mandarin Chinese (Han (Simplified variant))",
+"es": "Mandarin Chinese (Han (Simplified variant))"
+},
+"cmn_Hant": {
+"en": "Mandarin Chinese (Han (Traditional variant))",
+"es": "Mandarin Chinese (Han (Traditional variant))"
+},
+"cmo_Khmr": {
+"en": "Central Mnong (Khmer)",
+"es": "Central Mnong (Khmer)"
+},
+"cmo_Latn": {
+"en": "Central Mnong (Latin)",
+"es": "Central Mnong (Latin)"
+},
+"cmr_Latn": {
+"en": "Mro-Khimi Chin",
+"es": "Mro-Khimi Chin"
+},
+"cnh_Latn": {
+"en": "Hakha Chin",
+"es": "Hakha Chin"
+},
+"cni_Latn": {
+"en": "Asháninka",
+"es": "Asháninka"
+},
 "cnl_Latn": {
 "en": "Lalana Chinantec",
 "es": "chinanteco (Lalana)"
@@ -43,25 +1247,129 @@
 "en": "Tepetotutla Chinantec",
 "es": "chinanteco (Tepetotutla)"
 },
+"coe_Latn": {
+"en": "Koreguaje",
+"es": "Koreguaje"
+},
+"cof_Latn": {
+"en": "Colorado",
+"es": "Colorado"
+},
+"cok_Latn": {
+"en": "Santa Teresa Cora",
+"es": "Santa Teresa Cora"
+},
+"con_Latn": {
+"en": "Cofán",
+"es": "Cofán"
+},
+"cor_Latn": {
+"en": "Cornish",
+"es": "Cornish"
+},
+"cot_Latn": {
+"en": "Caquinte",
+"es": "Caquinte"
+},
+"cou_Latn": {
+"en": "Wamey",
+"es": "Wamey"
+},
 "cpa_Latn": {
 "en": "Palantla Chinantec",
 "es": "chinanteco (Palantla)"
+},
+"cpb_Latn": {
+"en": "Ucayali-Yurúa Ashéninka",
+"es": "Ucayali-Yurúa Ashéninka"
+},
+"cpu_Latn": {
+"en": "Pichis Ashéninka",
+"es": "Pichis Ashéninka"
+},
+"cpx_Hans": {
+"en": "Pu-Xian Chinese",
+"es": "Pu-Xian Chinese"
+},
+"cpy_Latn": {
+"en": "South Ucayali Ashéninka",
+"es": "South Ucayali Ashéninka"
+},
+"crh_Cyrl": {
+"en": "Crimean Tatar",
+"es": "Crimean Tatar"
+},
+"crk_Cans": {
+"en": "Plains Cree (Unified Canadian Aboriginal Syllabics)",
+"es": "Plains Cree (Unified Canadian Aboriginal Syllabics)"
+},
+"crk_Latn": {
+"en": "Plains Cree (Latin)",
+"es": "Plains Cree (Latin)"
+},
+"crn_Latn": {
+"en": "El Nayar Cora",
+"es": "El Nayar Cora"
+},
+"crq_Latn": {
+"en": "Iyo'wujwa Chorote",
+"es": "Iyo'wujwa Chorote"
+},
+"crs_Latn": {
+"en": "Seselwa Creole French",
+"es": "Seselwa Creole French"
+},
+"crt_Latn": {
+"en": "Iyojwa'ja Chorote",
+"es": "Iyojwa'ja Chorote"
+},
+"csk_Latn": {
+"en": "Jola-Kasa",
+"es": "Jola-Kasa"
 },
 "cso_Latn": {
 "en": "Sochiapam Chinantec",
 "es": "chinanteco (Sochiapam)"
 },
+"ctd_Latn": {
+"en": "Tedim Chin",
+"es": "Tedim Chin"
+},
 "cte_Latn": {
 "en": "Tepinapa Chinantec",
 "es": "chinanteco (Tepinapa)"
+},
+"ctg_Beng": {
+"en": "Chittagonian",
+"es": "Chittagonian"
 },
 "ctl_Latn": {
 "en": "Tlacoatzintepec Chinantec",
 "es": "chinanteco (Tlacoatzintepec)"
 },
+"cto_Latn": {
+"en": "Emberá-Catío",
+"es": "Emberá-Catío"
+},
+"ctu_Latn": {
+"en": "Chol",
+"es": "Chol"
+},
 "cuc_Latn": {
 "en": "Usila Chinantec",
 "es": "chinanteco (Usila)"
+},
+"cui_Latn": {
+"en": "Cuiba",
+"es": "Cuiba"
+},
+"cuk_Latn": {
+"en": "San Blas Kuna",
+"es": "San Blas Kuna"
+},
+"cul_Latn": {
+"en": "Culina",
+"es": "Culina"
 },
 "cut_Latn": {
 "en": "Teutila Cuicatec",
@@ -71,21 +1379,2041 @@
 "en": "Tepeuxila Cuicatec",
 "es": "cuicateco (Tepeuxila)"
 },
+"cwa_Latn": {
+"en": "Kabwa",
+"es": "Kabwa"
+},
+"cwe_Latn": {
+"en": "Kwere",
+"es": "Kwere"
+},
+"cwt_Latn": {
+"en": "Kuwaataay",
+"es": "Kuwaataay"
+},
 "cya_Latn": {
 "en": "Nopala Chatino",
 "es": "chatino (Nopala)"
+},
+"cym_Latn": {
+"en": "Welsh",
+"es": "Welsh"
+},
+"daa_Latn": {
+"en": "Dangaléat",
+"es": "Dangaléat"
+},
+"dag_Latn": {
+"en": "Dagbani",
+"es": "Dagbani"
+},
+"dah_Latn": {
+"en": "Gwahatike",
+"es": "Gwahatike"
+},
+"dan_Latn": {
+"en": "Danish",
+"es": "Danish"
+},
+"dar_Cyrl": {
+"en": "Dargwa",
+"es": "Dargwa"
+},
+"dav_Latn": {
+"en": "Taita",
+"es": "Taita"
+},
+"dbd_Latn": {
+"en": "Dadiya",
+"es": "Dadiya"
+},
+"dbj_Latn": {
+"en": "Ida'an",
+"es": "Ida'an"
+},
+"dbq_Latn": {
+"en": "Daba",
+"es": "Daba"
+},
+"dcc_Arab": {
+"en": "Deccan",
+"es": "Deccan"
+},
+"ddn_Latn": {
+"en": "Dendi (Benin)",
+"es": "Dendi (Benin)"
+},
+"ded_Latn": {
+"en": "Dedua",
+"es": "Dedua"
+},
+"deg_Latn": {
+"en": "Degema",
+"es": "Degema"
+},
+"des_Latn": {
+"en": "Desano",
+"es": "Desano"
+},
+"deu_Latn": {
+"en": "German",
+"es": "German"
+},
+"dga_Latn": {
+"en": "Southern Dagaare",
+"es": "Southern Dagaare"
+},
+"dgh_Latn": {
+"en": "Dghwede",
+"es": "Dghwede"
+},
+"dgi_Latn": {
+"en": "Northern Dagara",
+"es": "Northern Dagara"
+},
+"dgk_Latn": {
+"en": "Dagba",
+"es": "Dagba"
+},
+"dgo_Deva": {
+"en": "Dogri (individual language)",
+"es": "Dogri (individual language)"
+},
+"dgr_Latn": {
+"en": "Tlicho",
+"es": "Tlicho"
+},
+"dhi_Deva": {
+"en": "Dhimal",
+"es": "Dhimal"
+},
+"did_Latn": {
+"en": "Didinga",
+"es": "Didinga"
+},
+"dig_Latn": {
+"en": "Digo",
+"es": "Digo"
+},
+"dik_Latn": {
+"en": "Southwestern Dinka",
+"es": "Southwestern Dinka"
+},
+"dip_Latn": {
+"en": "Northeastern Dinka",
+"es": "Northeastern Dinka"
+},
+"div_Thaa": {
+"en": "Divehi",
+"es": "Divehi"
+},
+"dje_Latn": {
+"en": "Zarma",
+"es": "Zarma"
+},
+"djk_Latn": {
+"en": "Eastern Maroon Creole",
+"es": "Eastern Maroon Creole"
+},
+"dmk_Arab": {
+"en": "Domaaki",
+"es": "Domaaki"
+},
+"dml_Arab": {
+"en": "Dameli",
+"es": "Dameli"
+},
+"dnj_Latn": {
+"en": "Dan",
+"es": "Dan"
+},
+"dnt_Latn": {
+"en": "Mid Grand Valley Dani",
+"es": "Mid Grand Valley Dani"
+},
+"dnw_Latn": {
+"en": "Western Dani",
+"es": "Western Dani"
+},
+"dop_Latn": {
+"en": "Lukpa",
+"es": "Lukpa"
+},
+"dos_Latn": {
+"en": "Dogosé",
+"es": "Dogosé"
+},
+"dru_Latn": {
+"en": "Rukai",
+"es": "Rukai"
+},
+"dsb_Latn": {
+"en": "Lower Sorbian",
+"es": "Lower Sorbian"
+},
+"dsh_Latn": {
+"en": "Daasanach",
+"es": "Daasanach"
+},
+"dtp_Latn": {
+"en": "Kadazan Dusun",
+"es": "Kadazan Dusun"
+},
+"dts_Latn": {
+"en": "Toro So Dogon",
+"es": "Toro So Dogon"
+},
+"dty_Deva": {
+"en": "Dotyali",
+"es": "Dotyali"
+},
+"dua_Latn": {
+"en": "Duala",
+"es": "Duala"
+},
+"dug_Latn": {
+"en": "Duruma",
+"es": "Duruma"
+},
+"dwr_Latn": {
+"en": "Dawro",
+"es": "Dawro"
+},
+"dyi_Latn": {
+"en": "Djimini Senoufo",
+"es": "Djimini Senoufo"
+},
+"dyo_Latn": {
+"en": "Jola-Fonyi",
+"es": "Jola-Fonyi"
+},
+"dyu_Latn": {
+"en": "Dyula",
+"es": "Dyula"
+},
+"dzg_Latn": {
+"en": "Dazaga",
+"es": "Dazaga"
+},
+"dzo_Tibt": {
+"en": "Dzongkha",
+"es": "Dzongkha"
+},
+"ebu_Latn": {
+"en": "Embu",
+"es": "Embu"
+},
+"ego_Latn": {
+"en": "Eggon",
+"es": "Eggon"
+},
+"eip_Latn": {
+"en": "Eipomek",
+"es": "Eipomek"
+},
+"eiv_Latn": {
+"en": "Askopan",
+"es": "Askopan"
+},
+"eka_Latn": {
+"en": "Ekajuk",
+"es": "Ekajuk"
+},
+"ekk_Latn": {
+"en": "Standard Estonian",
+"es": "Standard Estonian"
+},
+"eko_Latn": {
+"en": "Koti",
+"es": "Koti"
+},
+"ekr_Latn": {
+"en": "Yace",
+"es": "Yace"
+},
+"ell_Grek": {
+"en": "Modern Greek (1453-) (Greek)",
+"es": "Modern Greek (1453-) (Greek)"
+},
+"ell_Grek_cypr1249": {
+"en": "Modern Greek (1453-) (cypr1249)",
+"es": "Modern Greek (1453-) (cypr1249)"
+},
+"elm_Latn": {
+"en": "Eleme",
+"es": "Eleme"
+},
+"emp_Latn": {
+"en": "Northern Emberá",
+"es": "Northern Emberá"
+},
+"enb_Latn": {
+"en": "Markweeta",
+"es": "Markweeta"
+},
+"eng_Latn": {
+"en": "English",
+"es": "English"
+},
+"enx_Latn": {
+"en": "Enxet",
+"es": "Enxet"
+},
+"epo_Latn": {
+"en": "Esperanto",
+"es": "Esperanto"
+},
+"ese_Latn": {
+"en": "Ese Ejja",
+"es": "Ese Ejja"
+},
+"ess_Latn": {
+"en": "Central Siberian Yupik",
+"es": "Central Siberian Yupik"
+},
+"esu_Latn": {
+"en": "Central Yupik",
+"es": "Central Yupik"
+},
+"eto_Latn": {
+"en": "Eton (Cameroon)",
+"es": "Eton (Cameroon)"
+},
+"ets_Latn": {
+"en": "Yekhee",
+"es": "Yekhee"
+},
+"etu_Latn": {
+"en": "Ejagham",
+"es": "Ejagham"
+},
+"eus_Latn": {
+"en": "Basque",
+"es": "Basque"
+},
+"evn_Cyrl": {
+"en": "Evenki",
+"es": "Evenki"
+},
+"ewe_Latn": {
+"en": "Ewe",
+"es": "Ewe"
+},
+"ewo_Latn": {
+"en": "Ewondo",
+"es": "Ewondo"
+},
+"eyo_Latn": {
+"en": "Keiyo",
+"es": "Keiyo"
+},
+"eza_Latn": {
+"en": "Ezaa",
+"es": "Ezaa"
+},
+"fal_Latn": {
+"en": "South Fali",
+"es": "South Fali"
+},
+"fan_Latn": {
+"en": "Fang (Equatorial Guinea)",
+"es": "Fang (Equatorial Guinea)"
+},
+"fao_Latn": {
+"en": "Faroese",
+"es": "Faroese"
+},
+"far_Latn": {
+"en": "Fataleka",
+"es": "Fataleka"
+},
+"fas_Arab": {
+"en": "Persian",
+"es": "Persian"
+},
+"fat_Latn": {
+"en": "Fanti",
+"es": "Fanti"
+},
+"fia_Latn": {
+"en": "Nobiin",
+"es": "Nobiin"
+},
+"fij_Latn": {
+"en": "Fijian",
+"es": "Fijian"
+},
+"fil_Latn": {
+"en": "Filipino",
+"es": "Filipino"
+},
+"fin_Latn": {
+"en": "Finnish",
+"es": "Finnish"
+},
+"fip_Latn": {
+"en": "Fipa",
+"es": "Fipa"
+},
+"fkk_Latn": {
+"en": "Kirya-Konzəl",
+"es": "Kirya-Konzəl"
+},
+"flr_Latn": {
+"en": "Fuliiru",
+"es": "Fuliiru"
+},
+"fmp_Latn": {
+"en": "Fe'fe'",
+"es": "Fe'fe'"
+},
+"fmu_Deva": {
+"en": "Far Western Muria",
+"es": "Far Western Muria"
+},
+"fon_Latn": {
+"en": "Fon",
+"es": "Fon"
+},
+"fra_Latn": {
+"en": "French",
+"es": "French"
+},
+"frd_Latn": {
+"en": "Fordata",
+"es": "Fordata"
+},
+"fry_Latn": {
+"en": "Western Frisian",
+"es": "Western Frisian"
+},
+"fub_Latn": {
+"en": "Adamawa Fulfulde",
+"es": "Adamawa Fulfulde"
+},
+"fuc_Latn": {
+"en": "Pulaar",
+"es": "Pulaar"
+},
+"fue_Latn": {
+"en": "Borgu Fulfulde",
+"es": "Borgu Fulfulde"
+},
+"ful_Latn": {
+"en": "Fulah",
+"es": "Fulah"
+},
+"fuq_Latn": {
+"en": "Central-Eastern Niger Fulfulde",
+"es": "Central-Eastern Niger Fulfulde"
+},
+"fuv_Latn": {
+"en": "Nigerian Fulfulde",
+"es": "Nigerian Fulfulde"
+},
+"gag_Cyrl": {
+"en": "Gagauz (Cyrillic)",
+"es": "Gagauz (Cyrillic)"
+},
+"gag_Latn": {
+"en": "Gagauz (Latin)",
+"es": "Gagauz (Latin)"
+},
+"gai_Latn": {
+"en": "Borei",
+"es": "Borei"
+},
+"gam_Latn": {
+"en": "Kandawo",
+"es": "Kandawo"
+},
+"gau_Telu": {
+"en": "Mudhili Gadaba",
+"es": "Mudhili Gadaba"
+},
+"gbi_Latn": {
+"en": "Galela",
+"es": "Galela"
+},
+"gbk_Deva": {
+"en": "Gaddi",
+"es": "Gaddi"
+},
+"gbm_Deva": {
+"en": "Garhwali",
+"es": "Garhwali"
+},
+"gbo_Latn": {
+"en": "Northern Grebo",
+"es": "Northern Grebo"
+},
+"gbr_Latn": {
+"en": "Gbagyi",
+"es": "Gbagyi"
+},
+"gby_Latn": {
+"en": "Gbari",
+"es": "Gbari"
+},
+"gcc_Latn": {
+"en": "Mali",
+"es": "Mali"
+},
+"gde_Latn": {
+"en": "Gude",
+"es": "Gude"
+},
+"gdf_Latn": {
+"en": "Guduf-Gava",
+"es": "Guduf-Gava"
+},
+"geb_Latn": {
+"en": "Kire",
+"es": "Kire"
+},
+"gej_Latn": {
+"en": "Gen",
+"es": "Gen"
+},
+"ges_Latn": {
+"en": "Geser-Gorom",
+"es": "Geser-Gorom"
+},
+"ggg_Arab": {
+"en": "Gurgula",
+"es": "Gurgula"
+},
+"gid_Latn": {
+"en": "Gidar",
+"es": "Gidar"
+},
+"gig_Arab": {
+"en": "Goaria",
+"es": "Goaria"
+},
+"gil_Latn": {
+"en": "Gilbertese",
+"es": "Gilbertese"
+},
+"giz_Latn": {
+"en": "South Giziga",
+"es": "South Giziga"
+},
+"gjk_Arab": {
+"en": "Kachi Koli",
+"es": "Kachi Koli"
+},
+"gjn_Latn": {
+"en": "Gonja",
+"es": "Gonja"
+},
+"gju_Arab": {
+"en": "Gujari",
+"es": "Gujari"
+},
+"gkn_Latn": {
+"en": "Gokana",
+"es": "Gokana"
+},
+"gld_Cyrl": {
+"en": "Nanai",
+"es": "Nanai"
+},
+"gle_Latn": {
+"en": "Irish",
+"es": "Irish"
+},
+"glg_Latn": {
+"en": "Galician",
+"es": "Galician"
+},
+"glk_Arab": {
+"en": "Gilaki",
+"es": "Gilaki"
+},
+"glv_Latn": {
+"en": "Manx",
+"es": "Manx"
+},
+"glw_Latn": {
+"en": "Glavda",
+"es": "Glavda"
+},
+"gmv_Latn": {
+"en": "Gamo",
+"es": "Gamo"
+},
+"gna_Latn": {
+"en": "Kaansa",
+"es": "Kaansa"
+},
+"gnd_Latn": {
+"en": "Zulgo-Gemzek",
+"es": "Zulgo-Gemzek"
+},
+"gng_Latn": {
+"en": "Ngangam",
+"es": "Ngangam"
+},
+"gof_Latn": {
+"en": "Gofa",
+"es": "Gofa"
+},
+"gog_Latn": {
+"en": "Gogo",
+"es": "Gogo"
+},
+"gol_Latn": {
+"en": "Gola",
+"es": "Gola"
+},
+"gom_Deva": {
+"en": "Goan Konkani",
+"es": "Goan Konkani"
+},
+"gor_Latn": {
+"en": "Gorontalo",
+"es": "Gorontalo"
+},
+"gqr_Latn": {
+"en": "Gor",
+"es": "Gor"
+},
+"grc_Grek": {
+"en": "Ancient Greek (to 1453)",
+"es": "Ancient Greek (to 1453)"
+},
+"gri_Latn": {
+"en": "Ghari",
+"es": "Ghari"
+},
+"grn_Latn": {
+"en": "Guarani",
+"es": "Guarani"
+},
+"grt_Beng": {
+"en": "Garo",
+"es": "Garo"
+},
+"gsl_Latn": {
+"en": "Gusilay",
+"es": "Gusilay"
+},
+"gso_Latn": {
+"en": "Southwest Gbaya",
+"es": "Southwest Gbaya"
+},
+"gub_Latn": {
+"en": "Guajajára",
+"es": "Guajajára"
+},
+"guc_Latn": {
+"en": "Wayuu",
+"es": "Wayuu"
+},
+"gud_Latn": {
+"en": "Yocoboué Dida",
+"es": "Yocoboué Dida"
+},
+"gug_Latn": {
+"en": "Paraguayan Guaraní",
+"es": "Paraguayan Guaraní"
+},
+"guh_Latn": {
+"en": "Guahibo",
+"es": "Guahibo"
+},
+"gui_Latn": {
+"en": "Eastern Bolivian Guaraní",
+"es": "Eastern Bolivian Guaraní"
+},
+"guj_Gujr": {
+"en": "Gujarati",
+"es": "Gujarati"
+},
+"guk_Ethi": {
+"en": "Gumuz",
+"es": "Gumuz"
+},
+"gum_Latn": {
+"en": "Guambiano",
+"es": "Guambiano"
+},
+"guo_Latn": {
+"en": "Guayabero",
+"es": "Guayabero"
+},
+"guq_Latn": {
+"en": "Aché",
+"es": "Aché"
+},
+"gur_Latn": {
+"en": "Farefare",
+"es": "Farefare"
+},
+"guu_Latn": {
+"en": "Yanomamö",
+"es": "Yanomamö"
+},
+"gux_Latn": {
+"en": "Gourmanchéma",
+"es": "Gourmanchéma"
+},
+"guz_Latn": {
+"en": "Gusii",
+"es": "Gusii"
+},
+"gvc_Latn": {
+"en": "Guanano",
+"es": "Guanano"
+},
+"gvl_Latn": {
+"en": "Gulay",
+"es": "Gulay"
+},
+"gwc_Arab": {
+"en": "Gawri",
+"es": "Gawri"
+},
+"gwe_Latn": {
+"en": "Gweno",
+"es": "Gweno"
+},
+"gwi_Latn": {
+"en": "Gwichʼin",
+"es": "Gwichʼin"
+},
+"gwr_Latn": {
+"en": "Gwere",
+"es": "Gwere"
+},
+"gwt_Arab": {
+"en": "Gawar-Bati",
+"es": "Gawar-Bati"
+},
+"gym_Latn": {
+"en": "Ngäbere",
+"es": "Ngäbere"
+},
+"gyr_Latn": {
+"en": "Guarayu",
+"es": "Guarayu"
+},
+"gyz_Latn": {
+"en": "Geji",
+"es": "Geji"
+},
+"had_Latn": {
+"en": "Hatam",
+"es": "Hatam"
+},
+"hag_Latn": {
+"en": "Hanga",
+"es": "Hanga"
+},
+"hah_Latn": {
+"en": "Hahon",
+"es": "Hahon"
+},
+"hak_Latn": {
+"en": "Hakka Chinese",
+"es": "Hakka Chinese"
+},
+"hao_Latn": {
+"en": "Hakö",
+"es": "Hakö"
+},
+"hap_Latn": {
+"en": "Hupla",
+"es": "Hupla"
+},
+"hat_Latn": {
+"en": "Haitian",
+"es": "Haitian"
+},
+"hau_Latn": {
+"en": "Hausa",
+"es": "Hausa"
+},
+"haw_Latn": {
+"en": "Hawaiian",
+"es": "Hawaiian"
+},
+"hay_Latn": {
+"en": "Haya",
+"es": "Haya"
+},
+"hbb_Latn": {
+"en": "Huba",
+"es": "Huba"
+},
+"hch_Latn": {
+"en": "Huichol",
+"es": "Huichol"
+},
+"heb_Hebr": {
+"en": "Hebrew",
+"es": "Hebrew"
+},
+"heh_Latn": {
+"en": "Hehe",
+"es": "Hehe"
+},
+"her_Latn": {
+"en": "Herero",
+"es": "Herero"
+},
+"hia_Latn": {
+"en": "Lamang",
+"es": "Lamang"
+},
+"hif_Latn": {
+"en": "Fiji Hindi",
+"es": "Fiji Hindi"
+},
+"hig_Latn": {
+"en": "Kamwe",
+"es": "Kamwe"
+},
+"hil_Latn": {
+"en": "Hiligaynon",
+"es": "Hiligaynon"
+},
+"hin_Deva": {
+"en": "Hindi",
+"es": "Hindi"
+},
+"hkk_Latn": {
+"en": "Hunjara-Kaina Ke",
+"es": "Hunjara-Kaina Ke"
+},
+"hla_Latn": {
+"en": "Halia",
+"es": "Halia"
+},
+"hlb_Deva": {
+"en": "Halbi",
+"es": "Halbi"
+},
+"hlt_Latn": {
+"en": "Matu Chin",
+"es": "Matu Chin"
+},
+"hne_Deva": {
+"en": "Chhattisgarhi",
+"es": "Chhattisgarhi"
+},
+"hnn_Latn": {
+"en": "Hanunoo",
+"es": "Hanunoo"
+},
+"hno_Arab": {
+"en": "Northern Hindko",
+"es": "Northern Hindko"
+},
+"hns_Latn": {
+"en": "Caribbean Hindustani",
+"es": "Caribbean Hindustani"
+},
+"hoc_Orya": {
+"en": "Ho",
+"es": "Ho"
+},
+"hrv_Latn": {
+"en": "Croatian",
+"es": "Croatian"
+},
+"hsb_Latn": {
+"en": "Upper Sorbian",
+"es": "Upper Sorbian"
+},
+"hto_Latn": {
+"en": "Minica Huitoto",
+"es": "Minica Huitoto"
+},
+"hub_Latn": {
+"en": "Huambisa",
+"es": "Huambisa"
 },
 "hue_Latn": {
 "en": "San Francisco Del Mar Huave",
 "es": "huave (San Francisco Del Mar)"
 },
+"hui_Latn": {
+"en": "Huli",
+"es": "Huli"
+},
+"hul_Latn": {
+"en": "Hula",
+"es": "Hula"
+},
+"hun_Latn": {
+"en": "Hungarian",
+"es": "Hungarian"
+},
+"hus_Latn": {
+"en": "Huastec",
+"es": "Huastec"
+},
+"huu_Latn": {
+"en": "Murui Huitoto",
+"es": "Murui Huitoto"
+},
 "huv_Latn": {
 "en": "San Mateo Del Mar Huave",
 "es": "huave (San Mateo Del Mar)"
 },
+"hux_Latn": {
+"en": "Nüpode Huitoto",
+"es": "Nüpode Huitoto"
+},
+"hvn_Latn": {
+"en": "Sabu",
+"es": "Sabu"
+},
+"hwc_Latn": {
+"en": "Hawai'i Creole English",
+"es": "Hawai'i Creole English"
+},
+"hwo_Latn": {
+"en": "Hwana",
+"es": "Hwana"
+},
+"hye_Armn": {
+"en": "Armenian",
+"es": "Armenian"
+},
+"hyw_Armn": {
+"en": "Western Armenian",
+"es": "Western Armenian"
+},
+"iba_Latn": {
+"en": "Iban",
+"es": "Iban"
+},
+"ibb_Latn": {
+"en": "Ibibio",
+"es": "Ibibio"
+},
+"ibo_Latn": {
+"en": "Igbo",
+"es": "Igbo"
+},
+"icr_Latn": {
+"en": "Islander Creole English",
+"es": "Islander Creole English"
+},
+"ida_Latn": {
+"en": "Idakho-Isukha-Tiriki",
+"es": "Idakho-Isukha-Tiriki"
+},
+"idd_Latn": {
+"en": "Ede Idaca",
+"es": "Ede Idaca"
+},
+"idu_Latn": {
+"en": "Idoma",
+"es": "Idoma"
+},
+"ifa_Latn": {
+"en": "Amganad Ifugao",
+"es": "Amganad Ifugao"
+},
+"ifb_Latn": {
+"en": "Batad Ifugao",
+"es": "Batad Ifugao"
+},
+"ife_Latn": {
+"en": "Ifè",
+"es": "Ifè"
+},
+"ifk_Latn": {
+"en": "Tuwali Ifugao",
+"es": "Tuwali Ifugao"
+},
+"ifu_Latn": {
+"en": "Mayoyao Ifugao",
+"es": "Mayoyao Ifugao"
+},
+"ify_Latn": {
+"en": "Keley-I Kallahan",
+"es": "Keley-I Kallahan"
+},
+"igl_Latn": {
+"en": "Igala",
+"es": "Igala"
+},
+"ign_Latn": {
+"en": "Ignaciano",
+"es": "Ignaciano"
+},
+"ijc_Latn": {
+"en": "Izon",
+"es": "Izon"
+},
+"ijn_Latn": {
+"en": "Kalabari",
+"es": "Kalabari"
+},
+"ikk_Latn": {
+"en": "Ika",
+"es": "Ika"
+},
+"ikw_Latn": {
+"en": "Ikwere",
+"es": "Ikwere"
+},
+"ilb_Latn": {
+"en": "Ila",
+"es": "Ila"
+},
+"ilo_Latn": {
+"en": "Iloko",
+"es": "Iloko"
+},
+"imo_Latn": {
+"en": "Imbongu",
+"es": "Imbongu"
+},
+"ina_Latn": {
+"en": "Interlingua (International Auxiliary Language Association)",
+"es": "Interlingua (International Auxiliary Language Association)"
+},
+"inb_Latn": {
+"en": "Inga",
+"es": "Inga"
+},
+"ind_Latn": {
+"en": "Indonesian",
+"es": "Indonesian"
+},
+"iou_Latn": {
+"en": "Tuma-Irumu",
+"es": "Tuma-Irumu"
+},
+"ipi_Latn": {
+"en": "Ipili",
+"es": "Ipili"
+},
+"ipk_Latn": {
+"en": "Inupiaq",
+"es": "Inupiaq"
+},
+"iqw_Latn": {
+"en": "Ikwo",
+"es": "Ikwo"
+},
+"iri_Latn": {
+"en": "Rigwe",
+"es": "Rigwe"
+},
+"irk_Latn": {
+"en": "Iraqw",
+"es": "Iraqw"
+},
+"ish_Latn": {
+"en": "Esan",
+"es": "Esan"
+},
+"isl_Latn": {
+"en": "Icelandic",
+"es": "Icelandic"
+},
+"iso_Latn": {
+"en": "Isoko",
+"es": "Isoko"
+},
+"ita_Latn": {
+"en": "Italian",
+"es": "Italian"
+},
+"itl_Cyrl": {
+"en": "Itelmen",
+"es": "Itelmen"
+},
+"its_Latn": {
+"en": "Isekiri",
+"es": "Isekiri"
+},
+"itv_Latn": {
+"en": "Itawit",
+"es": "Itawit"
+},
+"itw_Latn": {
+"en": "Ito",
+"es": "Ito"
+},
+"itz_Latn": {
+"en": "Itzá",
+"es": "Itzá"
+},
+"ixl_Latn": {
+"en": "Ixil",
+"es": "Ixil"
+},
+"izr_Latn": {
+"en": "Izere",
+"es": "Izere"
+},
+"izz_Latn": {
+"en": "Izii",
+"es": "Izii"
+},
+"jac_Latn": {
+"en": "Popti'",
+"es": "Popti'"
+},
+"jal_Latn": {
+"en": "Yalahatan",
+"es": "Yalahatan"
+},
+"jam_Latn": {
+"en": "Jamaican Creole English",
+"es": "Jamaican Creole English"
+},
+"jav_Latn": {
+"en": "Javanese",
+"es": "Javanese"
+},
+"jax_Latn": {
+"en": "Jambi Malay",
+"es": "Jambi Malay"
+},
+"jbu_Latn": {
+"en": "Jukun Takum",
+"es": "Jukun Takum"
+},
+"jen_Latn": {
+"en": "Dza",
+"es": "Dza"
+},
+"jic_Latn": {
+"en": "Tol",
+"es": "Tol"
+},
+"jiv_Latn": {
+"en": "Shuar",
+"es": "Shuar"
+},
+"jmc_Latn": {
+"en": "Machame",
+"es": "Machame"
+},
+"jmd_Latn": {
+"en": "Yamdena",
+"es": "Yamdena"
+},
 "jmx_Latn": {
 "en": "Western Juxtlahuaca Mixtec",
 "es": "mixteco (Western Juxtlahuaca)"
+},
+"jpn_Jpan": {
+"en": "Japanese",
+"es": "Japanese"
+},
+"jqr_Latn": {
+"en": "Jaqaru",
+"es": "Jaqaru"
+},
+"juk_Latn": {
+"en": "Wapan",
+"es": "Wapan"
+},
+"jun_Orya": {
+"en": "Juang",
+"es": "Juang"
+},
+"juo_Latn": {
+"en": "Jiba",
+"es": "Jiba"
+},
+"jvn_Latn": {
+"en": "Caribbean Javanese",
+"es": "Caribbean Javanese"
+},
+"kaa_Cyrl": {
+"en": "Kara-Kalpak",
+"es": "Kara-Kalpak"
+},
+"kab_Latn": {
+"en": "Kabyle",
+"es": "Kabyle"
+},
+"kac_Latn": {
+"en": "Kachin",
+"es": "Kachin"
+},
+"kai_Latn": {
+"en": "Karekare",
+"es": "Karekare"
+},
+"kaj_Latn": {
+"en": "Jju",
+"es": "Jju"
+},
+"kak_Latn": {
+"en": "Kalanguya",
+"es": "Kalanguya"
+},
+"kam_Latn": {
+"en": "Kamba (Kenya)",
+"es": "Kamba (Kenya)"
+},
+"kan_Knda": {
+"en": "Kannada",
+"es": "Kannada"
+},
+"kao_Latn": {
+"en": "Xaasongaxango",
+"es": "Xaasongaxango"
+},
+"kaq_Latn": {
+"en": "Capanahua",
+"es": "Capanahua"
+},
+"kas_Arab": {
+"en": "Kashmiri",
+"es": "Kashmiri"
+},
+"kat_Geor": {
+"en": "Georgian",
+"es": "Georgian"
+},
+"kay_Latn": {
+"en": "Kamayurá",
+"es": "Kamayurá"
+},
+"kaz_Cyrl": {
+"en": "Kazakh",
+"es": "Kazakh"
+},
+"kbd_Cyrl": {
+"en": "Kabardian",
+"es": "Kabardian"
+},
+"kbl_Latn": {
+"en": "Kanembu",
+"es": "Kanembu"
+},
+"kbo_Latn": {
+"en": "Keliko",
+"es": "Keliko"
+},
+"kbp_Latn": {
+"en": "Kabiyè",
+"es": "Kabiyè"
+},
+"kbq_Latn": {
+"en": "Kamano",
+"es": "Kamano"
+},
+"kbr_Latn": {
+"en": "Kafa",
+"es": "Kafa"
+},
+"kbt_Latn": {
+"en": "Abadi",
+"es": "Abadi"
+},
+"kby_Latn": {
+"en": "Manga Kanuri",
+"es": "Manga Kanuri"
+},
+"kca_Cyrl": {
+"en": "Khanty",
+"es": "Khanty"
+},
+"kcg_Latn": {
+"en": "Tyap",
+"es": "Tyap"
+},
+"kcn_Latn": {
+"en": "Nubi",
+"es": "Nubi"
+},
+"kcq_Latn": {
+"en": "Kamo",
+"es": "Kamo"
+},
+"kdc_Latn": {
+"en": "Kutu",
+"es": "Kutu"
+},
+"kde_Latn": {
+"en": "Makonde",
+"es": "Makonde"
+},
+"kdh_Latn": {
+"en": "Tem",
+"es": "Tem"
+},
+"kdi_Latn": {
+"en": "Kumam",
+"es": "Kumam"
+},
+"kdj_Latn": {
+"en": "Karamojong",
+"es": "Karamojong"
+},
+"kdl_Latn": {
+"en": "Tsikimba",
+"es": "Tsikimba"
+},
+"kdn_Latn": {
+"en": "Kunda",
+"es": "Kunda"
+},
+"kdt_Khmr": {
+"en": "Kuy",
+"es": "Kuy"
+},
+"kea_Latn": {
+"en": "Kabuverdianu",
+"es": "Kabuverdianu"
+},
+"kek_Latn": {
+"en": "Kekchí",
+"es": "Kekchí"
+},
+"ken_Latn": {
+"en": "Kenyang",
+"es": "Kenyang"
+},
+"keo_Latn": {
+"en": "Kakwa",
+"es": "Kakwa"
+},
+"ker_Latn": {
+"en": "Kera",
+"es": "Kera"
+},
+"keu_Latn": {
+"en": "Akebu",
+"es": "Akebu"
+},
+"key_Telu": {
+"en": "Kupia",
+"es": "Kupia"
+},
+"kez_Latn": {
+"en": "Kukele",
+"es": "Kukele"
+},
+"kfb_Deva": {
+"en": "Northwestern Kolami",
+"es": "Northwestern Kolami"
+},
+"kff_Telu": {
+"en": "Koya",
+"es": "Koya"
+},
+"kfk_Deva": {
+"en": "Kinnauri",
+"es": "Kinnauri"
+},
+"kfq_Deva": {
+"en": "Korku",
+"es": "Korku"
+},
+"kfr_Gujr": {
+"en": "Kachhi",
+"es": "Kachhi"
+},
+"kfw_Latn": {
+"en": "Kharam Naga",
+"es": "Kharam Naga"
+},
+"kfx_Deva": {
+"en": "Kullu Pahari",
+"es": "Kullu Pahari"
+},
+"kha_Latn": {
+"en": "Khasi",
+"es": "Khasi"
+},
+"khg_Tibt": {
+"en": "Khams Tibetan",
+"es": "Khams Tibetan"
+},
+"khk_Cyrl": {
+"en": "Halh Mongolian",
+"es": "Halh Mongolian"
+},
+"khm_Khmr": {
+"en": "Khmer",
+"es": "Khmer"
+},
+"khq_Latn": {
+"en": "Koyra Chiini Songhay",
+"es": "Koyra Chiini Songhay"
+},
+"khw_Arab": {
+"en": "Khowar",
+"es": "Khowar"
+},
+"kia_Latn": {
+"en": "Kim",
+"es": "Kim"
+},
+"kij_Latn": {
+"en": "Kilivila",
+"es": "Kilivila"
+},
+"kik_Latn": {
+"en": "Kikuyu",
+"es": "Kikuyu"
+},
+"kin_Latn": {
+"en": "Kinyarwanda",
+"es": "Kinyarwanda"
+},
+"kir_Cyrl": {
+"en": "Kirghiz",
+"es": "Kirghiz"
+},
+"kix_Latn": {
+"en": "Khiamniungan Naga",
+"es": "Khiamniungan Naga"
+},
+"kjb_Latn": {
+"en": "Q'anjob'al",
+"es": "Q'anjob'al"
+},
+"kjc_Latn": {
+"en": "Coastal Konjo",
+"es": "Coastal Konjo"
+},
+"kje_Latn": {
+"en": "Kisar",
+"es": "Kisar"
+},
+"kjg_Latn": {
+"en": "Khmu",
+"es": "Khmu"
+},
+"kjh_Cyrl": {
+"en": "Khakas",
+"es": "Khakas"
+},
+"kjk_Latn": {
+"en": "Highland Konjo",
+"es": "Highland Konjo"
+},
+"kki_Latn": {
+"en": "Kagulu",
+"es": "Kagulu"
+},
+"kkj_Latn": {
+"en": "Kako",
+"es": "Kako"
+},
+"kle_Deva": {
+"en": "Kulung (Nepal)",
+"es": "Kulung (Nepal)"
+},
+"kln_Latn": {
+"en": "Kalenjin",
+"es": "Kalenjin"
+},
+"kls_Latn": {
+"en": "Kalasha",
+"es": "Kalasha"
+},
+"klu_Latn": {
+"en": "Klao",
+"es": "Klao"
+},
+"klv_Latn": {
+"en": "Maskelynes",
+"es": "Maskelynes"
+},
+"klw_Latn": {
+"en": "Tado",
+"es": "Tado"
+},
+"kma_Latn": {
+"en": "Konni",
+"es": "Konni"
+},
+"kmd_Latn": {
+"en": "Majukayang Kalinga",
+"es": "Majukayang Kalinga"
+},
+"kml_Latn": {
+"en": "Tanudan Kalinga",
+"es": "Tanudan Kalinga"
+},
+"kmr_Arab": {
+"en": "Northern Kurdish (Arabic)",
+"es": "Northern Kurdish (Arabic)"
+},
+"kmr_Cyrl": {
+"en": "Northern Kurdish (Cyrillic)",
+"es": "Northern Kurdish (Cyrillic)"
+},
+"kmr_Latn": {
+"en": "Northern Kurdish (Latin)",
+"es": "Northern Kurdish (Latin)"
+},
+"kmu_Latn": {
+"en": "Kanite",
+"es": "Kanite"
+},
+"kmy_Latn": {
+"en": "Koma",
+"es": "Koma"
+},
+"kna_Latn": {
+"en": "Dera (Nigeria)",
+"es": "Dera (Nigeria)"
+},
+"knb_Latn": {
+"en": "Lubuagan Kalinga",
+"es": "Lubuagan Kalinga"
+},
+"knc_Latn": {
+"en": "Central Kanuri",
+"es": "Central Kanuri"
+},
+"kne_Latn": {
+"en": "Kankanaey",
+"es": "Kankanaey"
+},
+"knf_Latn": {
+"en": "Mankanya",
+"es": "Mankanya"
+},
+"knj_Latn": {
+"en": "Western Kanjobal",
+"es": "Western Kanjobal"
+},
+"knk_Latn": {
+"en": "Kuranko",
+"es": "Kuranko"
+},
+"knn_Deva": {
+"en": "Konkani (individual language)",
+"es": "Konkani (individual language)"
+},
+"kno_Latn": {
+"en": "Kono (Sierra Leone)",
+"es": "Kono (Sierra Leone)"
+},
+"kog_Latn": {
+"en": "Cogui",
+"es": "Cogui"
+},
+"kol_Latn": {
+"en": "Kol (Papua New Guinea)",
+"es": "Kol (Papua New Guinea)"
+},
+"koo_Latn": {
+"en": "Konzo",
+"es": "Konzo"
+},
+"kor_Hang": {
+"en": "Korean",
+"es": "Korean"
+},
+"kpo_Latn": {
+"en": "Ikposo",
+"es": "Ikposo"
+},
+"kpq_Latn": {
+"en": "Korupun-Sela",
+"es": "Korupun-Sela"
+},
+"kps_Latn": {
+"en": "Tehit",
+"es": "Tehit"
+},
+"kpv_Cyrl": {
+"en": "Komi-Zyrian",
+"es": "Komi-Zyrian"
+},
+"kpy_Cyrl": {
+"en": "Koryak",
+"es": "Koryak"
+},
+"kpz_Latn": {
+"en": "Kupsabiny",
+"es": "Kupsabiny"
+},
+"kqe_Latn": {
+"en": "Kalagan",
+"es": "Kalagan"
+},
+"kqo_Latn": {
+"en": "Eastern Krahn",
+"es": "Eastern Krahn"
+},
+"kqp_Latn": {
+"en": "Kimré",
+"es": "Kimré"
+},
+"kqr_Latn": {
+"en": "Kimaragang",
+"es": "Kimaragang"
+},
+"kqy_Ethi": {
+"en": "Koorete",
+"es": "Koorete"
+},
+"krc_Cyrl": {
+"en": "Karachay-Balkar",
+"es": "Karachay-Balkar"
+},
+"kri_Latn": {
+"en": "Krio",
+"es": "Krio"
+},
+"krj_Latn": {
+"en": "Kinaray-A",
+"es": "Kinaray-A"
+},
+"krl_Latn": {
+"en": "Karelian",
+"es": "Karelian"
+},
+"krr_Khmr": {
+"en": "Krung",
+"es": "Krung"
+},
+"krs_Latn": {
+"en": "Gbaya (Sudan)",
+"es": "Gbaya (Sudan)"
+},
+"kru_Deva": {
+"en": "Kurukh",
+"es": "Kurukh"
+},
+"krx_Latn": {
+"en": "Karon",
+"es": "Karon"
+},
+"ksb_Latn": {
+"en": "Shambala",
+"es": "Shambala"
+},
+"ksd_Latn": {
+"en": "Kuanua",
+"es": "Kuanua"
+},
+"ksf_Latn": {
+"en": "Bafia",
+"es": "Bafia"
+},
+"ksr_Latn": {
+"en": "Borong",
+"es": "Borong"
+},
+"kss_Latn": {
+"en": "Southern Kisi",
+"es": "Southern Kisi"
+},
+"ksz_Deva": {
+"en": "Kodaku",
+"es": "Kodaku"
+},
+"ktb_Ethi": {
+"en": "Kambaata",
+"es": "Kambaata"
+},
+"ktj_Latn": {
+"en": "Plapo Krumen",
+"es": "Plapo Krumen"
+},
+"kto_Latn": {
+"en": "Kuot",
+"es": "Kuot"
+},
+"kua_Latn": {
+"en": "Kuanyama",
+"es": "Kuanyama"
+},
+"kub_Latn": {
+"en": "Kutep",
+"es": "Kutep"
+},
+"kue_Latn": {
+"en": "Kuman (Papua New Guinea)",
+"es": "Kuman (Papua New Guinea)"
+},
+"kuh_Latn": {
+"en": "Kushi",
+"es": "Kushi"
+},
+"kum_Cyrl": {
+"en": "Kumyk",
+"es": "Kumyk"
+},
+"kur_Arab": {
+"en": "Kurdish",
+"es": "Kurdish"
+},
+"kus_Latn": {
+"en": "Kusaal",
+"es": "Kusaal"
+},
+"kvn_Latn": {
+"en": "Border Kuna",
+"es": "Border Kuna"
+},
+"kvw_Latn": {
+"en": "Wersing",
+"es": "Wersing"
+},
+"kvx_Arab": {
+"en": "Parkari Koli",
+"es": "Parkari Koli"
+},
+"kwd_Latn": {
+"en": "Kwaio",
+"es": "Kwaio"
+},
+"kwf_Latn": {
+"en": "Kwara'ae",
+"es": "Kwara'ae"
+},
+"kwi_Latn": {
+"en": "Awa-Cuaiquer",
+"es": "Awa-Cuaiquer"
+},
+"kwm_Latn": {
+"en": "Kwambi",
+"es": "Kwambi"
+},
+"kxc_Ethi": {
+"en": "Konso",
+"es": "Konso"
+},
+"kxf_Latn": {
+"en": "Manumanaw Karen",
+"es": "Manumanaw Karen"
+},
+"kxm_Thai": {
+"en": "Northern Khmer",
+"es": "Northern Khmer"
+},
+"kxp_Arab": {
+"en": "Wadiyara Koli",
+"es": "Wadiyara Koli"
+},
+"kyb_Latn": {
+"en": "Butbut Kalinga",
+"es": "Butbut Kalinga"
+},
+"kyc_Latn": {
+"en": "Kyaka",
+"es": "Kyaka"
+},
+"kyf_Latn": {
+"en": "Kouya",
+"es": "Kouya"
+},
+"kyg_Latn": {
+"en": "Keyagana",
+"es": "Keyagana"
+},
+"kyo_Latn": {
+"en": "Kelon",
+"es": "Kelon"
+},
+"kyq_Latn": {
+"en": "Kenga",
+"es": "Kenga"
+},
+"kyu_Kali": {
+"en": "Western Kayah",
+"es": "Western Kayah"
+},
+"kyx_Latn": {
+"en": "Rapoisi",
+"es": "Rapoisi"
+},
+"kyz_Latn": {
+"en": "Kayabí",
+"es": "Kayabí"
+},
+"kzf_Latn": {
+"en": "Da'a Kaili",
+"es": "Da'a Kaili"
+},
+"kzi_Latn": {
+"en": "Kelabit",
+"es": "Kelabit"
+},
+"lac_Latn": {
+"en": "Lacandon",
+"es": "Lacandon"
+},
+"lag_Latn": {
+"en": "Rangi",
+"es": "Rangi"
+},
+"laj_Latn": {
+"en": "Lango (Uganda)",
+"es": "Lango (Uganda)"
+},
+"lam_Latn": {
+"en": "Lamba",
+"es": "Lamba"
+},
+"lao_Laoo": {
+"en": "Lao",
+"es": "Lao"
+},
+"las_Latn": {
+"en": "Lama (Togo)",
+"es": "Lama (Togo)"
+},
+"lat_Latn": {
+"en": "Latin",
+"es": "Latin"
+},
+"lav_Latn": {
+"en": "Latvian",
+"es": "Latvian"
+},
+"law_Latn": {
+"en": "Lauje",
+"es": "Lauje"
+},
+"lbj_Tibt": {
+"en": "Ladakhi",
+"es": "Ladakhi"
+},
+"lbw_Latn": {
+"en": "Tolaki",
+"es": "Tolaki"
+},
+"lcm_Latn": {
+"en": "Tungag",
+"es": "Tungag"
+},
+"lcp_Thai": {
+"en": "Western Lawa",
+"es": "Western Lawa"
+},
+"ldb_Latn": {
+"en": "Dũya",
+"es": "Dũya"
+},
+"led_Latn": {
+"en": "Lendu",
+"es": "Lendu"
+},
+"lee_Latn": {
+"en": "Lyélé",
+"es": "Lyélé"
+},
+"lef_Latn": {
+"en": "Lelemi",
+"es": "Lelemi"
+},
+"lem_Latn": {
+"en": "Nomaande",
+"es": "Nomaande"
+},
+"lew_Latn": {
+"en": "Ledo Kaili",
+"es": "Ledo Kaili"
+},
+"lex_Latn": {
+"en": "Luang",
+"es": "Luang"
+},
+"lgg_Latn": {
+"en": "Lugbara",
+"es": "Lugbara"
+},
+"lgl_Latn": {
+"en": "Wala",
+"es": "Wala"
+},
+"lhu_Latn": {
+"en": "Lahu",
+"es": "Lahu"
+},
+"lia_Latn": {
+"en": "West-Central Limba",
+"es": "West-Central Limba"
+},
+"lid_Latn": {
+"en": "Nyindrou",
+"es": "Nyindrou"
+},
+"lif_Deva": {
+"en": "Limbu",
+"es": "Limbu"
+},
+"lij_Latn": {
+"en": "Ligurian",
+"es": "Ligurian"
+},
+"lin_Latn": {
+"en": "Lingala",
+"es": "Lingala"
+},
+"lip_Latn": {
+"en": "Sekpele",
+"es": "Sekpele"
+},
+"lir_Latn": {
+"en": "Liberian English",
+"es": "Liberian English"
+},
+"lis_Lisu": {
+"en": "Lisu",
+"es": "Lisu"
+},
+"lit_Latn": {
+"en": "Lithuanian",
+"es": "Lithuanian"
+},
+"lje_Latn": {
+"en": "Rampi",
+"es": "Rampi"
+},
+"ljp_Latn": {
+"en": "Lampung Api",
+"es": "Lampung Api"
+},
+"lkb_Latn": {
+"en": "Kabras",
+"es": "Kabras"
+},
+"lke_Latn": {
+"en": "Kenyi",
+"es": "Kenyi"
+},
+"lla_Latn": {
+"en": "Lala-Roba",
+"es": "Lala-Roba"
+},
+"lld_Latn_gherd": {
+"en": "Ladin (gherd)",
+"es": "Ladin (gherd)"
+},
+"lld_Latn_valbadia": {
+"en": "Ladin (valbadia)",
+"es": "Ladin (valbadia)"
+},
+"llg_Latn": {
+"en": "Lole",
+"es": "Lole"
+},
+"lln_Latn": {
+"en": "Lele (Chad)",
+"es": "Lele (Chad)"
+},
+"lme_Latn": {
+"en": "Pévé",
+"es": "Pévé"
+},
+"lnd_Latn": {
+"en": "Lundayeh",
+"es": "Lundayeh"
+},
+"lns_Latn": {
+"en": "Lamnso'",
+"es": "Lamnso'"
+},
+"lnu_Latn": {
+"en": "Longuda",
+"es": "Longuda"
+},
+"loa_Latn": {
+"en": "Loloda",
+"es": "Loloda"
+},
+"lob_Latn": {
+"en": "Lobi",
+"es": "Lobi"
+},
+"lok_Latn": {
+"en": "Loko",
+"es": "Loko"
+},
+"lom_Latn": {
+"en": "Loma (Liberia)",
+"es": "Loma (Liberia)"
+},
+"lon_Latn": {
+"en": "Malawi Lomwe",
+"es": "Malawi Lomwe"
+},
+"loq_Latn": {
+"en": "Lobala",
+"es": "Lobala"
+},
+"lrk_Arab": {
+"en": "Loarki",
+"es": "Loarki"
+},
+"lsi_Latn": {
+"en": "Lashi",
+"es": "Lashi"
+},
+"lsm_Latn": {
+"en": "Saamia",
+"es": "Saamia"
+},
+"lss_Arab": {
+"en": "Lasi",
+"es": "Lasi"
+},
+"ltg_Latn": {
+"en": "Latgalian",
+"es": "Latgalian"
+},
+"lth_Latn": {
+"en": "Thur",
+"es": "Thur"
+},
+"lto_Latn": {
+"en": "Tsotso",
+"es": "Tsotso"
+},
+"ltz_Latn": {
+"en": "Luxembourgish",
+"es": "Luxembourgish"
+},
+"lua_Latn": {
+"en": "Luba-Lulua",
+"es": "Luba-Lulua"
+},
+"luc_Latn": {
+"en": "Aringa",
+"es": "Aringa"
+},
+"lug_Latn": {
+"en": "Ganda",
+"es": "Ganda"
+},
+"luo_Latn": {
+"en": "Luo (Kenya and Tanzania)",
+"es": "Luo (Kenya and Tanzania)"
+},
+"lus_Latn": {
+"en": "Lushai",
+"es": "Lushai"
+},
+"lwg_Latn": {
+"en": "Wanga",
+"es": "Wanga"
+},
+"lwo_Latn": {
+"en": "Luwo",
+"es": "Luwo"
+},
+"lww_Latn": {
+"en": "Lewo",
+"es": "Lewo"
+},
+"lzz_Latn": {
+"en": "Laz",
+"es": "Laz"
 },
 "maa_Latn": {
 "en": "San Jerónimo Tecóatl Mazatec",
@@ -95,29 +3423,281 @@
 "en": "Yutanduchi Mixtec",
 "es": "mixteco (Yutanduchi)"
 },
+"mad_Latn": {
+"en": "Madurese",
+"es": "Madurese"
+},
+"maf_Latn": {
+"en": "Mafa",
+"es": "Mafa"
+},
+"mag_Deva": {
+"en": "Magahi",
+"es": "Magahi"
+},
+"mah_Latn": {
+"en": "Marshallese",
+"es": "Marshallese"
+},
+"mai_Deva": {
+"en": "Maithili",
+"es": "Maithili"
+},
 "maj_Latn": {
 "en": "Jalapa De Díaz Mazatec",
 "es": "mazateco (Jalapa De Díaz)"
+},
+"mak_Latn": {
+"en": "Makasar",
+"es": "Makasar"
+},
+"mal_Mlym": {
+"en": "Malayalam",
+"es": "Malayalam"
+},
+"mam_Latn": {
+"en": "Mam",
+"es": "Mam"
 },
 "maq_Latn": {
 "en": "Chiquihuitlán Mazatec",
 "es": "mazateco (Chiquihuitlán)"
 },
+"mar_Deva": {
+"en": "Marathi",
+"es": "Marathi"
+},
 "mau_Latn": {
 "en": "Huautla Mazatec",
 "es": "mazateco (Huautla)"
+},
+"maw_Latn": {
+"en": "Mampruli",
+"es": "Mampruli"
+},
+"max_Latn": {
+"en": "North Moluccan Malay",
+"es": "North Moluccan Malay"
+},
+"maz_Latn": {
+"en": "Central Mazahua",
+"es": "Central Mazahua"
+},
+"mbb_Latn": {
+"en": "Western Bukidnon Manobo",
+"es": "Western Bukidnon Manobo"
+},
+"mbc_Latn": {
+"en": "Macushi",
+"es": "Macushi"
+},
+"mbh_Latn": {
+"en": "Mangseng",
+"es": "Mangseng"
+},
+"mbj_Latn": {
+"en": "Nadëb",
+"es": "Nadëb"
+},
+"mbt_Latn": {
+"en": "Matigsalug Manobo",
+"es": "Matigsalug Manobo"
+},
+"mbu_Latn": {
+"en": "Mbula-Bwazza",
+"es": "Mbula-Bwazza"
+},
+"mca_Latn": {
+"en": "Maca",
+"es": "Maca"
+},
+"mcb_Latn": {
+"en": "Machiguenga",
+"es": "Machiguenga"
+},
+"mcd_Latn": {
+"en": "Sharanahua",
+"es": "Sharanahua"
+},
+"mcf_Latn": {
+"en": "Matsés",
+"es": "Matsés"
 },
 "mco_Latn": {
 "en": "Coatlán Mixe",
 "es": "mixe (Coatlán)"
 },
+"mcp_Latn": {
+"en": "Makaa",
+"es": "Makaa"
+},
+"mcq_Latn": {
+"en": "Ese",
+"es": "Ese"
+},
+"mcu_Latn": {
+"en": "Cameroon Mambila",
+"es": "Cameroon Mambila"
+},
+"mcx_Latn": {
+"en": "Mpiemo",
+"es": "Mpiemo"
+},
+"mda_Latn": {
+"en": "Mada (Nigeria)",
+"es": "Mada (Nigeria)"
+},
+"mdd_Latn": {
+"en": "Mbum",
+"es": "Mbum"
+},
 "mdv_Latn": {
 "en": "Santa Lucía Monteverde Mixtec",
 "es": "mixteco (Santa Lucía Monteverde)"
 },
+"mdy_Ethi": {
+"en": "Male (Ethiopia)",
+"es": "Male (Ethiopia)"
+},
+"med_Latn": {
+"en": "Melpa",
+"es": "Melpa"
+},
+"mee_Latn": {
+"en": "Mengen",
+"es": "Mengen"
+},
 "meh_Latn": {
 "en": "Southwestern Tlaxiaco Mixtec",
 "es": "mixteco (Southwestern Tlaxiaco)"
+},
+"mej_Latn": {
+"en": "Meyah",
+"es": "Meyah"
+},
+"mek_Latn": {
+"en": "Mekeo",
+"es": "Mekeo"
+},
+"mel_Latn": {
+"en": "Central Melanau",
+"es": "Central Melanau"
+},
+"men_Latn": {
+"en": "Mende (Sierra Leone)",
+"es": "Mende (Sierra Leone)"
+},
+"meq_Latn": {
+"en": "Merey",
+"es": "Merey"
+},
+"mer_Latn": {
+"en": "Meru",
+"es": "Meru"
+},
+"met_Latn": {
+"en": "Mato",
+"es": "Mato"
+},
+"meu_Latn": {
+"en": "Motu",
+"es": "Motu"
+},
+"mev_Latn": {
+"en": "Mano",
+"es": "Mano"
+},
+"mfe_Latn": {
+"en": "Morisyen",
+"es": "Morisyen"
+},
+"mfh_Latn": {
+"en": "Matal",
+"es": "Matal"
+},
+"mfi_Latn": {
+"en": "Wandala",
+"es": "Wandala"
+},
+"mfk_Latn": {
+"en": "North Mofu",
+"es": "North Mofu"
+},
+"mfm_Latn": {
+"en": "Marghi South",
+"es": "Marghi South"
+},
+"mfn_Latn": {
+"en": "Cross River Mbembe",
+"es": "Cross River Mbembe"
+},
+"mfo_Latn": {
+"en": "Mbe",
+"es": "Mbe"
+},
+"mfq_Latn": {
+"en": "Moba",
+"es": "Moba"
+},
+"mfv_Latn": {
+"en": "Mandjak",
+"es": "Mandjak"
+},
+"mfy_Latn": {
+"en": "Mayo",
+"es": "Mayo"
+},
+"mfz_Latn": {
+"en": "Mabaan",
+"es": "Mabaan"
+},
+"mgd_Latn": {
+"en": "Moru",
+"es": "Moru"
+},
+"mge_Latn": {
+"en": "Mango",
+"es": "Mango"
+},
+"mgg_Latn": {
+"en": "Mpumpong",
+"es": "Mpumpong"
+},
+"mgh_Latn": {
+"en": "Makhuwa-Meetto",
+"es": "Makhuwa-Meetto"
+},
+"mgi_Latn": {
+"en": "Lijili",
+"es": "Lijili"
+},
+"mgo_Latn": {
+"en": "Meta'",
+"es": "Meta'"
+},
+"mhi_Latn": {
+"en": "Ma'di",
+"es": "Ma'di"
+},
+"mhk_Latn": {
+"en": "Mungaka",
+"es": "Mungaka"
+},
+"mhr_Cyrl": {
+"en": "Eastern Mari",
+"es": "Eastern Mari"
+},
+"mhu_Latn": {
+"en": "Digaro-Mishmi",
+"es": "Digaro-Mishmi"
+},
+"mhx_Latn": {
+"en": "Maru",
+"es": "Maru"
+},
+"mhy_Latn": {
+"en": "Ma'anyan",
+"es": "Ma'anyan"
 },
 "mib_Latn": {
 "en": "Atatláhuca Mixtec",
@@ -126,6 +3706,10 @@
 "mie_Latn": {
 "en": "Ocotepec Mixtec",
 "es": "mixteco (Ocotepec)"
+},
+"mif_Latn": {
+"en": "Mofu-Gudur",
+"es": "Mofu-Gudur"
 },
 "mig_Latn": {
 "en": "San Miguel El Grande Mixtec",
@@ -143,6 +3727,10 @@
 "en": "Alacatlatzala Mixtec",
 "es": "mixteco (Alacatlatzala)"
 },
+"min_Latn": {
+"en": "Minangkabau",
+"es": "Minangkabau"
+},
 "mio_Latn": {
 "en": "Pinotepa Nacional Mixtec",
 "es": "mixteco (Pinotepa Nacional)"
@@ -150,6 +3738,10 @@
 "mip_Latn": {
 "en": "Apasco-Apoala Mixtec",
 "es": "mixteco (Apasco-Apoala)"
+},
+"miq_Latn": {
+"en": "Mískito",
+"es": "Mískito"
 },
 "mit_Latn": {
 "en": "Southern Puebla Mixtec",
@@ -167,13 +3759,201 @@
 "en": "Coatzospan Mixtec",
 "es": "mixteco (Coatzospan)"
 },
+"mjl_Deva": {
+"en": "Mandeali",
+"es": "Mandeali"
+},
+"mjv_Mlym": {
+"en": "Mannan",
+"es": "Mannan"
+},
+"mkd_Cyrl": {
+"en": "Macedonian",
+"es": "Macedonian"
+},
+"mkf_Latn": {
+"en": "Miya",
+"es": "Miya"
+},
+"mki_Arab": {
+"en": "Dhatki",
+"es": "Dhatki"
+},
+"mkl_Latn": {
+"en": "Mokole",
+"es": "Mokole"
+},
+"mkn_Latn": {
+"en": "Kupang Malay",
+"es": "Kupang Malay"
+},
+"mlg_Latn": {
+"en": "Malagasy",
+"es": "Malagasy"
+},
+"mlq_Latn": {
+"en": "Western Maninkakan",
+"es": "Western Maninkakan"
+},
+"mlt_Latn": {
+"en": "Maltese",
+"es": "Maltese"
+},
+"mmc_Latn": {
+"en": "Michoacán Mazahua",
+"es": "Michoacán Mazahua"
+},
+"mmg_Latn": {
+"en": "North Ambrym",
+"es": "North Ambrym"
+},
+"mnb_Latn": {
+"en": "Muna",
+"es": "Muna"
+},
+"mne_Latn": {
+"en": "Naba",
+"es": "Naba"
+},
+"mnf_Latn": {
+"en": "Mundani",
+"es": "Mundani"
+},
+"mni_Beng": {
+"en": "Manipuri",
+"es": "Manipuri"
+},
+"mnk_Latn": {
+"en": "Mandinka",
+"es": "Mandinka"
+},
+"mnw_Mymr": {
+"en": "Mon",
+"es": "Mon"
+},
+"mnx_Latn": {
+"en": "Manikion",
+"es": "Manikion"
+},
+"moa_Latn": {
+"en": "Mwan",
+"es": "Mwan"
+},
+"mog_Latn": {
+"en": "Mongondow",
+"es": "Mongondow"
+},
+"mon_Cyrl": {
+"en": "Mongolian",
+"es": "Mongolian"
+},
+"mop_Latn": {
+"en": "Mopán Maya",
+"es": "Mopán Maya"
+},
+"mor_Latn": {
+"en": "Moro",
+"es": "Moro"
+},
+"mos_Latn": {
+"en": "Mossi",
+"es": "Mossi"
+},
+"mox_Latn": {
+"en": "Molima",
+"es": "Molima"
+},
+"moz_Latn": {
+"en": "Mukulu",
+"es": "Mukulu"
+},
+"mpg_Latn": {
+"en": "Marba",
+"es": "Marba"
+},
 "mpm_Latn": {
 "en": "Yosondúa Mixtec",
 "es": "mixteco (Yosondúa)"
 },
+"mpp_Latn": {
+"en": "Migabac",
+"es": "Migabac"
+},
+"mpx_Latn": {
+"en": "Misima-Panaeati",
+"es": "Misima-Panaeati"
+},
+"mqb_Latn": {
+"en": "Mbuko",
+"es": "Mbuko"
+},
+"mqf_Latn": {
+"en": "Momuna",
+"es": "Momuna"
+},
+"mqj_Latn": {
+"en": "Mamasa",
+"es": "Mamasa"
+},
+"mqn_Latn": {
+"en": "Moronene",
+"es": "Moronene"
+},
+"mqy_Latn": {
+"en": "Manggarai",
+"es": "Manggarai"
+},
+"mri_Latn": {
+"en": "Maori",
+"es": "Maori"
+},
+"mrj_Cyrl": {
+"en": "Western Mari",
+"es": "Western Mari"
+},
+"mrr_Deva": {
+"en": "Maria (India)",
+"es": "Maria (India)"
+},
+"mrt_Latn": {
+"en": "Marghi Central",
+"es": "Marghi Central"
+},
+"mrw_Latn": {
+"en": "Maranao",
+"es": "Maranao"
+},
+"msh_Latn": {
+"en": "Masikoro Malagasy",
+"es": "Masikoro Malagasy"
+},
+"msi_Latn": {
+"en": "Sabah Malay",
+"es": "Sabah Malay"
+},
+"msw_Latn": {
+"en": "Mansoanka",
+"es": "Mansoanka"
+},
+"msy_Latn": {
+"en": "Aruamu",
+"es": "Aruamu"
+},
+"mtd_Latn": {
+"en": "Mualang",
+"es": "Mualang"
+},
+"mtj_Latn": {
+"en": "Moskona",
+"es": "Moskona"
+},
 "mto_Latn": {
 "en": "Totontepec Mixe",
 "es": "mixe (Totontepec)"
+},
+"mtr_Deva": {
+"en": "Mewari",
+"es": "Mewari"
 },
 "mtu_Latn": {
 "en": "Tututepec Mixtec",
@@ -182,6 +3962,58 @@
 "mtx_Latn": {
 "en": "Tidaá Mixtec",
 "es": "mixteco (Tidaá)"
+},
+"mua_Latn": {
+"en": "Mundang",
+"es": "Mundang"
+},
+"mug_Latn": {
+"en": "Musgu",
+"es": "Musgu"
+},
+"muh_Latn": {
+"en": "Mündü",
+"es": "Mündü"
+},
+"mui_Latn": {
+"en": "Musi",
+"es": "Musi"
+},
+"mup_Deva": {
+"en": "Malvi",
+"es": "Malvi"
+},
+"mur_Latn": {
+"en": "Murle",
+"es": "Murle"
+},
+"muv_Mlym": {
+"en": "Muthuvan",
+"es": "Muthuvan"
+},
+"muy_Latn": {
+"en": "Muyang",
+"es": "Muyang"
+},
+"mve_Arab": {
+"en": "Marwari (Pakistan)",
+"es": "Marwari (Pakistan)"
+},
+"mvp_Latn": {
+"en": "Duri",
+"es": "Duri"
+},
+"mvy_Arab": {
+"en": "Indus Kohistani",
+"es": "Indus Kohistani"
+},
+"mwq_Latn": {
+"en": "Mün Chin",
+"es": "Mün Chin"
+},
+"mwv_Latn": {
+"en": "Mentawai",
+"es": "Mentawai"
 },
 "mxb_Latn": {
 "en": "Tezoatlán Mixtec",
@@ -199,6 +4031,10 @@
 "en": "Jamiltepec Mixtec",
 "es": "mixteco (Jamiltepec)"
 },
+"mxu_Latn": {
+"en": "Mada (Cameroon)",
+"es": "Mada (Cameroon)"
+},
 "mxv_Latn": {
 "en": "Metlatónoc Mixtec",
 "es": "mixteco (Metlatónoc)"
@@ -206,6 +4042,30 @@
 "mxy_Latn": {
 "en": "Southeastern Nochixtlán Mixtec",
 "es": "mixteco (Southeastern Nochixtlán)"
+},
+"mya_Mymr": {
+"en": "Burmese",
+"es": "Burmese"
+},
+"myb_Latn": {
+"en": "Mbay",
+"es": "Mbay"
+},
+"myk_Latn": {
+"en": "Mamara Senoufo",
+"es": "Mamara Senoufo"
+},
+"myv_Cyrl": {
+"en": "Erzya",
+"es": "Erzya"
+},
+"myx_Latn": {
+"en": "Masaaba",
+"es": "Masaaba"
+},
+"myy_Latn": {
+"en": "Macuna",
+"es": "Macuna"
 },
 "mza_Latn": {
 "en": "Santa María Zacatepec Mixtec",
@@ -215,9 +4075,65 @@
 "en": "Ixcatlán Mazatec",
 "es": "mazateco (Ixcatlán)"
 },
+"mzj_Latn": {
+"en": "Manya",
+"es": "Manya"
+},
+"mzk_Latn": {
+"en": "Nigeria Mambila",
+"es": "Nigeria Mambila"
+},
 "mzl_Latn": {
 "en": "Mazatlán Mixe",
 "es": "mixe (Mazatlán)"
+},
+"mzm_Latn": {
+"en": "Mumuye",
+"es": "Mumuye"
+},
+"mzw_Latn": {
+"en": "Deg",
+"es": "Deg"
+},
+"nab_Latn": {
+"en": "Southern Nambikuára",
+"es": "Southern Nambikuára"
+},
+"nag_Latn": {
+"en": "Naga Pidgin",
+"es": "Naga Pidgin"
+},
+"nal_Latn": {
+"en": "Nalik",
+"es": "Nalik"
+},
+"nan_Latn": {
+"en": "Min Nan Chinese",
+"es": "Min Nan Chinese"
+},
+"nap_Latn": {
+"en": "Neapolitan",
+"es": "Neapolitan"
+},
+"nas_Latn": {
+"en": "Naasioi",
+"es": "Naasioi"
+},
+"naw_Latn": {
+"en": "Nawuri",
+"es": "Nawuri"
+},
+"nbh_Latn": {
+"en": "Ngamo",
+"es": "Ngamo"
+},
+"nca_Latn": {
+"en": "Iyo",
+"es": "Iyo"
+},
+"ncf_Latn": {
+"en": "Notsi",
+"es": "Notsi"
 },
 "nch_Latn": {
 "en": "Central Huasteca Nahuatl",
@@ -231,9 +4147,81 @@
 "en": "Michoacán Nahuatl",
 "es": "náhuatl (Michoacán)"
 },
+"nco_Latn": {
+"en": "Sibe",
+"es": "Sibe"
+},
+"ncu_Latn": {
+"en": "Chumburung",
+"es": "Chumburung"
+},
 "ncx_Latn": {
 "en": "Central Puebla Nahuatl",
 "es": "náhuatl (Central Puebla)"
+},
+"ndi_Latn": {
+"en": "Samba Leko",
+"es": "Samba Leko"
+},
+"ndj_Latn": {
+"en": "Ndamba",
+"es": "Ndamba"
+},
+"ndo_Latn": {
+"en": "Ndonga",
+"es": "Ndonga"
+},
+"ndp_Latn": {
+"en": "Ndo",
+"es": "Ndo"
+},
+"ndv_Latn": {
+"en": "Ndut",
+"es": "Ndut"
+},
+"ndy_Latn": {
+"en": "Lutos",
+"es": "Lutos"
+},
+"ndz_Latn": {
+"en": "Ndogo",
+"es": "Ndogo"
+},
+"neb_Latn": {
+"en": "Toura (Côte d'Ivoire)",
+"es": "Toura (Côte d'Ivoire)"
+},
+"nep_Deva": {
+"en": "Nepali (macrolanguage)",
+"es": "Nepali (macrolanguage)"
+},
+"new_Deva": {
+"en": "Nepal Bhasa",
+"es": "Nepal Bhasa"
+},
+"nfa_Latn": {
+"en": "Dhao",
+"es": "Dhao"
+},
+"nfr_Latn": {
+"en": "Nafaanra",
+"es": "Nafaanra"
+},
+"nga_Latn": {
+"en": "Ngbaka",
+"es": "Ngbaka"
+},
+"ngi_Latn": {
+"en": "Ngizim",
+"es": "Ngizim"
+},
+"ngl_Latn": {
+"en": "Lomwe",
+"es": "Lomwe"
+},
+"ngp_Latn": {
+"en": "Ngulu",
+"es": "Ngulu"
 },
 "ngu_Latn": {
 "en": "Guerrero Nahuatl",
@@ -259,6 +4247,10 @@
 "en": "Huaxcaleca Nahuatl",
 "es": "náhuatl (Huaxcaleca)"
 },
+"nhu_Latn": {
+"en": "Noone",
+"es": "Noone"
+},
 "nhw_Latn": {
 "en": "Western Huasteca Nahuatl",
 "es": "náhuatl (Western Huasteca)"
@@ -271,45 +4263,1589 @@
 "en": "Northern Oaxaca Nahuatl",
 "es": "náhuatl (Northern Oaxaca)"
 },
+"nia_Latn": {
+"en": "Nias",
+"es": "Nias"
+},
+"nij_Latn": {
+"en": "Ngaju",
+"es": "Ngaju"
+},
+"nim_Latn": {
+"en": "Nilamba",
+"es": "Nilamba"
+},
+"nin_Latn": {
+"en": "Ninzo",
+"es": "Ninzo"
+},
+"nja_Latn": {
+"en": "Nzanyi",
+"es": "Nzanyi"
+},
+"nko_Latn": {
+"en": "Nkonya",
+"es": "Nkonya"
+},
+"nla_Latn": {
+"en": "Ngombale",
+"es": "Ngombale"
+},
+"nlc_Latn": {
+"en": "Nalca",
+"es": "Nalca"
+},
+"nld_Latn": {
+"en": "Dutch",
+"es": "Dutch"
+},
+"nlg_Latn": {
+"en": "Gela",
+"es": "Gela"
+},
+"nlk_Latn": {
+"en": "Ninia Yali",
+"es": "Ninia Yali"
+},
 "nlv_Latn": {
 "en": "Orizaba Nahuatl",
 "es": "náhuatl (Orizaba)"
+},
+"nmg_Latn": {
+"en": "Kwasio",
+"es": "Kwasio"
+},
+"nmz_Latn": {
+"en": "Nawdm",
+"es": "Nawdm"
+},
+"nnb_Latn": {
+"en": "Nande",
+"es": "Nande"
+},
+"nnh_Latn": {
+"en": "Ngiemboon",
+"es": "Ngiemboon"
+},
+"nnq_Latn": {
+"en": "Ngindo",
+"es": "Ngindo"
+},
+"nnw_Latn": {
+"en": "Southern Nuni",
+"es": "Southern Nuni"
+},
+"noa_Latn": {
+"en": "Woun Meu",
+"es": "Woun Meu"
+},
+"nob_Latn": {
+"en": "Norwegian Bokmål",
+"es": "Norwegian Bokmål"
+},
+"nod_Thai": {
+"en": "Northern Thai",
+"es": "Northern Thai"
+},
+"noe_Deva": {
+"en": "Nimadi",
+"es": "Nimadi"
+},
+"nog_Cyrl": {
+"en": "Nogai",
+"es": "Nogai"
+},
+"not_Latn": {
+"en": "Nomatsiguenga",
+"es": "Nomatsiguenga"
 },
 "npl_Latn": {
 "en": "Southeastern Puebla Nahuatl",
 "es": "náhuatl (Southeastern Puebla)"
 },
+"npy_Latn": {
+"en": "Napu",
+"es": "Napu"
+},
+"nso_Latn": {
+"en": "Pedi",
+"es": "Pedi"
+},
+"nst_Latn": {
+"en": "Tase Naga",
+"es": "Tase Naga"
+},
 "nsu_Latn": {
 "en": "Sierra Negra Nahuatl",
 "es": "náhuatl (Sierra Negra)"
+},
+"ntm_Latn": {
+"en": "Nateni",
+"es": "Nateni"
+},
+"ntr_Latn": {
+"en": "Delo",
+"es": "Delo"
+},
+"nuj_Latn": {
+"en": "Nyole",
+"es": "Nyole"
+},
+"nup_Latn": {
+"en": "Nupe-Nupe-Tako",
+"es": "Nupe-Nupe-Tako"
+},
+"nus_Latn": {
+"en": "Nuer",
+"es": "Nuer"
 },
 "nuz_Latn": {
 "en": "Tlamacazapa Nahuatl",
 "es": "náhuatl (Tlamacazapa)"
 },
+"nwb_Latn": {
+"en": "Nyabwa",
+"es": "Nyabwa"
+},
+"nxq_Latn": {
+"en": "Naxi",
+"es": "Naxi"
+},
+"nya_Latn": {
+"en": "Chichewa",
+"es": "Chichewa"
+},
+"nyf_Latn": {
+"en": "Giryama",
+"es": "Giryama"
+},
+"nyn_Latn": {
+"en": "Nyankole",
+"es": "Nyankole"
+},
+"nyo_Latn": {
+"en": "Nyoro",
+"es": "Nyoro"
+},
+"nyu_Latn": {
+"en": "Nyungwe",
+"es": "Nyungwe"
+},
+"nyy_Latn": {
+"en": "Nyakyusa-Ngonde",
+"es": "Nyakyusa-Ngonde"
+},
+"nzi_Latn": {
+"en": "Nzima",
+"es": "Nzima"
+},
+"obo_Latn": {
+"en": "Obo Manobo",
+"es": "Obo Manobo"
+},
+"oci_Latn": {
+"en": "Occitan (post 1500)",
+"es": "Occitan (post 1500)"
+},
+"odk_Arab": {
+"en": "Od",
+"es": "Od"
+},
+"odu_Latn": {
+"en": "Odual",
+"es": "Odual"
+},
+"ogo_Latn": {
+"en": "Khana",
+"es": "Khana"
+},
+"ojb_Cans": {
+"en": "Northwestern Ojibwa (Unified Canadian Aboriginal Syllabics)",
+"es": "Northwestern Ojibwa (Unified Canadian Aboriginal Syllabics)"
+},
+"ojb_Latn": {
+"en": "Northwestern Ojibwa (Latin)",
+"es": "Northwestern Ojibwa (Latin)"
+},
+"oku_Latn": {
+"en": "Oku",
+"es": "Oku"
+},
+"old_Latn": {
+"en": "Mochi",
+"es": "Mochi"
+},
+"omw_Latn": {
+"en": "South Tairora",
+"es": "South Tairora"
+},
+"onb_Latn": {
+"en": "Lingao",
+"es": "Lingao"
+},
+"ood_Latn": {
+"en": "Tohono O'odham",
+"es": "Tohono O'odham"
+},
+"orc_Latn": {
+"en": "Orma",
+"es": "Orma"
+},
+"orm_Latn": {
+"en": "Oromo",
+"es": "Oromo"
+},
+"oru_Arab": {
+"en": "Ormuri",
+"es": "Ormuri"
+},
+"ory_Orya": {
+"en": "Odia",
+"es": "Odia"
+},
+"oss_Cyrl": {
+"en": "Ossetian",
+"es": "Ossetian"
+},
+"ote_Latn": {
+"en": "Mezquital Otomi",
+"es": "Mezquital Otomi"
+},
+"otq_Latn": {
+"en": "Querétaro Otomi",
+"es": "Querétaro Otomi"
+},
+"ozm_Latn": {
+"en": "Koonzime",
+"es": "Koonzime"
+},
+"pab_Latn": {
+"en": "Parecís",
+"es": "Parecís"
+},
+"pad_Latn": {
+"en": "Paumarí",
+"es": "Paumarí"
+},
+"pag_Latn": {
+"en": "Pangasinan",
+"es": "Pangasinan"
+},
+"pam_Latn": {
+"en": "Pampanga",
+"es": "Pampanga"
+},
+"pan_Guru": {
+"en": "Panjabi",
+"es": "Panjabi"
+},
+"pao_Latn": {
+"en": "Northern Paiute",
+"es": "Northern Paiute"
+},
+"pap_Latn": {
+"en": "Papiamento",
+"es": "Papiamento"
+},
+"pau_Latn": {
+"en": "Palauan",
+"es": "Palauan"
+},
+"pbb_Latn": {
+"en": "Páez",
+"es": "Páez"
+},
+"pbc_Latn": {
+"en": "Patamona",
+"es": "Patamona"
+},
+"pbi_Latn": {
+"en": "Parkwa",
+"es": "Parkwa"
+},
+"pbs_Latn": {
+"en": "Central Pame",
+"es": "Central Pame"
+},
+"pbt_Arab": {
+"en": "Southern Pashto",
+"es": "Southern Pashto"
+},
+"pbu_Arab": {
+"en": "Northern Pashto",
+"es": "Northern Pashto"
+},
+"pce_Thai": {
+"en": "Ruching Palaung",
+"es": "Ruching Palaung"
+},
+"pcm_Latn": {
+"en": "Nigerian Pidgin",
+"es": "Nigerian Pidgin"
+},
+"pex_Latn": {
+"en": "Petats",
+"es": "Petats"
+},
+"pez_Latn": {
+"en": "Eastern Penan",
+"es": "Eastern Penan"
+},
+"phl_Arab": {
+"en": "Phalura",
+"es": "Phalura"
+},
+"phr_Arab": {
+"en": "Pahari-Potwari",
+"es": "Pahari-Potwari"
+},
+"pib_Latn": {
+"en": "Yine",
+"es": "Yine"
+},
+"pil_Latn": {
+"en": "Yom",
+"es": "Yom"
+},
+"pip_Latn": {
+"en": "Pero",
+"es": "Pero"
+},
+"pir_Latn": {
+"en": "Piratapuyo",
+"es": "Piratapuyo"
+},
+"pis_Latn": {
+"en": "Pijin",
+"es": "Pijin"
+},
+"piy_Latn": {
+"en": "Piya-Kwonci",
+"es": "Piya-Kwonci"
+},
+"pjt_Latn": {
+"en": "Pitjantjatjara",
+"es": "Pitjantjatjara"
+},
+"pkb_Latn": {
+"en": "Pokomo",
+"es": "Pokomo"
+},
+"pko_Latn": {
+"en": "Pökoot",
+"es": "Pökoot"
+},
+"plk_Arab": {
+"en": "Kohistani Shina",
+"es": "Kohistani Shina"
+},
 "pls_Latn": {
 "en": "San Marcos Tlacoyalco Popoloca",
 "es": "popoloca (San Marcos Tlacoyalco)"
+},
+"plt_Latn": {
+"en": "Plateau Malagasy",
+"es": "Plateau Malagasy"
+},
+"plw_Latn": {
+"en": "Brooke's Point Palawano",
+"es": "Brooke's Point Palawano"
+},
+"pmf_Latn": {
+"en": "Pamona",
+"es": "Pamona"
+},
+"pmq_Latn": {
+"en": "Northern Pame",
+"es": "Northern Pame"
+},
+"pms_Latn": {
+"en": "Piemontese",
+"es": "Piemontese"
+},
+"pmy_Latn": {
+"en": "Papuan Malay",
+"es": "Papuan Malay"
+},
+"pnb_Arab": {
+"en": "Western Panjabi",
+"es": "Western Panjabi"
+},
+"pne_Latn": {
+"en": "Western Penan",
+"es": "Western Penan"
+},
+"pny_Latn": {
+"en": "Pinyin",
+"es": "Pinyin"
+},
+"poc_Latn": {
+"en": "Poqomam",
+"es": "Poqomam"
 },
 "poe_Latn": {
 "en": "San Juan Atzingo Popoloca",
 "es": "popoloca (San Juan Atzingo)"
 },
+"poh_Latn": {
+"en": "Poqomchi'",
+"es": "Poqomchi'"
+},
+"poi_Latn": {
+"en": "Highland Popoluca",
+"es": "Highland Popoluca"
+},
+"pol_Latn": {
+"en": "Polish",
+"es": "Polish"
+},
+"por_Latn": {
+"en": "Portuguese",
+"es": "Portuguese"
+},
+"pov_Latn": {
+"en": "Upper Guinea Crioulo",
+"es": "Upper Guinea Crioulo"
+},
 "pow_Latn": {
 "en": "San Felipe Otlaltepec Popoloca",
 "es": "popoloca (San Felipe Otlaltepec)"
+},
+"poy_Latn": {
+"en": "Pogolo",
+"es": "Pogolo"
+},
+"ppk_Latn": {
+"en": "Uma",
+"es": "Uma"
 },
 "pps_Latn": {
 "en": "San Luís Temalacayuca Popoloca",
 "es": "popoloca (San Luís Temalacayuca)"
 },
+"prf_Latn": {
+"en": "Paranan",
+"es": "Paranan"
+},
+"prk_Latn": {
+"en": "Parauk",
+"es": "Parauk"
+},
+"prq_Latn": {
+"en": "Ashéninka Perené",
+"es": "Ashéninka Perené"
+},
+"prt_Thai": {
+"en": "Phai",
+"es": "Phai"
+},
+"pse_Latn": {
+"en": "Central Malay",
+"es": "Central Malay"
+},
+"pss_Latn": {
+"en": "Kaulong",
+"es": "Kaulong"
+},
+"pst_Arab": {
+"en": "Central Pashto",
+"es": "Central Pashto"
+},
+"ptu_Latn": {
+"en": "Bambam",
+"es": "Bambam"
+},
+"pua_Latn": {
+"en": "Western Highland Purepecha",
+"es": "Western Highland Purepecha"
+},
+"pui_Latn": {
+"en": "Puinave",
+"es": "Puinave"
+},
+"pus_Arab": {
+"en": "Pushto",
+"es": "Pushto"
+},
+"pwg_Latn": {
+"en": "Gapapaiwa",
+"es": "Gapapaiwa"
+},
+"pwn_Latn": {
+"en": "Paiwan",
+"es": "Paiwan"
+},
+"pww_Thai": {
+"en": "Pwo Northern Karen",
+"es": "Pwo Northern Karen"
+},
 "pxm_Latn": {
 "en": "Quetzaltepec Mixe",
 "es": "mixe (Quetzaltepec)"
 },
+"qub_Latn": {
+"en": "Huallaga Huánuco Quechua",
+"es": "Huallaga Huánuco Quechua"
+},
+"quc_Latn": {
+"en": "K'iche'",
+"es": "K'iche'"
+},
+"quf_Latn": {
+"en": "Lambayeque Quechua",
+"es": "Lambayeque Quechua"
+},
+"qug_Latn": {
+"en": "Chimborazo Highland Quichua",
+"es": "Chimborazo Highland Quichua"
+},
+"quh_Latn": {
+"en": "South Bolivian Quechua",
+"es": "South Bolivian Quechua"
+},
+"qul_Latn": {
+"en": "North Bolivian Quechua",
+"es": "North Bolivian Quechua"
+},
+"qum_Latn": {
+"en": "Sipacapense",
+"es": "Sipacapense"
+},
+"qup_Latn": {
+"en": "Southern Pastaza Quechua",
+"es": "Southern Pastaza Quechua"
+},
+"qur_Latn": {
+"en": "Yanahuanca Pasco Quechua",
+"es": "Yanahuanca Pasco Quechua"
+},
+"qus_Latn": {
+"en": "Santiago del Estero Quichua",
+"es": "Santiago del Estero Quichua"
+},
+"quv_Latn": {
+"en": "Sacapulteco",
+"es": "Sacapulteco"
+},
+"quw_Latn": {
+"en": "Tena Lowland Quichua",
+"es": "Tena Lowland Quichua"
+},
+"qux_Latn": {
+"en": "Yauyos Quechua",
+"es": "Yauyos Quechua"
+},
+"quy_Latn": {
+"en": "Ayacucho Quechua",
+"es": "Ayacucho Quechua"
+},
+"quz_Latn": {
+"en": "Cusco Quechua",
+"es": "Cusco Quechua"
+},
+"qva_Latn": {
+"en": "Ambo-Pasco Quechua",
+"es": "Ambo-Pasco Quechua"
+},
+"qvc_Latn": {
+"en": "Cajamarca Quechua",
+"es": "Cajamarca Quechua"
+},
+"qve_Latn": {
+"en": "Eastern Apurímac Quechua",
+"es": "Eastern Apurímac Quechua"
+},
+"qvh_Latn": {
+"en": "Huamalíes-Dos de Mayo Huánuco Quechua",
+"es": "Huamalíes-Dos de Mayo Huánuco Quechua"
+},
+"qvi_Latn": {
+"en": "Imbabura Highland Quichua",
+"es": "Imbabura Highland Quichua"
+},
+"qvj_Latn": {
+"en": "Loja Highland Quichua",
+"es": "Loja Highland Quichua"
+},
+"qvl_Latn": {
+"en": "Cajatambo North Lima Quechua",
+"es": "Cajatambo North Lima Quechua"
+},
+"qvm_Latn": {
+"en": "Margos-Yarowilca-Lauricocha Quechua",
+"es": "Margos-Yarowilca-Lauricocha Quechua"
+},
+"qvn_Latn": {
+"en": "North Junín Quechua",
+"es": "North Junín Quechua"
+},
+"qvo_Latn": {
+"en": "Napo Lowland Quechua",
+"es": "Napo Lowland Quechua"
+},
+"qvs_Latn": {
+"en": "San Martín Quechua",
+"es": "San Martín Quechua"
+},
+"qvw_Latn": {
+"en": "Huaylla Wanca Quechua",
+"es": "Huaylla Wanca Quechua"
+},
+"qvz_Latn": {
+"en": "Northern Pastaza Quichua",
+"es": "Northern Pastaza Quichua"
+},
+"qwa_Latn": {
+"en": "Corongo Ancash Quechua",
+"es": "Corongo Ancash Quechua"
+},
+"qwh_Latn": {
+"en": "Huaylas Ancash Quechua",
+"es": "Huaylas Ancash Quechua"
+},
+"qws_Latn": {
+"en": "Sihuas Ancash Quechua",
+"es": "Sihuas Ancash Quechua"
+},
+"qxa_Latn": {
+"en": "Chiquián Ancash Quechua",
+"es": "Chiquián Ancash Quechua"
+},
+"qxh_Latn": {
+"en": "Panao Huánuco Quechua",
+"es": "Panao Huánuco Quechua"
+},
+"qxl_Latn": {
+"en": "Salasaca Highland Quichua",
+"es": "Salasaca Highland Quichua"
+},
+"qxn_Latn": {
+"en": "Northern Conchucos Ancash Quechua",
+"es": "Northern Conchucos Ancash Quechua"
+},
+"qxo_Latn": {
+"en": "Southern Conchucos Ancash Quechua",
+"es": "Southern Conchucos Ancash Quechua"
+},
+"qxp_Latn": {
+"en": "Puno Quechua",
+"es": "Puno Quechua"
+},
+"qxr_Latn": {
+"en": "Cañar Highland Quichua",
+"es": "Cañar Highland Quichua"
+},
+"qxt_Latn": {
+"en": "Santa Ana de Tusi Pasco Quechua",
+"es": "Santa Ana de Tusi Pasco Quechua"
+},
+"qxu_Latn": {
+"en": "Arequipa-La Unión Quechua",
+"es": "Arequipa-La Unión Quechua"
+},
+"qxw_Latn": {
+"en": "Jauja Wanca Quechua",
+"es": "Jauja Wanca Quechua"
+},
+"rag_Latn": {
+"en": "Logooli",
+"es": "Logooli"
+},
+"rah_Beng": {
+"en": "Rabha",
+"es": "Rabha"
+},
+"rai_Latn": {
+"en": "Ramoaaina",
+"es": "Ramoaaina"
+},
+"rap_Latn": {
+"en": "Rapanui",
+"es": "Rapanui"
+},
+"rav_Deva": {
+"en": "Sampang",
+"es": "Sampang"
+},
+"raw_Latn": {
+"en": "Rawang",
+"es": "Rawang"
+},
+"rej_Latn": {
+"en": "Rejang",
+"es": "Rejang"
+},
+"rel_Latn": {
+"en": "Rendille",
+"es": "Rendille"
+},
+"rgu_Latn": {
+"en": "Ringgou",
+"es": "Ringgou"
+},
+"rhg_Latn": {
+"en": "Rohingya",
+"es": "Rohingya"
+},
+"rif_Arab": {
+"en": "Tarifit (Arabic)",
+"es": "Tarifit (Arabic)"
+},
+"rif_Latn": {
+"en": "Tarifit (Latin)",
+"es": "Tarifit (Latin)"
+},
+"rim_Latn": {
+"en": "Nyaturu",
+"es": "Nyaturu"
+},
+"rjs_Deva": {
+"en": "Rajbanshi",
+"es": "Rajbanshi"
+},
+"rkt_Beng": {
+"en": "Rangpuri",
+"es": "Rangpuri"
+},
+"rmc_Cyrl": {
+"en": "Carpathian Romani (Cyrillic)",
+"es": "Carpathian Romani (Cyrillic)"
+},
+"rmc_Latn": {
+"en": "Carpathian Romani (Latin)",
+"es": "Carpathian Romani (Latin)"
+},
+"rmo_Latn": {
+"en": "Sinte Romani",
+"es": "Sinte Romani"
+},
+"rmy_Cyrl": {
+"en": "Vlax Romani (Cyrillic)",
+"es": "Vlax Romani (Cyrillic)"
+},
+"rmy_Latn": {
+"en": "Vlax Romani (Latin)",
+"es": "Vlax Romani (Latin)"
+},
+"rng_Latn": {
+"en": "Ronga",
+"es": "Ronga"
+},
+"rnl_Latn": {
+"en": "Ranglong",
+"es": "Ranglong"
+},
+"rob_Latn": {
+"en": "Tae'",
+"es": "Tae'"
+},
+"rof_Latn": {
+"en": "Rombo",
+"es": "Rombo"
+},
+"roh_Latn_surs1244": {
+"en": "Romansh",
+"es": "Romansh"
+},
+"rol_Latn": {
+"en": "Romblomanon",
+"es": "Romblomanon"
+},
+"ron_Latn": {
+"en": "Romanian",
+"es": "Romanian"
+},
+"roo_Latn": {
+"en": "Rotokas",
+"es": "Rotokas"
+},
+"rop_Latn": {
+"en": "Kriol",
+"es": "Kriol"
+},
+"rro_Latn": {
+"en": "Waima",
+"es": "Waima"
+},
+"rth_Latn": {
+"en": "Ratahan",
+"es": "Ratahan"
+},
+"rub_Latn": {
+"en": "Gungu",
+"es": "Gungu"
+},
+"ruc_Latn": {
+"en": "Ruuli",
+"es": "Ruuli"
+},
+"ruf_Latn": {
+"en": "Luguru",
+"es": "Luguru"
+},
+"rug_Latn": {
+"en": "Roviana",
+"es": "Roviana"
+},
+"run_Latn": {
+"en": "Rundi",
+"es": "Rundi"
+},
+"rus_Cyrl": {
+"en": "Russian",
+"es": "Russian"
+},
+"rwm_Latn": {
+"en": "Amba (Uganda)",
+"es": "Amba (Uganda)"
+},
+"rwr_Deva": {
+"en": "Marwari (India)",
+"es": "Marwari (India)"
+},
+"sab_Latn": {
+"en": "Buglere",
+"es": "Buglere"
+},
+"sag_Latn": {
+"en": "Sango",
+"es": "Sango"
+},
+"sah_Cyrl": {
+"en": "Yakut",
+"es": "Yakut"
+},
+"saj_Latn": {
+"en": "Sahu",
+"es": "Sahu"
+},
+"saq_Latn": {
+"en": "Samburu",
+"es": "Samburu"
+},
+"sas_Latn": {
+"en": "Sasak",
+"es": "Sasak"
+},
+"sau_Latn": {
+"en": "Saleman",
+"es": "Saleman"
+},
+"say_Latn": {
+"en": "Saya",
+"es": "Saya"
+},
+"sba_Latn": {
+"en": "Ngambay",
+"es": "Ngambay"
+},
+"sbd_Latn": {
+"en": "Southern Samo",
+"es": "Southern Samo"
+},
+"sbl_Latn": {
+"en": "Botolan Sambal",
+"es": "Botolan Sambal"
+},
+"sbn_Arab": {
+"en": "Sindhi Bhil",
+"es": "Sindhi Bhil"
+},
+"sbp_Latn": {
+"en": "Sangu (Tanzania)",
+"es": "Sangu (Tanzania)"
+},
+"sch_Latn": {
+"en": "Sakachep",
+"es": "Sakachep"
+},
+"sck_Deva": {
+"en": "Sadri",
+"es": "Sadri"
+},
+"scl_Arab": {
+"en": "Shina",
+"es": "Shina"
+},
+"scn_Latn": {
+"en": "Sicilian",
+"es": "Sicilian"
+},
+"sco_Latn": {
+"en": "Scots",
+"es": "Scots"
+},
+"sda_Latn": {
+"en": "Toraja-Sa'dan",
+"es": "Toraja-Sa'dan"
+},
+"sdo_Latn": {
+"en": "Bukar-Sadung Bidayuh",
+"es": "Bukar-Sadung Bidayuh"
+},
+"sea_Latn": {
+"en": "Semai",
+"es": "Semai"
+},
+"seh_Latn": {
+"en": "Sena",
+"es": "Sena"
+},
+"sei_Latn": {
+"en": "Seri",
+"es": "Seri"
+},
+"ses_Latn": {
+"en": "Koyraboro Senni Songhai",
+"es": "Koyraboro Senni Songhai"
+},
+"sey_Latn": {
+"en": "Secoya",
+"es": "Secoya"
+},
+"sgb_Latn": {
+"en": "Mag-antsi Ayta",
+"es": "Mag-antsi Ayta"
+},
+"sgj_Deva": {
+"en": "Surgujia",
+"es": "Surgujia"
+},
+"sgw_Ethi": {
+"en": "Sebat Bet Gurage",
+"es": "Sebat Bet Gurage"
+},
+"shi_Latn": {
+"en": "Tachelhit",
+"es": "Tachelhit"
+},
+"shk_Latn": {
+"en": "Shilluk",
+"es": "Shilluk"
+},
+"shn_Mymr": {
+"en": "Shan",
+"es": "Shan"
+},
+"sho_Latn": {
+"en": "Shanga",
+"es": "Shanga"
+},
+"shp_Latn": {
+"en": "Shipibo-Conibo",
+"es": "Shipibo-Conibo"
+},
+"sid_Latn": {
+"en": "Sidamo",
+"es": "Sidamo"
+},
+"sig_Latn": {
+"en": "Paasaal",
+"es": "Paasaal"
+},
+"sil_Latn": {
+"en": "Tumulung Sisaala",
+"es": "Tumulung Sisaala"
+},
+"sin_Sinh": {
+"en": "Sinhala",
+"es": "Sinhala"
+},
+"sip_Tibt": {
+"en": "Sikkimese",
+"es": "Sikkimese"
+},
+"siw_Latn": {
+"en": "Siwai",
+"es": "Siwai"
+},
+"sja_Latn": {
+"en": "Epena",
+"es": "Epena"
+},
+"sjm_Latn": {
+"en": "Mapun",
+"es": "Mapun"
+},
+"sjp_Deva": {
+"en": "Surjapuri",
+"es": "Surjapuri"
+},
+"sjr_Latn": {
+"en": "Siar-Lak",
+"es": "Siar-Lak"
+},
+"skg_Latn": {
+"en": "Sakalava Malagasy",
+"es": "Sakalava Malagasy"
+},
+"skr_Arab": {
+"en": "Saraiki",
+"es": "Saraiki"
+},
+"sld_Latn": {
+"en": "Sissala",
+"es": "Sissala"
+},
+"slk_Latn": {
+"en": "Slovak",
+"es": "Slovak"
+},
+"slu_Latn": {
+"en": "Selaru",
+"es": "Selaru"
+},
+"slv_Latn": {
+"en": "Slovenian",
+"es": "Slovenian"
+},
+"sml_Latn": {
+"en": "Central Sama",
+"es": "Central Sama"
+},
+"smo_Latn": {
+"en": "Samoan",
+"es": "Samoan"
+},
+"sna_Latn": {
+"en": "Shona",
+"es": "Shona"
+},
+"snc_Latn": {
+"en": "Sinaugoro",
+"es": "Sinaugoro"
+},
+"snd_Arab": {
+"en": "Sindhi",
+"es": "Sindhi"
+},
+"sne_Latn": {
+"en": "Bau Bidayuh",
+"es": "Bau Bidayuh"
+},
+"snk_Latn": {
+"en": "Soninke",
+"es": "Soninke"
+},
+"snn_Latn": {
+"en": "Siona",
+"es": "Siona"
+},
+"snp_Latn": {
+"en": "Siane",
+"es": "Siane"
+},
+"snv_Latn": {
+"en": "Sa'ban",
+"es": "Sa'ban"
+},
+"snw_Latn": {
+"en": "Selee",
+"es": "Selee"
+},
+"sol_Latn": {
+"en": "Solos",
+"es": "Solos"
+},
+"som_Latn": {
+"en": "Somali",
+"es": "Somali"
+},
+"soy_Latn": {
+"en": "Miyobe",
+"es": "Miyobe"
+},
+"spa_Latn": {
+"en": "Spanish",
+"es": "Spanish"
+},
+"spp_Latn": {
+"en": "Supyire Senoufo",
+"es": "Supyire Senoufo"
+},
+"sps_Latn": {
+"en": "Saposa",
+"es": "Saposa"
+},
+"spy_Latn": {
+"en": "Sabaot",
+"es": "Sabaot"
+},
+"src_Latn": {
+"en": "Logudorese Sardinian",
+"es": "Logudorese Sardinian"
+},
+"srd_Latn": {
+"en": "Sardinian",
+"es": "Sardinian"
+},
+"sri_Latn": {
+"en": "Siriano",
+"es": "Siriano"
+},
+"srm_Latn": {
+"en": "Saramaccan",
+"es": "Saramaccan"
+},
+"srn_Latn": {
+"en": "Sranan Tongo",
+"es": "Sranan Tongo"
+},
+"sro_Latn": {
+"en": "Campidanese Sardinian",
+"es": "Campidanese Sardinian"
+},
+"srp_Cyrl": {
+"en": "Serbian",
+"es": "Serbian"
+},
+"srr_Latn": {
+"en": "Serer",
+"es": "Serer"
+},
+"srx_Deva": {
+"en": "Sirmauri",
+"es": "Sirmauri"
+},
+"ssi_Arab": {
+"en": "Sansi",
+"es": "Sansi"
+},
+"ste_Latn": {
+"en": "Liana-Seti",
+"es": "Liana-Seti"
+},
+"stn_Latn": {
+"en": "Owa",
+"es": "Owa"
+},
+"stp_Latn": {
+"en": "Southeastern Tepehuan",
+"es": "Southeastern Tepehuan"
+},
+"sua_Latn": {
+"en": "Sulka",
+"es": "Sulka"
+},
+"suc_Latn": {
+"en": "Western Subanon",
+"es": "Western Subanon"
+},
+"suk_Latn": {
+"en": "Sukuma",
+"es": "Sukuma"
+},
+"sun_Latn": {
+"en": "Sundanese",
+"es": "Sundanese"
+},
+"sur_Latn": {
+"en": "Mwaghavul",
+"es": "Mwaghavul"
+},
+"sus_Latn": {
+"en": "Susu",
+"es": "Susu"
+},
+"suv_Latn": {
+"en": "Puroik",
+"es": "Puroik"
+},
+"suz_Deva": {
+"en": "Sunwar",
+"es": "Sunwar"
+},
+"sva_Geor": {
+"en": "Svan",
+"es": "Svan"
+},
+"swe_Latn": {
+"en": "Swedish",
+"es": "Swedish"
+},
+"swh_Latn": {
+"en": "Swahili (individual language)",
+"es": "Swahili (individual language)"
+},
+"swv_Deva": {
+"en": "Shekhawati",
+"es": "Shekhawati"
+},
+"sxb_Latn": {
+"en": "Suba",
+"es": "Suba"
+},
+"sxn_Latn": {
+"en": "Sangir",
+"es": "Sangir"
+},
+"sya_Latn": {
+"en": "Siang",
+"es": "Siang"
+},
+"syl_Latn": {
+"en": "Sylheti",
+"es": "Sylheti"
+},
+"sza_Latn": {
+"en": "Semelai",
+"es": "Semelai"
+},
+"szy_Latn": {
+"en": "Sakizaya",
+"es": "Sakizaya"
+},
+"tac_Latn": {
+"en": "Lowland Tarahumara",
+"es": "Lowland Tarahumara"
+},
+"taj_Deva": {
+"en": "Eastern Tamang",
+"es": "Eastern Tamang"
+},
+"tam_Taml": {
+"en": "Tamil",
+"es": "Tamil"
+},
+"tan_Latn": {
+"en": "Tangale",
+"es": "Tangale"
+},
+"tao_Latn": {
+"en": "Yami",
+"es": "Yami"
+},
+"tap_Latn": {
+"en": "Taabwa",
+"es": "Taabwa"
+},
+"taq_Latn": {
+"en": "Tamasheq",
+"es": "Tamasheq"
+},
+"tar_Latn": {
+"en": "Central Tarahumara",
+"es": "Central Tarahumara"
+},
+"tat_Cyrl": {
+"en": "Tatar",
+"es": "Tatar"
+},
+"tav_Latn": {
+"en": "Tatuyo",
+"es": "Tatuyo"
+},
+"tay_Latn": {
+"en": "Atayal",
+"es": "Atayal"
+},
+"tbc_Latn": {
+"en": "Takia",
+"es": "Takia"
+},
+"tbf_Latn": {
+"en": "Mandara",
+"es": "Mandara"
+},
+"tbg_Latn": {
+"en": "North Tairora",
+"es": "North Tairora"
+},
+"tbk_Latn": {
+"en": "Calamian Tagbanwa",
+"es": "Calamian Tagbanwa"
+},
+"tbl_Latn": {
+"en": "Tboli",
+"es": "Tboli"
+},
+"tby_Latn": {
+"en": "Tabaru",
+"es": "Tabaru"
+},
+"tbz_Latn": {
+"en": "Ditammari",
+"es": "Ditammari"
+},
+"tca_Latn": {
+"en": "Ticuna",
+"es": "Ticuna"
+},
+"tcc_Latn": {
+"en": "Datooga",
+"es": "Datooga"
+},
+"tcf_Latn": {
+"en": "Malinaltepec Me'phaa",
+"es": "Malinaltepec Me'phaa"
+},
+"tcy_Mlym": {
+"en": "Tulu",
+"es": "Tulu"
+},
+"tcz_Latn": {
+"en": "Thado Chin",
+"es": "Thado Chin"
+},
+"tdj_Latn": {
+"en": "Tajio",
+"es": "Tajio"
+},
+"tdn_Latn": {
+"en": "Tondano",
+"es": "Tondano"
+},
+"tdx_Latn": {
+"en": "Tandroy-Mahafaly Malagasy",
+"es": "Tandroy-Mahafaly Malagasy"
+},
+"ted_Latn": {
+"en": "Tepo Krumen",
+"es": "Tepo Krumen"
+},
+"tee_Latn": {
+"en": "Huehuetla Tepehua",
+"es": "Huehuetla Tepehua"
+},
+"tel_Telu": {
+"en": "Telugu",
+"es": "Telugu"
+},
+"tem_Latn": {
+"en": "Timne",
+"es": "Timne"
+},
+"teo_Latn": {
+"en": "Teso",
+"es": "Teso"
+},
+"ter_Latn": {
+"en": "Tereno",
+"es": "Tereno"
+},
+"tew_Latn": {
+"en": "Tewa (USA)",
+"es": "Tewa (USA)"
+},
+"tex_Latn": {
+"en": "Tennet",
+"es": "Tennet"
+},
+"tfr_Latn": {
+"en": "Teribe",
+"es": "Teribe"
+},
+"tgc_Latn": {
+"en": "Tigak",
+"es": "Tigak"
+},
+"tgj_Latn": {
+"en": "Tagin",
+"es": "Tagin"
+},
+"tgk_Cyrl": {
+"en": "Tajik",
+"es": "Tajik"
+},
+"tgl_Latn": {
+"en": "Tagalog",
+"es": "Tagalog"
+},
+"tgo_Latn": {
+"en": "Sudest",
+"es": "Sudest"
+},
+"tgp_Latn": {
+"en": "Tangoa",
+"es": "Tangoa"
+},
+"tha_Thai": {
+"en": "Thai",
+"es": "Thai"
+},
+"the_Deva": {
+"en": "Chitwania Tharu",
+"es": "Chitwania Tharu"
+},
+"thk_Latn": {
+"en": "Tharaka",
+"es": "Tharaka"
+},
+"thl_Deva": {
+"en": "Dangaura Tharu",
+"es": "Dangaura Tharu"
+},
+"thq_Deva": {
+"en": "Kochila Tharu",
+"es": "Kochila Tharu"
+},
+"thr_Deva": {
+"en": "Rana Tharu",
+"es": "Rana Tharu"
+},
+"thv_Tfng": {
+"en": "Tahaggart Tamahaq",
+"es": "Tahaggart Tamahaq"
+},
+"tig_Ethi": {
+"en": "Tigre",
+"es": "Tigre"
+},
+"tih_Latn": {
+"en": "Timugon Murut",
+"es": "Timugon Murut"
+},
+"tik_Latn": {
+"en": "Tikar",
+"es": "Tikar"
+},
+"tio_Latn": {
+"en": "Teop",
+"es": "Teop"
+},
+"tir_Ethi": {
+"en": "Tigrinya",
+"es": "Tigrinya"
+},
+"tkg_Latn": {
+"en": "Tesaka Malagasy",
+"es": "Tesaka Malagasy"
+},
+"tkr_Latn": {
+"en": "Tsakhur",
+"es": "Tsakhur"
+},
+"tkt_Deva": {
+"en": "Kathoriya Tharu",
+"es": "Kathoriya Tharu"
+},
+"tlb_Latn": {
+"en": "Tobelo",
+"es": "Tobelo"
+},
+"tli_Latn": {
+"en": "Tlingit",
+"es": "Tlingit"
+},
+"tlj_Latn": {
+"en": "Talinga-Bwisi",
+"es": "Talinga-Bwisi"
+},
+"tlp_Latn": {
+"en": "Filomena Mata-Coahuitlán Totonac",
+"es": "Filomena Mata-Coahuitlán Totonac"
+},
+"tly_Latn": {
+"en": "Talysh",
+"es": "Talysh"
+},
+"tmc_Latn": {
+"en": "Tumak",
+"es": "Tumak"
+},
+"tmf_Latn": {
+"en": "Toba-Maskoy",
+"es": "Toba-Maskoy"
+},
+"tna_Latn": {
+"en": "Tacana",
+"es": "Tacana"
+},
+"tng_Latn": {
+"en": "Tobanga",
+"es": "Tobanga"
+},
+"tnk_Latn": {
+"en": "Kwamera",
+"es": "Kwamera"
+},
+"tnn_Latn": {
+"en": "North Tanna",
+"es": "North Tanna"
+},
+"tnp_Latn": {
+"en": "Whitesands",
+"es": "Whitesands"
+},
+"tnr_Latn": {
+"en": "Ménik",
+"es": "Ménik"
+},
+"tnt_Latn": {
+"en": "Tontemboan",
+"es": "Tontemboan"
+},
+"tob_Latn": {
+"en": "Toba",
+"es": "Toba"
+},
+"toc_Latn": {
+"en": "Coyutla Totonac",
+"es": "Coyutla Totonac"
+},
+"toh_Latn": {
+"en": "Gitonga",
+"es": "Gitonga"
+},
+"tok_Latn": {
+"en": "Toki Pona",
+"es": "Toki Pona"
+},
+"tom_Latn": {
+"en": "Tombulu",
+"es": "Tombulu"
+},
+"top_Latn": {
+"en": "Papantla Totonac",
+"es": "Papantla Totonac"
+},
+"tos_Latn": {
+"en": "Highland Totonac",
+"es": "Highland Totonac"
+},
+"tpi_Latn": {
+"en": "Tok Pisin",
+"es": "Tok Pisin"
+},
+"tpl_Latn": {
+"en": "Tlacoapa Me'phaa",
+"es": "Tlacoapa Me'phaa"
+},
+"tpm_Latn": {
+"en": "Tampulma",
+"es": "Tampulma"
+},
+"tpp_Latn": {
+"en": "Pisaflores Tepehua",
+"es": "Pisaflores Tepehua"
+},
+"tpt_Latn": {
+"en": "Tlachichilco Tepehua",
+"es": "Tlachichilco Tepehua"
+},
+"tpz_Latn": {
+"en": "Tinputz",
+"es": "Tinputz"
+},
+"tqp_Latn": {
+"en": "Tomoip",
+"es": "Tomoip"
+},
 "trc_Latn": {
 "en": "Copala Triqui",
 "es": "triqui (Copala)"
+},
+"tri_Latn": {
+"en": "Trió",
+"es": "Trió"
+},
+"trn_Latn": {
+"en": "Trinitario",
+"es": "Trinitario"
+},
+"trp_Latn": {
+"en": "Kok Borok",
+"es": "Kok Borok"
 },
 "trq_Latn": {
 "en": "San Martín Itunyoso Triqui",
@@ -318,6 +5854,290 @@
 "trs_Latn": {
 "en": "Chicahuaxtla Triqui",
 "es": "triqui (Chicahuaxtla)"
+},
+"trv_Latn": {
+"en": "Sediq",
+"es": "Sediq"
+},
+"trw_Arab": {
+"en": "Torwali",
+"es": "Torwali"
+},
+"tsn_Latn": {
+"en": "Tswana",
+"es": "Tswana"
+},
+"tso_Latn": {
+"en": "Tsonga",
+"es": "Tsonga"
+},
+"tsz_Latn": {
+"en": "Purepecha",
+"es": "Purepecha"
+},
+"ttc_Latn": {
+"en": "Tektiteko",
+"es": "Tektiteko"
+},
+"tte_Latn": {
+"en": "Bwanabwana",
+"es": "Bwanabwana"
+},
+"ttj_Latn": {
+"en": "Tooro",
+"es": "Tooro"
+},
+"ttq_Tfng": {
+"en": "Tawallammat Tamajaq",
+"es": "Tawallammat Tamajaq"
+},
+"ttr_Latn": {
+"en": "Tera",
+"es": "Tera"
+},
+"ttu_Latn": {
+"en": "Torau",
+"es": "Torau"
+},
+"tue_Latn": {
+"en": "Tuyuca",
+"es": "Tuyuca"
+},
+"tuf_Latn": {
+"en": "Central Tunebo",
+"es": "Central Tunebo"
+},
+"tui_Latn": {
+"en": "Tupuri",
+"es": "Tupuri"
+},
+"tuk_Arab": {
+"en": "Turkmen (Arabic)",
+"es": "Turkmen (Arabic)"
+},
+"tuk_Latn": {
+"en": "Turkmen (Latin)",
+"es": "Turkmen (Latin)"
+},
+"tul_Latn": {
+"en": "Tula",
+"es": "Tula"
+},
+"tuo_Latn": {
+"en": "Tucano",
+"es": "Tucano"
+},
+"tuq_Latn": {
+"en": "Tedaga",
+"es": "Tedaga"
+},
+"tur_Latn": {
+"en": "Turkish",
+"es": "Turkish"
+},
+"tuv_Latn": {
+"en": "Turkana",
+"es": "Turkana"
+},
+"tuy_Latn": {
+"en": "Tugen",
+"es": "Tugen"
+},
+"tvo_Latn": {
+"en": "Tidore",
+"es": "Tidore"
+},
+"tvu_Latn": {
+"en": "Tunen",
+"es": "Tunen"
+},
+"tvw_Latn": {
+"en": "Sedoa",
+"es": "Sedoa"
+},
+"twb_Latn": {
+"en": "Western Tawbuid",
+"es": "Western Tawbuid"
+},
+"twe_Latn": {
+"en": "Tewa (Indonesia)",
+"es": "Tewa (Indonesia)"
+},
+"twu_Latn": {
+"en": "Termanu",
+"es": "Termanu"
+},
+"txa_Latn": {
+"en": "Tombonuo",
+"es": "Tombonuo"
+},
+"txq_Latn": {
+"en": "Tii",
+"es": "Tii"
+},
+"txs_Latn": {
+"en": "Tonsea",
+"es": "Tonsea"
+},
+"txu_Latn": {
+"en": "Kayapó",
+"es": "Kayapó"
+},
+"txy_Latn": {
+"en": "Tanosy Malagasy",
+"es": "Tanosy Malagasy"
+},
+"tye_Latn": {
+"en": "Kyanga",
+"es": "Kyanga"
+},
+"tzh_Latn": {
+"en": "Tzeltal",
+"es": "Tzeltal"
+},
+"tzj_Latn": {
+"en": "Tz'utujil",
+"es": "Tz'utujil"
+},
+"tzo_Latn": {
+"en": "Tzotzil",
+"es": "Tzotzil"
+},
+"ubl_Latn": {
+"en": "Buhi'non Bikol",
+"es": "Buhi'non Bikol"
+},
+"ubu_Latn": {
+"en": "Umbu-Ungu",
+"es": "Umbu-Ungu"
+},
+"udl_Latn": {
+"en": "Wuzlam",
+"es": "Wuzlam"
+},
+"udm_Cyrl": {
+"en": "Udmurt",
+"es": "Udmurt"
+},
+"udu_Latn": {
+"en": "Uduk",
+"es": "Uduk"
+},
+"uig_Arab": {
+"en": "Uighur (Arabic)",
+"es": "Uighur (Arabic)"
+},
+"uig_Cyrl": {
+"en": "Uighur (Cyrillic)",
+"es": "Uighur (Cyrillic)"
+},
+"uki_Orya": {
+"en": "Kui (India)",
+"es": "Kui (India)"
+},
+"ukr_Cyrl": {
+"en": "Ukrainian",
+"es": "Ukrainian"
+},
+"ukv_Latn": {
+"en": "Kuku",
+"es": "Kuku"
+},
+"umb_Latn": {
+"en": "Umbundu",
+"es": "Umbundu"
+},
+"upv_Latn": {
+"en": "Uripiv-Wala-Rano-Atchin",
+"es": "Uripiv-Wala-Rano-Atchin"
+},
+"ura_Latn": {
+"en": "Urarina",
+"es": "Urarina"
+},
+"urb_Latn": {
+"en": "Urubú-Kaapor",
+"es": "Urubú-Kaapor"
+},
+"urd_Arab": {
+"en": "Urdu (Arabic)",
+"es": "Urdu (Arabic)"
+},
+"urd_Deva": {
+"en": "Urdu (Devanagari (Nagari))",
+"es": "Urdu (Devanagari (Nagari))"
+},
+"urd_Latn": {
+"en": "Urdu (Latin)",
+"es": "Urdu (Latin)"
+},
+"urh_Latn": {
+"en": "Urhobo",
+"es": "Urhobo"
+},
+"urk_Thai": {
+"en": "Urak Lawoi'",
+"es": "Urak Lawoi'"
+},
+"urt_Latn": {
+"en": "Urat",
+"es": "Urat"
+},
+"ury_Latn": {
+"en": "Orya",
+"es": "Orya"
+},
+"ush_Arab": {
+"en": "Ushojo",
+"es": "Ushojo"
+},
+"usp_Latn": {
+"en": "Uspanteco",
+"es": "Uspanteco"
+},
+"uzb_Cyrl": {
+"en": "Uzbek (Cyrillic)",
+"es": "Uzbek (Cyrillic)"
+},
+"uzb_Latn": {
+"en": "Uzbek (Latin)",
+"es": "Uzbek (Latin)"
+},
+"uzn_Latn": {
+"en": "Northern Uzbek",
+"es": "Northern Uzbek"
+},
+"vag_Latn": {
+"en": "Vagla",
+"es": "Vagla"
+},
+"vah_Deva": {
+"en": "Varhadi-Nagpuri",
+"es": "Varhadi-Nagpuri"
+},
+"vai_Latn": {
+"en": "Vai",
+"es": "Vai"
+},
+"var_Latn": {
+"en": "Huarijio",
+"es": "Huarijio"
+},
+"ver_Latn": {
+"en": "Mom Jango",
+"es": "Mom Jango"
+},
+"vid_Latn": {
+"en": "Vidunda",
+"es": "Vidunda"
+},
+"vie_Latn": {
+"en": "Vietnamese",
+"es": "Vietnamese"
+},
+"vif_Latn": {
+"en": "Vili",
+"es": "Vili"
 },
 "vmc_Latn": {
 "en": "Juxtlahuaca Mixtec",
@@ -335,6 +6155,10 @@
 "en": "Soyaltepec Mazatec",
 "es": "mazateco (Soyaltepec)"
 },
+"vmw_Latn": {
+"en": "Makhuwa",
+"es": "Makhuwa"
+},
 "vmy_Latn": {
 "en": "Ayautla Mazatec",
 "es": "mazateco (Ayautla)"
@@ -343,6 +6167,190 @@
 "en": "Mazatlán Mazatec",
 "es": "mazateco (Mazatlán)"
 },
+"vro_Latn": {
+"en": "Võro",
+"es": "Võro"
+},
+"vun_Latn": {
+"en": "Vunjo",
+"es": "Vunjo"
+},
+"vut_Latn": {
+"en": "Vute",
+"es": "Vute"
+},
+"wal_Ethi": {
+"en": "Wolaytta (Ethiopic (Geʻez))",
+"es": "Wolaytta (Ethiopic (Geʻez))"
+},
+"wal_Latn": {
+"en": "Wolaytta (Latin)",
+"es": "Wolaytta (Latin)"
+},
+"wap_Latn": {
+"en": "Wapishana",
+"es": "Wapishana"
+},
+"war_Latn": {
+"en": "Waray (Philippines)",
+"es": "Waray (Philippines)"
+},
+"waw_Latn": {
+"en": "Waiwai",
+"es": "Waiwai"
+},
+"way_Latn": {
+"en": "Wayana",
+"es": "Wayana"
+},
+"wba_Latn": {
+"en": "Warao",
+"es": "Warao"
+},
+"wbl_Latn": {
+"en": "Wakhi",
+"es": "Wakhi"
+},
+"wbr_Deva": {
+"en": "Wagdi",
+"es": "Wagdi"
+},
+"wci_Latn": {
+"en": "Waci Gbe",
+"es": "Waci Gbe"
+},
+"weo_Latn": {
+"en": "Wemale",
+"es": "Wemale"
+},
+"wes_Latn": {
+"en": "Cameroon Pidgin",
+"es": "Cameroon Pidgin"
+},
+"wja_Latn": {
+"en": "Waja",
+"es": "Waja"
+},
+"wji_Latn": {
+"en": "Warji",
+"es": "Warji"
+},
+"wlo_Latn": {
+"en": "Wolio",
+"es": "Wolio"
+},
+"wlx_Latn": {
+"en": "Wali (Ghana)",
+"es": "Wali (Ghana)"
+},
+"wmw_Latn": {
+"en": "Mwani",
+"es": "Mwani"
+},
+"wob_Latn": {
+"en": "Wè Northern",
+"es": "Wè Northern"
+},
+"wof_Latn": {
+"en": "Gambian Wolof",
+"es": "Gambian Wolof"
+},
+"wol_Latn": {
+"en": "Wolof",
+"es": "Wolof"
+},
+"wsg_Telu": {
+"en": "Adilabad Gondi",
+"es": "Adilabad Gondi"
+},
+"wwa_Latn": {
+"en": "Waama",
+"es": "Waama"
+},
+"xal_Cyrl": {
+"en": "Kalmyk",
+"es": "Kalmyk"
+},
+"xdy_Latn": {
+"en": "Malayic Dayak",
+"es": "Malayic Dayak"
+},
+"xed_Latn": {
+"en": "Hdi",
+"es": "Hdi"
+},
+"xer_Latn": {
+"en": "Xerénte",
+"es": "Xerénte"
+},
+"xhe_Arab": {
+"en": "Khetrani",
+"es": "Khetrani"
+},
+"xho_Latn": {
+"en": "Xhosa",
+"es": "Xhosa"
+},
+"xka_Arab": {
+"en": "Kalkoti",
+"es": "Kalkoti"
+},
+"xkl_Latn": {
+"en": "Mainstream Kenyah",
+"es": "Mainstream Kenyah"
+},
+"xmf_Geor": {
+"en": "Mingrelian",
+"es": "Mingrelian"
+},
+"xmm_Latn": {
+"en": "Manado Malay",
+"es": "Manado Malay"
+},
+"xmv_Latn": {
+"en": "Antankarana Malagasy",
+"es": "Antankarana Malagasy"
+},
+"xnj_Latn": {
+"en": "Ngoni (Tanzania)",
+"es": "Ngoni (Tanzania)"
+},
+"xnr_Deva": {
+"en": "Kangri",
+"es": "Kangri"
+},
+"xog_Latn": {
+"en": "Soga",
+"es": "Soga"
+},
+"xon_Latn": {
+"en": "Konkomba",
+"es": "Konkomba"
+},
+"xpe_Latn": {
+"en": "Liberia Kpelle",
+"es": "Liberia Kpelle"
+},
+"xrb_Latn": {
+"en": "Eastern Karaboro",
+"es": "Eastern Karaboro"
+},
+"xsb_Latn": {
+"en": "Sambal",
+"es": "Sambal"
+},
+"xsm_Latn": {
+"en": "Kasem",
+"es": "Kasem"
+},
+"xsr_Deva": {
+"en": "Sherpa",
+"es": "Sherpa"
+},
+"xsu_Latn": {
+"en": "Sanumá",
+"es": "Sanumá"
+},
 "xta_Latn": {
 "en": "Alcozauca Mixtec",
 "es": "mixteco (Alcozauca)"
@@ -350,6 +6358,10 @@
 "xtd_Latn": {
 "en": "Diuxi-Tilantongo Mixtec",
 "es": "mixteco (Diuxi-Tilantongo)"
+},
+"xte_Latn": {
+"en": "Ketengban",
+"es": "Ketengban"
 },
 "xti_Latn": {
 "en": "Sinicahua Mixtec",
@@ -366,6 +6378,130 @@
 "xtu_Latn": {
 "en": "Cuyamecalco Mixtec",
 "es": "mixteco (Cuyamecalco)"
+},
+"xua_Taml": {
+"en": "Alu Kurumba",
+"es": "Alu Kurumba"
+},
+"xuo_Latn": {
+"en": "Kuo",
+"es": "Kuo"
+},
+"yaa_Latn": {
+"en": "Yaminahua",
+"es": "Yaminahua"
+},
+"yad_Latn": {
+"en": "Yagua",
+"es": "Yagua"
+},
+"yal_Latn": {
+"en": "Yalunka",
+"es": "Yalunka"
+},
+"yam_Latn": {
+"en": "Yamba",
+"es": "Yamba"
+},
+"yao_Latn": {
+"en": "Yao",
+"es": "Yao"
+},
+"yaq_Latn": {
+"en": "Yaqui",
+"es": "Yaqui"
+},
+"yas_Latn": {
+"en": "Nugunu (Cameroon)",
+"es": "Nugunu (Cameroon)"
+},
+"yat_Latn": {
+"en": "Yambeta",
+"es": "Yambeta"
+},
+"yav_Latn": {
+"en": "Yangben",
+"es": "Yangben"
+},
+"yay_Latn": {
+"en": "Agwagwune",
+"es": "Agwagwune"
+},
+"yaz_Latn": {
+"en": "Lokaa",
+"es": "Lokaa"
+},
+"yba_Latn": {
+"en": "Yala",
+"es": "Yala"
+},
+"ybb_Latn": {
+"en": "Yemba",
+"es": "Yemba"
+},
+"ycl_Latn": {
+"en": "Lolopo",
+"es": "Lolopo"
+},
+"ycn_Latn": {
+"en": "Yucuna",
+"es": "Yucuna"
+},
+"ydd_Hebr": {
+"en": "Eastern Yiddish",
+"es": "Eastern Yiddish"
+},
+"ydg_Arab": {
+"en": "Yidgha",
+"es": "Yidgha"
+},
+"yea_Mlym": {
+"en": "Ravula",
+"es": "Ravula"
+},
+"yer_Latn": {
+"en": "Tarok",
+"es": "Tarok"
+},
+"yes_Latn": {
+"en": "Nyankpa",
+"es": "Nyankpa"
+},
+"yka_Latn": {
+"en": "Yakan",
+"es": "Yakan"
+},
+"yli_Latn": {
+"en": "Angguruk Yali",
+"es": "Angguruk Yali"
+},
+"yor_Latn": {
+"en": "Yoruba",
+"es": "Yoruba"
+},
+"yre_Latn": {
+"en": "Yaouré",
+"es": "Yaouré"
+},
+"yua_Latn": {
+"en": "Yucateco",
+"es": "Yucateco"
+},
+"yue_Hans": {
+"en": "Yue Chinese (Han (Simplified variant))",
+"es": "Yue Chinese (Han (Simplified variant))"
+},
+"yue_Hant": {
+"en": "Yue Chinese (Han (Traditional variant))",
+"es": "Yue Chinese (Han (Traditional variant))"
+},
+"yuz_Latn": {
+"en": "Yuracare",
+"es": "Yuracare"
+},
+"yva_Latn": {
+"en": "Yawa",
+"es": "Yawa"
 },
 "zaa_Latn": {
 "en": "Sierra de Juárez Zapotec",
@@ -422,6 +6558,26 @@
 "zca_Latn": {
 "en": "Coatecas Altas Zapotec",
 "es": "zapoteco (Coatecas Altas)"
+},
+"zga_Latn": {
+"en": "Kinga",
+"es": "Kinga"
+},
+"zim_Latn": {
+"en": "Mesme",
+"es": "Mesme"
+},
+"ziw_Latn": {
+"en": "Zigula",
+"es": "Zigula"
+},
+"zmz_Latn": {
+"en": "Mbandja",
+"es": "Mbandja"
+},
+"zne_Latn": {
+"en": "Zande (individual language)",
+"es": "Zande (individual language)"
 },
 "zoc_Latn": {
 "en": "Copainalá Zoque",
@@ -483,6 +6639,10 @@
 "en": "Texmelucan Zapotec",
 "es": "zapoteco (Texmelucan)"
 },
+"zsm_Latn": {
+"en": "Standard Malay",
+"es": "Standard Malay"
+},
 "ztg_Latn": {
 "en": "Xanaguía Zapotec",
 "es": "zapoteco (Xanaguía)"
@@ -510,5 +6670,21 @@
 "zty_Latn": {
 "en": "Yatee Zapotec",
 "es": "zapoteco (Yatee)"
+},
+"zul_Latn": {
+"en": "Zulu",
+"es": "Zulu"
+},
+"zyb_Latn": {
+"en": "Yongbei Zhuang",
+"es": "Yongbei Zhuang"
+},
+"zyp_Latn": {
+"en": "Zyphe Chin",
+"es": "Zyphe Chin"
+},
+"zza_Latn": {
+"en": "Zaza",
+"es": "Zaza"
 }
 }

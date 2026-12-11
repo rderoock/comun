@@ -7,7 +7,7 @@ For Fedora Workstation or an atomic edition (Bazzite, Silverblue, Aurora). 16 GB
 On the host, in this folder:
 
 ```
-scripts/install.sh            # --mixtec adds Oaxacan languages
+scripts/install.sh            # --omnilingual adds Mixtec, O'odham and 1,600+ other languages
 ```
 
 It makes a distrobox container called `comun`, builds whisper.cpp and llama.cpp, and downloads about 3 GB of models. Allow 15 to 30 minutes. If a step fails, the commands are in the script.
@@ -46,7 +46,7 @@ Add `--charter /run/media/$USER/COMUN/charter.md --data-dir /run/media/$USER/COM
 
 ## Mixtec and other Oaxacan languages
 
-1. With internet: `scripts/install.sh --mixtec`
+1. With internet: `scripts/install.sh --omnilingual`
 2. Ask partners which variety they speak, then find its code: `python -m comun.omni_server --list mixtec`
 3. Test with the community's own voices, with consent. The easy way is the facilitator page: Language samples, record a few sentences, type what was said, then Test the model. Or with a folder of `clip.wav` and `clip.txt` pairs:
    ```

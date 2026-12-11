@@ -8,6 +8,10 @@
 #   --models              include the speech and text models (about 6 GB); without them Sala
 #                         only runs with --mock, which is what the boot test uses
 #   --text-model=NAME     a text model from scripts/models.txt (default qwen3-4b)
+#   --lang=es|en          language and keyboard of the laptop's desktop (default es); Sala itself
+#                         is always in both
+#   --timezone=ZONE       e.g. America/Phoenix (default America/Mexico_City for es,
+#                         America/Los_Angeles for en)
 #   --test                add a self-test that runs at boot (for CI only)
 #
 # Result: live/out/sala-comun.iso and SHA256SUMS. Write the .iso to a stick of 8 GB or more
@@ -21,17 +25,30 @@ WORK="${WORK:-/tmp/comun-live}"
 OUT="$HERE/out"
 MODELS=0
 TEXT_MODEL="qwen3-4b"
+LANG_CODE="es"
+TIMEZONE=""
 TEST=0
 
 for arg in "$@"; do
   case "$arg" in
     --models) MODELS=1 ;;
     --text-model=*) TEXT_MODEL="${arg#*=}" ;;
+    --lang=*) LANG_CODE="${arg#*=}" ;;
+    --timezone=*) TIMEZONE="${arg#*=}" ;;
     --test) TEST=1 ;;
     -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 2 ;;
   esac
 done
+
+case "$LANG_CODE" in
+  es) LOCALE=es_MX.UTF-8; KEYBOARDS="latam us"; TIMEZONE="${TIMEZONE:-America/Mexico_City}" ;;
+  en) LOCALE=en_US.UTF-8; KEYBOARDS="us latam"; TIMEZONE="${TIMEZONE:-America/Los_Angeles}" ;;
+  *) echo "--lang must be es or en." >&2; exit 2 ;;
+esac
+[ -e "/usr/share/zoneinfo/$TIMEZONE" ] || [ ! -d /usr/share/zoneinfo ] || { echo "Unknown time zone: $TIMEZONE" >&2; exit 2; }
+set -- $KEYBOARDS
+KEYBOARD="$1"
 
 [ "$(id -u)" = 0 ] || { echo "live-build needs root (or a privileged container)." >&2; exit 1; }
 grep -q '^VERSION_CODENAME=trixie' /etc/os-release || echo "Warning: this is meant to run on Debian 13." >&2
@@ -44,7 +61,7 @@ rm -rf "$WORK"
 mkdir -p "$WORK" "$OUT"
 cd "$WORK"
 
-# Spanish first. utc=no reads the laptop's clock as local time, which is how Windows keeps it.
+# utc=no reads the laptop's clock as local time, which is how Windows keeps it.
 lb config \
   --distribution trixie \
   --archive-areas "main contrib non-free-firmware" \
@@ -60,10 +77,12 @@ lb config \
   --iso-application "Sala Comun" \
   --iso-volume "SALA COMUN" \
   --iso-publisher "Comun; https://github.com/rderoock/comun" \
-  --bootappend-live "boot=live components quiet splash live-config.username=comun live-config.hostname=sala live-config.locales=es_MX.UTF-8 live-config.keyboard-layouts=latam live-config.timezone=America/Mexico_City live-config.utc=no" \
+  --bootappend-live "boot=live components quiet splash live-config.username=comun live-config.hostname=sala live-config.locales=$LOCALE live-config.keyboard-layouts=$KEYBOARD live-config.timezone=$TIMEZONE live-config.utc=no" \
   >/dev/null
 
 cp -a "$HERE/config/." config/
+set -- $KEYBOARDS
+sed -i "s/^sources=.*/sources=[('xkb', '$1'), ('xkb', '$2')]/" config/includes.chroot/etc/dconf/db/local.d/00-comun
 
 # Start the first menu entry after 5 seconds, so nobody has to press Enter.
 tpl=/usr/share/live/build/bootloaders

@@ -186,3 +186,52 @@ def test_captions_catch_up_when_the_computer_falls_behind(tmp_path):
     assert sum(heard) == 50 * chunk                  # nothing lost
     assert len(heard) <= 8                           # waiting speech heard together, not one chunk at a time
     assert len(room.session.captions) == len(heard)
+
+
+def test_the_group_names_its_language_and_the_name_survives_an_amendment(tmp_path):
+    text = (ROOT / "charter.md").read_text(encoding="utf-8").replace(
+        "source_language: es", "source_language: ood_Latn", 1).replace(
+        "names: {}", "names: {ood_Latn: \"O'odham ñi'okĭ\"}", 1)
+    (tmp_path / "charter.md").write_text(text, encoding="utf-8")
+    charter = load_charter(tmp_path / "charter.md")
+    assert charter.language_name("ood_Latn") == {"es": "O'odham ñi'okĭ", "en": "O'odham ñi'okĭ"}
+    assert charter.language_name("jmx_Latn")["en"] == "Western Juxtlahuaca Mixtec"   # the standard name
+    assert "O'odham ñi'okĭ" in charter.rules()[0]["en"]
+    loaded = write_amended(charter, proposed(charter, {"retention_days": 30}), tmp_path / "archive")
+    assert loaded.names == (("ood_Latn", "O'odham ñi'okĭ"),) and loaded.retention_days == 30
+    with pytest.raises(CharterError):
+        proposed(charter, {"names": {}})                     # changed only in the file
+
+
+def test_every_omnilingual_language_has_a_name():
+    from comun.prompts import language_name
+    assert language_name("ood_Latn")["en"] == "Tohono O'odham"
+    assert language_name("jmx_Latn")["es"] == "mixteco (Western Juxtlahuaca)"
+
+
+@pytest.mark.parametrize("names", [["ood_Latn"], {"odham": "O'odham"}, {"ood_Latn": ""}, {"ood_Latn": "x" * 61}])
+def test_bad_names_are_refused(tmp_path, names):
+    from comun.charter import from_settings
+    with pytest.raises(CharterError):
+        from_settings({"names": names})
+
+
+def test_no_translation_is_offered_from_a_language_the_text_model_does_not_know(tmp_path):
+    import asyncio
+    from comun.engines import MockEngines
+    from comun.server import Room
+    text = (ROOT / "charter.md").read_text(encoding="utf-8").replace(
+        "source_language: es", "source_language: ood_Latn", 1).replace("target_language: en", "target_language: none", 1)
+    (tmp_path / "charter.md").write_text(text, encoding="utf-8")
+    charter = load_charter(tmp_path / "charter.md")
+
+    async def run():
+        mock = MockEngines(delay=0)
+        room = Room(charter, Storage(tmp_path / "data"), {"stt": mock, "llm": mock}, None, 3, 0.5, "k")
+        assert room.language_state()["caption_choices"] == []
+        await room.set_languages("ood_Latn", "es")             # refused: it would be invented
+        assert room.caption_language == "none"
+        await room.set_languages("en", "es")                   # English can be translated
+        assert (room.speech_language, room.caption_language) == ("en", "es")
+        assert room.language_state()["caption_choices"]
+    asyncio.run(run())

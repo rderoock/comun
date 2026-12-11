@@ -156,7 +156,7 @@ def plan(charter, files: EngineFiles, whisper_url: str, llm_url: str, show_outpu
         raise LaunchError("Model files missing: " + ", ".join(missing) + ". Run scripts/install.sh while online.")
     if omni and not files.omni:
         raise LaunchError(f"The charter's languages ({', '.join(omni)}) need Omnilingual speech. "
-                          "Run scripts/install.sh --mixtec while online.")
+                          "Run scripts/install.sh --omnilingual while online.")
     engines = []
     if whisper:
         engines.append(Engine("whisper-server", [str(files.whisper_server), "-m", str(files.whisper_model),

@@ -14,6 +14,9 @@ else
   say "python FAILED: $(tail -n 4 /tmp/py.err | tr '\n' ' ')"
 fi
 [ -x /usr/bin/sudo ] && say "sudo PRESENT" || say "no sudo"
+lang=$(sed -n 's/^LANG=\([a-z][a-z]_[A-Z][A-Z]\).*/\1/p' /etc/default/locale 2>/dev/null)
+kb=$(sed -n 's/^XKBLAYOUT="*\([a-z]*\).*/\1/p' /etc/default/keyboard 2>/dev/null)
+say "desktop ${lang:-unknown} ${kb:-unknown}"
 say "starting sala"
 exec "$py" -m comun --mock --host 0.0.0.0 --port 8001 \
   --charter /opt/comun/charter.md --data-dir /tmp/comun-test --key test > "$out" 2>&1

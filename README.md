@@ -23,7 +23,7 @@ Test mode uses stand-in models. Open the two links it prints, one as facilitator
 Once, with internet:
 
 ```
-scripts/install.sh            # --mixtec adds Oaxacan languages
+scripts/install.sh            # --omnilingual adds Mixtec, O'odham and 1,600+ other languages
 ```
 
 On Fedora it builds inside a distrobox container; on Ubuntu 24.04 it installs directly.
@@ -48,9 +48,13 @@ Build it on any Linux computer with Docker and internet, then write `live/out/sa
 docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh --models
 ```
 
-The laptop needs 8 GB of RAM and a processor from about 2013 or later (AVX2). Start it from the stick through its boot menu, often F12, F9 or Esc at power-on; Secure Boot can stay on. Whenever the stick changes, CI builds it and starts it in a virtual machine with Secure Boot on. It hasn't been tried on a real laptop yet.
+The laptop needs 8 GB of RAM and a processor from about 2013 or later (AVX2). Start it from the stick through its boot menu, often F12, F9 or Esc at power-on; Secure Boot can stay on. For a site in the US, `--lang=en` gives the laptop an English desktop and keyboard (Sala itself is always in both languages), and `--timezone=America/Phoenix` suits Arizona. Whenever the stick changes, CI builds it and starts it in a virtual machine with Secure Boot on. It hasn't been tried on a real laptop yet.
 
 MacBooks with Apple chips can't start the stick, and Chromebooks generally can't either. A native macOS install is planned but not built: the engines run well on Apple chips, a small travel router would make the Wi-Fi network, and Sala would record through ffmpeg instead of the Linux recorders it uses now. Whether Omnilingual's speech toolkit installs on macOS still has to be checked.
+
+## Other languages
+
+With `--omnilingual`, Sala captions any of the 1,600+ languages Meta's Omnilingual models cover. Set `source_language` in the charter to the language's code (`python -m comun.omni_server --list odham` finds `ood_Latn`) and, for most of these languages, `target_language: none`, since the text model can't translate them. `names` gives a language the name the group uses for it. Before relying on the captions, record a few samples and run Sala's language test; Aprende can then train the group's own model. Some languages aren't covered at all, Navajo and Hopi among them.
 
 ## What else it does
 

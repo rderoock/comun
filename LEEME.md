@@ -23,7 +23,7 @@ El modo de prueba usa modelos simulados. Abran los dos enlaces que imprime: uno 
 Una vez, con internet:
 
 ```
-scripts/install.sh            # --mixtec agrega lenguas de Oaxaca
+scripts/install.sh            # --omnilingual agrega el mixteco, el o'odham y más de 1,600 lenguas
 ```
 
 En Fedora se instala dentro de un contenedor distrobox; en Ubuntu 24.04, directamente.
@@ -48,9 +48,13 @@ Se hace en cualquier computadora con Linux, Docker e internet, y luego se graba 
 docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh --models
 ```
 
-La laptop necesita 8 GB de RAM y un procesador de 2013 en adelante, más o menos (AVX2). Se arranca desde la memoria con el menú de arranque, muchas veces F12, F9 o Esc al encender; el arranque seguro (Secure Boot) puede quedarse activado. Cada vez que la memoria cambia, CI la hace y la arranca en una máquina virtual con arranque seguro. Todavía no se ha probado en una laptop real.
+La laptop necesita 8 GB de RAM y un procesador de 2013 en adelante, más o menos (AVX2). Se arranca desde la memoria con el menú de arranque, muchas veces F12, F9 o Esc al encender; el arranque seguro (Secure Boot) puede quedarse activado. Para un sitio en Estados Unidos, `--lang=en` deja el escritorio y el teclado en inglés (Sala siempre está en los dos idiomas), y `--timezone=America/Phoenix` sirve para Arizona. Cada vez que la memoria cambia, CI la hace y la arranca en una máquina virtual con arranque seguro. Todavía no se ha probado en una laptop real.
 
 Las MacBook con chip de Apple no pueden arrancar la memoria, y en general las Chromebook tampoco. Está planeada una instalación nativa para macOS, pero no existe todavía: los motores corren bien en chips de Apple, un router de viaje pequeño haría la red Wi-Fi, y Sala grabaría con ffmpeg en vez de los programas de Linux que usa ahora. Falta comprobar si las herramientas de voz de Omnilingual se instalan en macOS.
+
+## Otras lenguas
+
+Con `--omnilingual`, Sala subtitula cualquiera de las más de 1,600 lenguas que cubren los modelos Omnilingual de Meta. En la carta, `source_language` lleva el código de la lengua (`python -m comun.omni_server --list mixtec` busca los del mixteco) y, para la mayoría de estas lenguas, `target_language: none`, porque el modelo de texto no las traduce. `names` le da a una lengua el nombre que usa el grupo. Antes de confiar en los subtítulos, conviene grabar unas muestras y correr la prueba de lengua de Sala; después, Aprende puede entrenar un modelo propio del grupo. Algunas lenguas no están cubiertas, entre ellas el navajo y el hopi.
 
 ## Qué más hace
 
