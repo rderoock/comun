@@ -74,6 +74,7 @@ if [ -n "$dev" ]; then
 fi
 
 KEY="$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 16)"
+cd "$COMUN" || fail "Falta Sala en /opt/comun. / Sala is missing from /opt/comun."
 "$PY" -m comun up --charter "$CHARTER" --data-dir "$DATA" --engines /opt/comun-engines/engines.json \
   --key "$KEY" >"$LOG" 2>&1 &
 SALA=$!

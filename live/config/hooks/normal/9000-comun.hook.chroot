@@ -28,6 +28,9 @@ else
   scripts/install.sh --skip-system --mixtec --text-model="$TEXT_MODEL" --no-models
 fi
 
+# So `python -m comun` works from any folder, not just /opt/comun.
+/opt/comun/.venv/bin/python -m pip install --quiet --no-deps -e /opt/comun
+
 # Keep what runs; drop sources, caches and compilers.
 rm -rf /opt/comun-engines/src /root/.cache /tmp/uv
 apt-get purge -y $BUILD_TOOLS
