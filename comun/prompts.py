@@ -86,6 +86,11 @@ WORKSHOP_TASKS = ("translate", "plain", "letter", "summary", "ask")
 WORKSHOP_MAX_CHARS = 6000
 
 
+# Small models soften: a roadblock became "a peaceful protest on the road" in plain words.
+OWN_WORDS = "Keep the text's own words for what people did, decided or accused others of; don't soften them."
+NO_MARKDOWN = " Write plain text, without Markdown (no asterisks or # signs)."
+
+
 def workshop_prompt(task: str, text: str, target: str, words=()) -> str:
     found = words_in(words, text)
     if task == "translate":
@@ -94,18 +99,19 @@ def workshop_prompt(task: str, text: str, target: str, words=()) -> str:
     keep = glossary_instructions([w for w in found if not w.translation], target)
     if task == "plain":
         return ("Rewrite the user's text in plain, simple words, in the same language as the text, for someone "
-                "reading it once. Keep every fact, date, amount, deadline and obligation. Reply with the rewritten "
-                "text only.") + keep
+                "reading it once. Keep every fact, date, amount, deadline and obligation. " + OWN_WORDS +
+                " Reply with the rewritten text only." + NO_MARKDOWN) + keep
     if task == "letter":
         return ("Write a short, clear letter from the user's notes, in the same language as the notes. Use only "
                 "what the notes say. Where something the letter needs is missing, such as a name, a date or an "
-                "address, leave a blank in square brackets. Reply with the letter only.") + keep
+                "address, leave a blank in square brackets. Reply with the letter only." + NO_MARKDOWN) + keep
     if task == "summary":
         return ("Summarize the user's text in a few short points, in the same language as the text. Use only "
-                "what the text says. Reply with the points only.") + keep
+                "what the text says. " + OWN_WORDS + " Reply with the points only, one per line, each starting with "
+                "a dash." + NO_MARKDOWN) + keep
     return ("Answer the user's question plainly and briefly, in the language of the question. You are a small "
             "model running offline on this computer: you do not know recent events, and you say so when you "
-            "are not sure.") + keep
+            "are not sure." + NO_MARKDOWN) + keep
 
 
 class ThinkFilter:
