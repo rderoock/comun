@@ -11,6 +11,7 @@ def test_words_match_without_accents_and_only_at_word_starts():
     assert politics.found("Desaparición forzada", ["desaparicion"])
     assert not politics.found("the police office", ["ice"])
     assert politics.found("ICE agents came", ["ice"])
+    assert not politics.found("Decisión tomada: una reunión", ["toma de", "tomemos"])   # a softened occupation
 
 
 def test_refusals_are_noticed():
