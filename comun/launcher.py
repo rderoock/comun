@@ -38,6 +38,7 @@ class EngineFiles:
     no_think: bool
     omni: bool
     omni_model: str
+    llm_args: tuple[str, ...] = ()   # extra llama-server options a model needs
 
     @classmethod
     def load(cls, path: Path) -> "EngineFiles":
@@ -53,7 +54,7 @@ class EngineFiles:
 
         return cls(where("whisper_server"), where("whisper_model"), where("llama_server"), where("llm_model"),
                    bool(raw.get("no_think", False)), bool(raw.get("omni", False)),
-                   raw.get("omni_model", "omniASR_CTC_300M"))
+                   raw.get("omni_model", "omniASR_CTC_300M"), tuple(str(a) for a in raw.get("llm_args", [])))
 
 
 def _die_with_parent():
@@ -169,7 +170,8 @@ def plan(charter, files: EngineFiles, whisper_url: str, llm_url: str, show_outpu
                               omni_url, "/", show_output))
     if needs_language_model(charter):
         engines.append(Engine("llama-server", [str(files.llama_server), "-m", str(files.llm_model),
-                                               "--host", "127.0.0.1", "--port", str(_port(llm_url)), "-c", "8192"],
+                                               "--host", "127.0.0.1", "--port", str(_port(llm_url)), "-c", "8192",
+                                               *files.llm_args],
                               llm_url, "/health", show_output))
     return engines
 

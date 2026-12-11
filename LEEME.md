@@ -26,7 +26,11 @@ Una vez, con internet:
 scripts/install.sh            # --mixtec agrega lenguas de Oaxaca
 ```
 
-En Fedora se instala dentro de un contenedor distrobox; en Ubuntu 24.04, directamente. Después, sin internet:
+En Fedora se instala dentro de un contenedor distrobox; en Ubuntu 24.04, directamente.
+
+El modelo de texto predeterminado es Qwen3 4B, de Alibaba, que evita temas delicados para el gobierno chino. `--text-model=ministral-3-3b` (Mistral), `olmo-3-7b` (Ai2, con sus datos de entrenamiento publicados) o `qwen3-4b-abliterated` (Qwen sin sus negativas) instalan otro. `scripts/politics.py` prueba si un modelo conserva lo que se dijo en reuniones sobre defensa del territorio, violencia policial, migración y más.
+
+Después, sin internet:
 
 ```
 .venv/bin/python -m comun up --charter charter.md

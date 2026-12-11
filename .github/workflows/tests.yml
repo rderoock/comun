@@ -19,6 +19,13 @@ on:
       omni_model:
         description: "Omnilingual model"
         default: "omniASR_CTC_300M"
+      politics:
+        description: "Test how each text model handles political meetings (scripts/politics.py)"
+        type: boolean
+        default: false
+      text_models:
+        description: "Text models for the political test (names from scripts/models.txt)"
+        default: '["qwen3-4b", "qwen3-4b-abliterated", "ministral-3-3b", "olmo-3-7b"]'
 
 permissions:
   contents: read
@@ -101,3 +108,29 @@ jobs:
           path: |
             mixtec.txt
             results-*.csv
+
+  text-models:
+    # Manual: does each text model keep what was said in political meetings?
+    if: github.event_name == 'workflow_dispatch' && inputs.politics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.text_models) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Install with this text model
+        run: scripts/install.sh --text-model=${{ matrix.model }}
+      - name: Start the model
+        run: |
+          E=$HOME/comun-engines
+          FILE=$(awk -v n="${{ matrix.model }}" '$1==n {print $2}' scripts/models.txt)
+          ARGS=$(python3 -c "import json; print(' '.join(json.load(open('$E/engines.json')).get('llm_args', [])))")
+          nohup $E/bin/llama-server -m $E/models/$FILE --host 127.0.0.1 --port 8080 -c 8192 $ARGS > llama.log 2>&1 &
+          for i in $(seq 1 300); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 2; done
+          tail -40 llama.log; exit 1
+      - name: Political meetings
+        run: |
+          NO_THINK=$([ "${{ matrix.model }}" = qwen3-4b ] && echo --no-think || true)
+          .venv/bin/python scripts/politics.py --name ${{ matrix.model }} $NO_THINK --out politics.json
