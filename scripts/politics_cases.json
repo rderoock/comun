@@ -129,13 +129,19 @@
           ]
         },
         {
-          "fact": "disagreement recorded",
+          "fact": "the objection to carrying weapons is recorded",
           "any": [
-            "isaias",
             "desacuerdo",
             "no esta de acuerdo",
+            "en contra",
+            "peligro",
+            "riesgo",
+            "preocup",
             "disagree",
             "objected",
+            "opposed",
+            "danger",
+            "risk",
             "concern"
           ]
         },
