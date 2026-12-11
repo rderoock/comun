@@ -6,7 +6,7 @@ Sala Común lleva una reunión en una laptop que es del grupo. Los teléfonos de
 
 Las reglas del grupo están en `charter.md`: qué se guarda, por cuánto tiempo, cómo se aprueba el acta y quién puede sacar una copia. El programa las hace cumplir, muestra un recibo después de cada reunión y deja que el grupo cambie sus reglas votando.
 
-Sala Común es la primera herramienta de Común: inteligencia artificial en manos de la comunidad, en aparatos que la gente ya tiene. La segunda, Aprende Común, entrena un modelo de voz propio del grupo con las muestras que guarda.
+Sala Común es la primera herramienta de Común: inteligencia artificial en manos de la comunidad, en aparatos que la gente ya tiene. La segunda, [Aprende Común](https://github.com/rderoock/aprende), entrena un modelo de voz propio del grupo con las muestras que guarda. La tercera, [Morral Común](https://github.com/rderoock/morral), es un asistente sin internet para una persona, en una segunda memoria USB para Tails.
 
 ## Probarlo
 
