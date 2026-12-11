@@ -40,6 +40,23 @@ def _languages(value, source: str) -> tuple[str, ...]:
     return tuple(out)
 
 
+def _names(value) -> tuple[tuple[str, str], ...]:
+    """names: {ood_Latn: "O'odham ñi'okĭ"} -> sorted pairs. The group's own name for a language."""
+    if value in (None, ""):
+        return ()
+    if not isinstance(value, dict):
+        raise CharterError("'names' must map a language code to a name, like {ood_Latn: \"O'odham ñi'okĭ\"}.")
+    out = {}
+    for code, name in value.items():
+        code, name = str(code).strip(), str(name or "").strip()
+        if not LANGUAGE_CODE.match(code):
+            raise CharterError(f"'{code}' is not a language code (like 'es' or 'jmx_Latn').")
+        if not 0 < len(name) <= 60:
+            raise CharterError(f"The name for {code} must be 1 to 60 characters.")
+        out[code] = name
+    return tuple(sorted(out.items()))
+
+
 MODEL_ID = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{4}$")    # as Aprende names them: 20261211-031500-ab12
 
 
@@ -134,6 +151,12 @@ class Charter:
     samples: bool = False             # keep short voice samples, with consent, to test speech models
     training: bool = False            # samples may also train the group's own model, if each person agrees
     speech_models: tuple[tuple[str, str], ...] = ()   # (language, model id): the group's own models, chosen by vote
+    names: tuple[tuple[str, str], ...] = ()   # (language, name): what the group calls its languages
+
+    def language_name(self, code: str) -> dict:
+        """The group's own name for a language if it gave one, otherwise the standard one."""
+        own = dict(self.names).get(code)
+        return {"es": own, "en": own} if own else language_name(code)
 
     def speech_model(self, language: str) -> str | None:
         return dict(self.speech_models).get(language)
@@ -153,22 +176,22 @@ class Charter:
             "https", "join_code", "facilitator_from_phone", "destroy_key", "memory_only", "auto_lock_minutes")} | {
             "words": [w.line() for w in self.words], "workshop": self.workshop,
             "languages": list(self.languages), "samples": self.samples, "training": self.training,
-            "speech_models": dict(self.speech_models)}
+            "speech_models": dict(self.speech_models), "names": dict(self.names)}
 
     def rules(self) -> list[dict]:
         """One statement per rule, in Spanish and English."""
-        src = language_name(self.source_language)
+        src = self.language_name(self.source_language)
         if self.target_language == "none":
             lang_rule = {"key": "languages",
                          "es": f"Subtítulos en {src['es']}, sin traducción automática. Nada sale de este cuarto.",
                          "en": f"Captions in {src['en']}, with no machine translation. Nothing leaves this room."}
         else:
-            tgt = language_name(self.target_language)
+            tgt = self.language_name(self.target_language)
             lang_rule = {"key": "languages",
                          "es": f"Subtítulos en {src['es']}, con {tgt['es']} debajo. Nada sale de este cuarto.",
                          "en": f"Captions in {src['en']}, with {tgt['en']} underneath. Nothing leaves this room."}
         if self.languages:
-            names = [language_name(c) for c in self.meeting_languages()]
+            names = [self.language_name(c) for c in self.meeting_languages()]
             lang_rule = dict(lang_rule)
             either = lambda words, word: ", ".join(words[:-1]) + f" {word} " + words[-1]   # noqa: E731
             lang_rule["es"] += " La reunión puede ser en " + either([n["es"] for n in names], "o") + "."
@@ -258,7 +281,7 @@ class Charter:
         for code in self.meeting_languages():
             if "_" not in code:
                 continue
-            model_id, name = self.speech_model(code), language_name(code)
+            model_id, name = self.speech_model(code), self.language_name(code)
             if model_id:
                 day = dt.date(int(model_id[:4]), int(model_id[4:6]), int(model_id[6:8]))
                 es = (f"En {name['es']}, los subtítulos usan el modelo propio del grupo "
@@ -362,6 +385,7 @@ def from_settings(settings: dict, body: str = "", path: str = "", version: str =
         samples=bool(settings.get("samples", False)),
         training=bool(settings.get("training", False)) and bool(settings.get("samples", False)),
         speech_models=_models(settings.get("speech_models")),
+        names=_names(settings.get("names")),
     )
     stray = [code for code, _ in charter.speech_models if code not in charter.meeting_languages()]
     if stray:
@@ -418,6 +442,7 @@ def proposed(current: Charter, changes: dict) -> Charter:
         "samples": _bool(values["samples"]),
         "training": _bool(values["training"]),
         "speech_models": values["speech_models"],
+        "names": values["names"],
     }
     return from_settings(as_settings, current.text, current.path, current.version)
 
@@ -480,6 +505,9 @@ source_language: {source_language}
 target_language: {target_language}
 # Other languages a meeting can be in; the facilitator picks before starting. / Otros idiomas posibles.
 languages: {languages}
+# What the group calls its languages, in its own words: {{ood_Latn: "O'odham ñi'okĭ"}}
+# Cómo nombra el grupo sus lenguas, con sus propias palabras.
+names: {names}
 
 audio:
   keep: {keep_audio}          # save a recording / guardar una grabación
@@ -560,6 +588,8 @@ def render(charter: Charter) -> str:
         words=_words_block(s["words"]), workshop=s["workshop"], samples=str(s["samples"]).lower(),
         training=str(s["training"]).lower(),
         speech_models="{" + ", ".join(f"{k}: {v}" for k, v in sorted(s["speech_models"].items())) + "}",
+        names=yaml.safe_dump(s["names"], allow_unicode=True, default_flow_style=True, width=1000).strip()
+        if s["names"] else "{}",
     ) + charter.text
 
 

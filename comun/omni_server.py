@@ -131,7 +131,7 @@ def load_model(model: str, device: str):
         import torch
         from omnilingual_asr.models.inference.pipeline import ASRInferencePipeline
     except ImportError as exc:
-        sys.exit(f"Omnilingual ASR could not load ({exc}). With internet: scripts/install.sh --mixtec")
+        sys.exit(f"Omnilingual ASR could not load ({exc}). With internet: scripts/install.sh --omnilingual")
     dtype = torch.float32 if device == "cpu" else torch.bfloat16
     log.info("loading %s on %s (the first time, this downloads the model)", model, device)
     pipeline = ASRInferencePipeline(model_card=model, device=device, dtype=dtype)
@@ -168,7 +168,7 @@ def main(argv=None):
                 print(f"  {code:10s} {n['en']}  /  {n['es']}")
         return
     if args.lang not in NAMES:
-        log.warning("%s is not in Común's list of Oaxacan-region varieties; the model may still know it", args.lang)
+        log.warning("%s is not one of the languages Omnilingual lists; see --list", args.lang)
     transcribe, weights = load_model(args.model, args.device)
     app = create_app(transcribe, args.lang, weights, args.model)
     print(f"\n  Omnilingual speech: {NAMES.get(args.lang, {}).get('en', args.lang)} ({args.lang}), "

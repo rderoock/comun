@@ -22,14 +22,16 @@ if pgrep -u "$USER" -f "comun up" >/dev/null && [ -s "$RUN/sala-url" ]; then
 fi
 
 pick_charter() {
-  local choice
-  choice=$(zenity --list --title="$TITLE" --width=560 --height=330 \
+  local choice rows english
+  rows=(reunion-comunitaria "Reunión comunitaria / Community meeting"
+        mixteco "Reunión en mixteco / Meeting in Mixtec"
+        archivo-de-lengua "Archivo de la lengua / Language archive"
+        alto-riesgo "Alto riesgo: no se guarda nada / High risk: nothing is kept")
+  english=(community-meeting "Community meeting in English / Reunión en inglés")
+  if [[ "${LANG:-}" == en* ]]; then rows=("${english[@]}" "${rows[@]}"); else rows+=("${english[@]}"); fi
+  choice=$(zenity --list --title="$TITLE" --width=560 --height=360 \
     --text="¿Con qué reglas empieza el grupo? Después se pueden cambiar por votación.\nWhich rules does the group start with? They can be changed by vote later." \
-    --column=file --column="Carta / Charter" --hide-column=1 --print-column=1 \
-    reunion-comunitaria "Reunión comunitaria / Community meeting" \
-    mixteco "Reunión en mixteco / Meeting in Mixtec" \
-    archivo-de-lengua "Archivo de la lengua / Language archive" \
-    alto-riesgo "Alto riesgo: no se guarda nada / High risk: nothing is kept" 2>/dev/null) || exit 0
+    --column=file --column="Carta / Charter" --hide-column=1 --print-column=1 "${rows[@]}" 2>/dev/null) || exit 0
   echo "$COMUN/charters/${choice:-reunion-comunitaria}.md"
 }
 

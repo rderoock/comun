@@ -19,7 +19,7 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Res
 
 from . import audio, langtest
 from .charter import (AMENDABLE, LANGUAGE_NAMES, WELL_SUPPORTED, Charter, CharterError, differences,
-                      language_name, proposed, write_amended)
+                      proposed, write_amended)
 from .engines import WORKSHOP_MAX_CHARS, WORKSHOP_TASKS
 from .storage import Storage, VaultError
 
@@ -388,7 +388,7 @@ class Room:
 
     def language_state(self) -> dict:
         def named(code):
-            return {"code": code, **language_name(code)}
+            return {"code": code, **self.charter.language_name(code)}
         speech = self.charter.meeting_languages()
         targets = [c for c in LANGUAGE_NAMES if c in WELL_SUPPORTED and c != self.speech_language]
         return {"speech": named(self.speech_language),

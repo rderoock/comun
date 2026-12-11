@@ -11,6 +11,9 @@ source_language: es
 target_language: en
 # Other languages a meeting can be in; the facilitator picks before starting. / Otros idiomas posibles.
 languages: [en]
+# What the group calls its languages, in its own words: {ood_Latn: "O'odham ñi'okĭ"}
+# Cómo nombra el grupo sus lenguas, con sus propias palabras.
+names: {}
 
 audio:
   keep: false          # true = save a recording of the meeting / guardar una grabación

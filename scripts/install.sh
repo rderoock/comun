@@ -2,7 +2,8 @@
 # Build the engines, download the models and set up Común. Run once, online.
 #
 #   scripts/install.sh                  whisper.cpp, llama.cpp, Qwen3 4B, Común
-#   scripts/install.sh --mixtec         also Omnilingual ASR (CPU PyTorch)
+#   scripts/install.sh --omnilingual    also Meta's Omnilingual speech models, for 1,600+ languages
+#                                       such as Mixtec or O'odham (CPU PyTorch; --mixtec works too)
 #     --omni-model=omniASR_CTC_1B       a larger speech model; test which one hears the language better
 #   scripts/install.sh --better-speech  whisper large-v3-turbo instead of small
 #   scripts/install.sh --text-model=ministral-3-3b   another text model from scripts/models.txt
@@ -24,7 +25,7 @@ LLAMA_COMMIT="6a7b0a01df6f28d5784e9dfcc6c2cadac60a0839"
 OMNI_SOURCE="https://github.com/facebookresearch/omnilingual-asr/archive/81f51e224ce9e74b02cc2a3eaf21b2d91d743455.tar.gz"
 JOBS="$(nproc 2>/dev/null || echo 4)"
 
-MIXTEC=0
+OMNI=0
 SPEECH="whisper-small"
 SYSTEM=1
 MODELS=1
@@ -34,7 +35,7 @@ CONTAINER=0
 
 for arg in "$@"; do
   case "$arg" in
-    --mixtec) MIXTEC=1 ;;
+    --omnilingual|--mixtec) OMNI=1 ;;
     --better-speech) SPEECH="whisper-turbo" ;;
     --skip-system) SYSTEM=0 ;;
     --no-models) MODELS=0 ;;
@@ -74,7 +75,7 @@ SUDO=""
 
 if [ "$SYSTEM" = 1 ] && command -v apt-get >/dev/null; then
   NEED=(build-essential cmake git python3-venv python3-pip pulseaudio-utils ffmpeg curl ca-certificates)
-  [ "$MIXTEC" = 1 ] && NEED+=(libsndfile1)
+  [ "$OMNI" = 1 ] && NEED+=(libsndfile1)
   MISSING=()
   for pkg in "${NEED[@]}"; do dpkg -s "$pkg" >/dev/null 2>&1 || MISSING+=("$pkg"); done
   if [ "${#MISSING[@]}" -gt 0 ]; then
@@ -151,7 +152,7 @@ PY="$HERE/.venv/bin/python"
 "$PY" -m pip install --quiet --upgrade pip
 "$PY" -m pip install --quiet -r requirements.txt
 
-if [ "$MIXTEC" = 1 ]; then
+if [ "$OMNI" = 1 ]; then
   # fairseq2n 0.6 needs Python 3.10-3.12 and torch 2.8.0. Install the CPU wheel first so pip
   # doesn't pull the CUDA build.
   "$PY" -c 'import sys; sys.exit(0 if (3, 10) <= sys.version_info[:2] <= (3, 12) else 1)' ||
@@ -171,7 +172,7 @@ fi
 WHISPER_FILE="$(awk -v n="$SPEECH" '$1==n {print $2}' "$HERE/scripts/models.txt")"
 TEXT_FILE="$(awk -v n="$TEXT_MODEL" '$1==n {print $2}' "$HERE/scripts/models.txt")"
 [ -n "$TEXT_FILE" ] || die "No text model called $TEXT_MODEL in scripts/models.txt"
-"$PY" - "$COMUN_HOME" "$WHISPER_FILE" "$MIXTEC" "$OMNI_MODEL" "$TEXT_FILE" "$TEXT_MODEL" <<'EOF'
+"$PY" - "$COMUN_HOME" "$WHISPER_FILE" "$OMNI" "$OMNI_MODEL" "$TEXT_FILE" "$TEXT_MODEL" <<'EOF'
 import json, sys
 from pathlib import Path
 home, whisper_file, mixtec, omni_model, text_file, text_model = sys.argv[1:]

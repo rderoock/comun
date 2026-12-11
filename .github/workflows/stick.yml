@@ -15,6 +15,9 @@ on:
       text_model:
         description: "Text model from scripts/models.txt"
         default: "qwen3-4b"
+      lang:
+        description: "Desktop language and keyboard: es or en"
+        default: "es"
 
 permissions:
   contents: read
@@ -23,6 +26,10 @@ jobs:
   build-and-boot:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.lang)) || fromJSON('["es", "en"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Free disk space
@@ -30,7 +37,7 @@ jobs:
       - name: Build the image
         run: |
           # A full stick is what people get, so it carries no self-test; the test build does.
-          flags="--text-model=${{ inputs.text_model || 'qwen3-4b' }}"
+          flags="--lang=${{ matrix.lang }} --text-model=${{ inputs.text_model || 'qwen3-4b' }}"
           if [ "${{ inputs.models }}" = "true" ]; then flags="$flags --models"; else flags="$flags --test"; fi
           docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh $flags
           ls -lh live/out
@@ -63,6 +70,8 @@ jobs:
           grep -q "COMUN-TEST whisper-server ok" serial.log
           grep -q "COMUN-TEST python ok" serial.log
           grep -q "COMUN-TEST no sudo" serial.log
+          if [ "${{ matrix.lang }}" = en ]; then want="en_US us"; else want="es_MX latam"; fi
+          grep -q "COMUN-TEST desktop ${want}" serial.log
       - name: What the screen shows
         if: always()
         run: |
@@ -74,7 +83,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         if: inputs.models
         with:
-          name: sala-comun-${{ inputs.text_model || 'qwen3-4b' }}
+          name: sala-comun-${{ matrix.lang }}-${{ inputs.text_model || 'qwen3-4b' }}
           path: |
             live/out/sala-comun.iso
             live/out/SHA256SUMS

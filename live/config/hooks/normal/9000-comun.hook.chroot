@@ -24,7 +24,7 @@ export COMUN_PORTABLE=1
 cd /opt/comun
 # The speech and text models are copied onto the stick by build.sh; Sala finds them through this
 # link. Only Omnilingual's model, which fairseq2 has to download itself, goes inside the system.
-scripts/install.sh --skip-system --mixtec --text-model="$TEXT_MODEL" --no-models
+scripts/install.sh --skip-system --omnilingual --text-model="$TEXT_MODEL" --no-models
 rm -rf /opt/comun-engines/models
 ln -s /run/live/medium/comun-models /opt/comun-engines/models
 if [ "$MODELS" = 1 ]; then
