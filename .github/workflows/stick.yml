@@ -1,0 +1,82 @@
+name: stick
+
+# Build the bootable stick and boot it in a virtual machine with Secure Boot on, the way a
+# Windows laptop would start it. The test build has no models; Sala runs with stand-in captions.
+
+on:
+  push:
+    paths: ["live/**", "scripts/install.sh", "requirements.txt", ".github/workflows/stick.yml"]
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Include the models and keep the image (a full stick, about 6 GB)"
+        type: boolean
+        default: false
+      text_model:
+        description: "Text model from scripts/models.txt"
+        default: "qwen3-4b"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - name: Build the image
+        run: |
+          # A full stick is what people get, so it carries no self-test; the test build does.
+          flags="--text-model=${{ inputs.text_model || 'qwen3-4b' }}"
+          if [ "${{ inputs.models }}" = "true" ]; then flags="$flags --models"; else flags="$flags --test"; fi
+          docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh $flags
+          ls -lh live/out
+      - name: Last lines of the build log
+        if: failure()
+        run: tail -n 120 live/out/build.log || true
+      - name: Boot it with Secure Boot on
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 ovmf socat imagemagick >/dev/null
+          sudo chmod 666 /dev/kvm
+          cp /usr/share/OVMF/OVMF_VARS_4M.ms.fd vars.fd
+          qemu-system-x86_64 -enable-kvm -cpu host -m 6144 -smp 2 -machine q35,smm=on \
+            -global driver=cfi.pflash01,property=secure,value=on \
+            -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd \
+            -drive if=pflash,format=raw,unit=1,file=vars.fd \
+            -device qemu-xhci -drive if=none,id=stick,format=raw,readonly=on,file=live/out/sala-comun.iso \
+            -device usb-storage,drive=stick \
+            -device virtio-vga -display none \
+            -nic user,model=virtio-net-pci,hostfwd=tcp::18001-:8001 \
+            -serial file:serial.log -monitor unix:mon.sock,server,nowait -daemonize
+          if [ "${{ inputs.models }}" = "true" ]; then sleep 150; exit 0; fi
+          for i in $(seq 1 60); do
+            curl -sf --max-time 5 http://127.0.0.1:18001/ >/dev/null && { echo "Sala answered after $((i * 10)) s"; break; }
+            sleep 10
+          done
+          cat serial.log
+          curl -sf --max-time 10 http://127.0.0.1:18001/ | grep -q "<title>Sala Común"
+          grep -q "COMUN-TEST secure-boot=1" serial.log
+          grep -q "COMUN-TEST llama-server ok" serial.log
+          grep -q "COMUN-TEST whisper-server ok" serial.log
+          grep -q "COMUN-TEST python ok" serial.log
+          grep -q "COMUN-TEST no sudo" serial.log
+      - name: What the screen shows
+        if: always()
+        run: |
+          sleep 90
+          echo "screendump $PWD/screen.ppm" | socat - UNIX-CONNECT:mon.sock >/dev/null || exit 0
+          sleep 2
+          convert screen.ppm -resize 1024x screen.png
+          echo "--- screen.png (base64) ---"; base64 -w0 screen.png; echo; echo "--- end ---"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: inputs.models
+        with:
+          name: sala-comun-${{ inputs.text_model || 'qwen3-4b' }}
+          path: |
+            live/out/sala-comun.iso
+            live/out/SHA256SUMS
+          retention-days: 14
+          compression-level: 0

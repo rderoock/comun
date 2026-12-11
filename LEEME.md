@@ -38,6 +38,18 @@ Después, sin internet:
 
 [SETUP-fedora.md](SETUP-fedora.md) explica el punto de acceso Wi-Fi y una primera reunión (en inglés).
 
+## Una memoria que arranca cualquier laptop
+
+`live/build.sh` hace una memoria USB que arranca una laptop que el grupo ya tiene, con Windows o no, directo en Sala, sin tocar su disco. Sala guarda la carta y las actas en la memoria USB del propio grupo, en una carpeta llamada `comun`, y la primera vez ofrece prepararla; sin esa memoria, nada se guarda al apagar. Al arrancar enciende un Wi-Fi con nombre y contraseña al azar, los muestra y abre la página de facilitación. Quien usa la laptop no puede volverse administrador.
+
+Se hace en cualquier computadora con Linux, Docker e internet, y luego se graba `live/out/sala-comun.iso` en una memoria de 8 GB o más con balenaEtcher, Rufus (modo DD) o dd:
+
+```
+docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh --models
+```
+
+La laptop necesita 8 GB de RAM y un procesador de 2013 en adelante, más o menos (AVX2). Se arranca desde la memoria con el menú de arranque, muchas veces F12, F9 o Esc al encender; el arranque seguro (Secure Boot) puede quedarse activado. Cada vez que la memoria cambia, CI la hace y la arranca en una máquina virtual con arranque seguro. Todavía no se ha probado en una laptop real.
+
 ## Qué más hace
 
 - Guarda una lista de palabras propias del grupo (nombres, lugares, su lengua) para los subtítulos y la traducción.
