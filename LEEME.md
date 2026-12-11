@@ -50,6 +50,8 @@ docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh 
 
 La laptop necesita 8 GB de RAM y un procesador de 2013 en adelante, más o menos (AVX2). Se arranca desde la memoria con el menú de arranque, muchas veces F12, F9 o Esc al encender; el arranque seguro (Secure Boot) puede quedarse activado. Cada vez que la memoria cambia, CI la hace y la arranca en una máquina virtual con arranque seguro. Todavía no se ha probado en una laptop real.
 
+Las MacBook con chip de Apple no pueden arrancar la memoria, y en general las Chromebook tampoco. Está planeada una instalación nativa para macOS, pero no existe todavía: los motores corren bien en chips de Apple, un router de viaje pequeño haría la red Wi-Fi, y Sala grabaría con ffmpeg en vez de los programas de Linux que usa ahora. Falta comprobar si las herramientas de voz de Omnilingual se instalan en macOS.
+
 ## Qué más hace
 
 - Guarda una lista de palabras propias del grupo (nombres, lugares, su lengua) para los subtítulos y la traducción.
