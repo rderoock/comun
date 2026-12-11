@@ -64,6 +64,18 @@ lb config \
   >/dev/null
 
 cp -a "$HERE/config/." config/
+
+# Start the first menu entry after 5 seconds, so nobody has to press Enter.
+tpl=/usr/share/live/build/bootloaders
+for name in grub-pc grub-efi; do
+  [ -d "$tpl/$name" ] || continue
+  cp -a "$tpl/$name" config/bootloaders/ 2>/dev/null || { mkdir -p config/bootloaders; cp -a "$tpl/$name" config/bootloaders/; }
+  sed -i 's/^\([[:space:]]*set timeout=\).*/\15/' config/bootloaders/"$name"/*.cfg
+  main=config/bootloaders/"$name"/grub.cfg
+  [ -f "$main" ] || main=config/bootloaders/"$name"/config.cfg
+  printf '\nset timeout=5\n' >> "$main"
+  echo "Boot menu: $name ($(cd config/bootloaders/"$name" && ls *.cfg | tr '\n' ' '))"
+done
 if [ "$TEST" = 1 ]; then
   cp -a "$HERE/test/." config/
 fi
