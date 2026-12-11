@@ -50,6 +50,8 @@ docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh 
 
 The laptop needs 8 GB of RAM and a processor from about 2013 or later (AVX2). Start it from the stick through its boot menu, often F12, F9 or Esc at power-on; Secure Boot can stay on. Whenever the stick changes, CI builds it and starts it in a virtual machine with Secure Boot on. It hasn't been tried on a real laptop yet.
 
+MacBooks with Apple chips can't start the stick, and Chromebooks generally can't either. A native macOS install is planned but not built: the engines run well on Apple chips, a small travel router would make the Wi-Fi network, and Sala would record through ffmpeg instead of the Linux recorders it uses now. Whether Omnilingual's speech toolkit installs on macOS still has to be checked.
+
 ## What else it does
 
 - Keeps a list of the group's own words (names, places, its own language) for captions and translation.
