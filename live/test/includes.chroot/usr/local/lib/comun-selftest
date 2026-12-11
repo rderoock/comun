@@ -6,9 +6,14 @@ sb=$(od -An -t u1 /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-0
 say "secure-boot=${sb:-none}"
 /opt/comun-engines/bin/llama-server --version >/dev/null 2>&1 && say "llama-server ok" || say "llama-server FAILED"
 /opt/comun-engines/bin/whisper-server --help >/dev/null 2>&1 && say "whisper-server ok" || say "whisper-server FAILED"
-FAIRSEQ2_CACHE_DIR=/opt/comun-engines/fairseq2 /opt/comun/.venv/bin/python -c "import torch, fairseq2, omnilingual_asr, comun" \
-  && say "python ok" || say "python FAILED"
+py=/opt/comun/.venv/bin/python
+say "python is $(readlink -f "$py") ($("$py" -V 2>&1))"
+if FAIRSEQ2_CACHE_DIR=/opt/comun-engines/fairseq2 "$py" -c "import torch, fairseq2, omnilingual_asr, comun" 2>/tmp/py.err; then
+  say "python ok"
+else
+  say "python FAILED: $(tail -n 4 /tmp/py.err | tr '\n' ' ')"
+fi
 [ -x /usr/bin/sudo ] && say "sudo PRESENT" || say "no sudo"
 say "starting sala"
-exec /opt/comun/.venv/bin/python -m comun --mock --host 0.0.0.0 --port 8001 \
-  --charter /opt/comun/charter.md --data-dir /tmp/comun-test --key test
+exec "$py" -m comun --mock --host 0.0.0.0 --port 8001 \
+  --charter /opt/comun/charter.md --data-dir /tmp/comun-test --key test > "$out" 2>&1
