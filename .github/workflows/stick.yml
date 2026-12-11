@@ -53,11 +53,11 @@ jobs:
             -serial file:serial.log -monitor unix:mon.sock,server,nowait -daemonize
           if [ "${{ inputs.models }}" = "true" ]; then sleep 150; exit 0; fi
           for i in $(seq 1 60); do
-            curl -sf http://127.0.0.1:18001/ >/dev/null && { echo "Sala answered after $((i * 10)) s"; break; }
+            curl -sf --max-time 5 http://127.0.0.1:18001/ >/dev/null && { echo "Sala answered after $((i * 10)) s"; break; }
             sleep 10
           done
           cat serial.log
-          curl -sf http://127.0.0.1:18001/ | grep -q "<title>Sala Común"
+          curl -sf --max-time 10 http://127.0.0.1:18001/ | grep -q "<title>Sala Común"
           grep -q "COMUN-TEST secure-boot=1" serial.log
           grep -q "COMUN-TEST llama-server ok" serial.log
           grep -q "COMUN-TEST whisper-server ok" serial.log
