@@ -40,7 +40,7 @@ Then, offline:
 
 ## A stick that starts any laptop
 
-`live/build.sh` makes a USB stick that starts a laptop the group already has, Windows or not, straight into Sala, without touching its disk. Sala keeps the group's charter and minutes on the group's own USB drive, in a folder called `comun`, and offers to set one up the first time; with no drive, nothing is kept after shutting down. At start it turns on a Wi-Fi hotspot with a random name and password, shows them, and opens the facilitator page. The person at the laptop can't become administrator.
+`live/build.sh` makes a USB stick that starts a laptop the group already has, Windows or not, straight into Sala, without touching its disk. Sala keeps the group's charter and minutes on the group's own USB drive, in a folder called `comun`, and offers to set one up the first time; "Back up to another drive" copies it to a second stick, still encrypted. With no drive, nothing is kept after shutting down. At start it turns on a Wi-Fi hotspot with a random name and password, shows them, and opens the facilitator page. The person at the laptop can't become administrator.
 
 Build it on any Linux computer with Docker and internet, then write `live/out/sala-comun.iso` to a stick of 8 GB or more with balenaEtcher, Rufus (DD mode) or dd:
 

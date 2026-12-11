@@ -4,7 +4,6 @@
 
 1. Probar la memoria de arranque en laptops reales: el Wi-Fi, el micrófono y que los teléfonos entren. / Try the bootable stick on real laptops: the hotspot, the microphone, phones joining.
 2. Versiones firmadas de Sala, Aprende, Morral y la memoria. / Signed releases of Sala, Aprende, Morral and the stick.
-3. Copia de respaldo de la memoria del grupo. / A backup of the group's drive.
 4. Instalación nativa para MacBook con chip de Apple, con un router de viaje para el Wi-Fi. / A native install for Apple-chip MacBooks, with a travel router for the Wi-Fi.
 
 ## Con comunidades / With communities

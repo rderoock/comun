@@ -10,7 +10,7 @@ sleep-inactive-ac-type='nothing'
 sleep-inactive-battery-type='nothing'
 
 [org/gnome/shell]
-favorite-apps=['sala-comun.desktop', 'firefox-esr.desktop', 'org.gnome.Nautilus.desktop']
+favorite-apps=['sala-comun.desktop', 'respaldar-sala.desktop', 'firefox-esr.desktop', 'org.gnome.Nautilus.desktop']
 welcome-dialog-last-shown-version='999'
 
 [org/gnome/desktop/input-sources]

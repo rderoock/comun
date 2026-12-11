@@ -1,0 +1,26 @@
+#!/bin/bash
+# Copia los datos del grupo a otra memoria USB. / Copies the group's data to another USB drive.
+# What Sala encrypted stays encrypted in the copy; opening it needs the group's passphrase.
+set -u
+TITLE="Sala Común"
+both() { if [[ "${LANG:-}" == en* ]]; then printf '%s\n\n%s' "$2" "$1"; else printf '%s\n\n%s' "$1" "$2"; fi; }
+say()  { zenity --info --title="$TITLE" --width=460 --text="$1" 2>/dev/null; }
+fail() { zenity --error --title="$TITLE" --width=460 --text="$1" 2>/dev/null; exit 1; }
+
+if pgrep -u "$USER" -f "comun up" >/dev/null; then
+  fail "$(both "Cierren Sala antes de copiar, para que nada cambie a medias." "Close Sala before copying, so nothing changes halfway.")"
+fi
+group=""; target=""
+for d in /media/"$USER"/*; do
+  [ -d "$d" ] || continue
+  if [ -z "$group" ] && [ -f "$d/comun/charter.md" ]; then group="$d"; elif [ -w "$d" ]; then target="$d"; fi
+done
+[ -n "$group" ] || fail "$(both "No encuentro la memoria del grupo." "Can't find the group's drive.")"
+[ -n "$target" ] || fail "$(both "Conecten una segunda memoria USB para la copia." "Plug in a second USB drive for the copy.")"
+
+dest="$target/comun-respaldo-$(date +%Y%m%d-%H%M)"
+zenity --question --title="$TITLE" --width=460 --text="$(both "¿Copiar los datos de «$(basename "$group")» a «$(basename "$target")»?" "Copy the data from «$(basename "$group")» to «$(basename "$target")»?")" 2>/dev/null || exit 0
+cp -a "$group/comun" "$dest" && sync || fail "$(both "La copia falló; revisen el espacio en la memoria." "The copy failed; check the space on the drive.")"
+a=$(find "$group/comun" -type f | wc -l); b=$(find "$dest" -type f | wc -l)
+[ "$a" = "$b" ] || fail "$(both "La copia quedó incompleta ($b de $a archivos)." "The copy is incomplete ($b of $a files).")"
+say "$(both "Listo: $a archivos en «$(basename "$dest")». Guarden esa memoria en otro lugar." "Done: $a files in «$(basename "$dest")». Keep that drive somewhere else.")"

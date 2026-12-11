@@ -40,7 +40,7 @@ Después, sin internet:
 
 ## Una memoria que arranca cualquier laptop
 
-`live/build.sh` hace una memoria USB que arranca una laptop que el grupo ya tiene, con Windows o no, directo en Sala, sin tocar su disco. Sala guarda la carta y las actas en la memoria USB del propio grupo, en una carpeta llamada `comun`, y la primera vez ofrece prepararla; sin esa memoria, nada se guarda al apagar. Al arrancar enciende un Wi-Fi con nombre y contraseña al azar, los muestra y abre la página de facilitación. Quien usa la laptop no puede volverse administrador.
+`live/build.sh` hace una memoria USB que arranca una laptop que el grupo ya tiene, con Windows o no, directo en Sala, sin tocar su disco. Sala guarda la carta y las actas en la memoria USB del propio grupo, en una carpeta llamada `comun`, y la primera vez ofrece prepararla; «Copiar a otra memoria» la copia a una segunda memoria, cifrada igual. Sin esa memoria, nada se guarda al apagar. Al arrancar enciende un Wi-Fi con nombre y contraseña al azar, los muestra y abre la página de facilitación. Quien usa la laptop no puede volverse administrador.
 
 Se hace en cualquier computadora con Linux, Docker e internet, y luego se graba `live/out/sala-comun.iso` en una memoria de 8 GB o más con balenaEtcher, Rufus (modo DD) o dd:
 

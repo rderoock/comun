@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Copiar a otra memoria / Back up to another drive
+Comment=Copia los datos del grupo / Copies the group's data
+Exec=respaldar-sala
+Icon=drive-removable-media
+Terminal=false
+Categories=Utility;
