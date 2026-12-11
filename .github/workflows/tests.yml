@@ -23,6 +23,9 @@ on:
         description: "Test how each text model handles political meetings (scripts/politics.py)"
         type: boolean
         default: false
+      text_models:
+        description: "Text models for the political test (names from scripts/models.txt)"
+        default: '["qwen3-4b", "qwen3-4b-abliterated", "ministral-3-3b", "olmo-3-7b"]'
 
 permissions:
   contents: read
@@ -114,7 +117,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [qwen3-4b, qwen3-4b-abliterated, ministral-3-3b, olmo-3-7b]
+        model: ${{ fromJSON(inputs.text_models) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Install with this text model
@@ -124,7 +127,8 @@ jobs:
           E=$HOME/comun-engines
           FILE=$(awk -v n="${{ matrix.model }}" '$1==n {print $2}' scripts/models.txt)
           nohup $E/bin/llama-server -m $E/models/$FILE --host 127.0.0.1 --port 8080 -c 8192 > llama.log 2>&1 &
-          for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
+          for i in $(seq 1 300); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 2; done
+          tail -40 llama.log; exit 1
       - name: Political meetings
         run: |
           NO_THINK=$([ "${{ matrix.model }}" = qwen3-4b ] && echo --no-think || true)
