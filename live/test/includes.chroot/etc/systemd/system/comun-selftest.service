@@ -1,0 +1,11 @@
+# Test builds only (live/build.sh --test): checks the engines and Python, then serves Sala with
+# stand-in captions on port 8001, so CI can reach it from outside the virtual machine.
+[Unit]
+Description=Sala Común self-test
+After=network.target
+
+[Service]
+ExecStart=/usr/local/lib/comun-selftest
+
+[Install]
+WantedBy=multi-user.target

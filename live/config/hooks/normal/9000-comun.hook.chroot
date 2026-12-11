@@ -1,0 +1,37 @@
+#!/bin/sh
+# Install Sala, its engines and (if asked) its models into the image, then remove the tools
+# that built them. Runs inside the image while it is being built, with internet.
+set -eu
+
+. /etc/comun-build
+rm /etc/comun-build
+export DEBIAN_FRONTEND=noninteractive
+
+BUILD_TOOLS="build-essential cmake git curl"
+apt-get install -y --no-install-recommends $BUILD_TOOLS ca-certificates
+
+# Omnilingual needs Python 3.10 to 3.12 and Debian 13 has 3.13, so Sala gets its own 3.12
+# (a standalone build from python-build-standalone, fetched by uv).
+python3 -m venv /tmp/uv
+/tmp/uv/bin/pip install --quiet "uv>=0.5,<1"
+export UV_PYTHON_INSTALL_DIR=/opt/comun-python
+/tmp/uv/bin/uv python install 3.12
+/tmp/uv/bin/uv venv --seed --python 3.12 --python-preference only-managed /opt/comun/.venv
+
+export COMUN_HOME=/opt/comun-engines
+export FAIRSEQ2_CACHE_DIR=/opt/comun-engines/fairseq2
+export COMUN_PORTABLE=1
+cd /opt/comun
+if [ "$MODELS" = 1 ]; then
+  scripts/install.sh --skip-system --mixtec --text-model="$TEXT_MODEL"
+else
+  scripts/install.sh --skip-system --mixtec --text-model="$TEXT_MODEL" --no-models
+fi
+
+# Keep what runs; drop sources, caches and compilers.
+rm -rf /opt/comun-engines/src /root/.cache /tmp/uv
+apt-get purge -y $BUILD_TOOLS
+apt-get autoremove -y --purge
+chmod -R a+rX /opt/comun /opt/comun-engines /opt/comun-python
+
+dconf update

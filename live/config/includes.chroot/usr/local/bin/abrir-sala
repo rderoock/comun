@@ -1,0 +1,97 @@
+#!/bin/bash
+# Abre Sala Común en la memoria de arranque. / Opens Sala Común on the boot stick.
+#
+# The group's charter and minutes live on the group's own USB drive, in a folder called comun.
+# Without one, Sala runs from memory and nothing is kept after shutting down.
+
+set -u
+COMUN=/opt/comun
+PY="$COMUN/.venv/bin/python"
+export FAIRSEQ2_CACHE_DIR=/opt/comun-engines/fairseq2
+RUN="${XDG_RUNTIME_DIR:-/tmp}"
+LOG="$RUN/sala.log"
+TITLE="Sala Común"
+
+say()  { zenity --info --title="$TITLE" --width=460 --text="$1" 2>/dev/null; }
+ask()  { zenity --question --title="$TITLE" --width=460 --text="$1" 2>/dev/null; }
+fail() { zenity --error --title="$TITLE" --width=460 --text="$1" 2>/dev/null; exit 1; }
+
+# Already running: just open the facilitator page again.
+if pgrep -u "$USER" -f "comun up" >/dev/null && [ -s "$RUN/sala-url" ]; then
+  exec firefox-esr --new-window "$(cat "$RUN/sala-url")"
+fi
+
+pick_charter() {
+  local choice
+  choice=$(zenity --list --title="$TITLE" --width=560 --height=330 \
+    --text="¿Con qué reglas empieza el grupo? Después se pueden cambiar por votación.\nWhich rules does the group start with? They can be changed by vote later." \
+    --column=file --column="Carta / Charter" --hide-column=1 --print-column=1 \
+    reunion-comunitaria "Reunión comunitaria / Community meeting" \
+    mixteco "Reunión en mixteco / Meeting in Mixtec" \
+    archivo-de-lengua "Archivo de la lengua / Language archive" \
+    alto-riesgo "Alto riesgo: no se guarda nada / High risk: nothing is kept" 2>/dev/null) || exit 0
+  echo "$COMUN/charters/${choice:-reunion-comunitaria}.md"
+}
+
+# The group's drive: wait a few seconds for it to mount after login.
+GROUP=""
+for _ in $(seq 1 8); do
+  for d in /media/"$USER"/*/comun; do
+    [ -f "$d/charter.md" ] && { GROUP="$d"; break 2; }
+  done
+  sleep 1
+done
+
+if [ -z "$GROUP" ]; then
+  drive=""
+  for d in /media/"$USER"/*; do [ -d "$d" ] && [ -w "$d" ] && { drive="$d"; break; }; done
+  if [ -n "$drive" ] && ask "La memoria «$(basename "$drive")» no tiene datos de Sala. ¿Guardar ahí la carta y las actas del grupo?\n\nThe drive «$(basename "$drive")» has no Sala data. Keep the group's charter and minutes on it?"; then
+    template=$(pick_charter); [ -n "$template" ] || exit 0
+    mkdir -p "$drive/comun" && cp "$template" "$drive/comun/charter.md" || fail "No se pudo escribir en la memoria. / Couldn't write to the drive."
+    GROUP="$drive/comun"
+  else
+    say "No hay memoria del grupo, así que nada se guardará al apagar.\n\nNo group drive, so nothing will be kept after shutting down."
+    template=$(pick_charter); [ -n "$template" ] || exit 0
+    mkdir -p "$RUN/sala"
+    cp "$template" "$RUN/sala/charter.md"
+    GROUP="$RUN/sala"
+  fi
+fi
+CHARTER="$GROUP/charter.md"
+DATA="$GROUP/data"
+
+# Wi-Fi for the phones. The name doesn't say what it's for.
+WIFI=""
+dev=$(nmcli -t -f DEVICE,TYPE device 2>/dev/null | awk -F: '$2 == "wifi" {print $1; exit}')
+if [ -n "$dev" ]; then
+  ssid="red-$(tr -dc '0-9' </dev/urandom | head -c 4)"
+  pass="$(tr -dc 'a-km-z2-9' </dev/urandom | head -c 10)"
+  if nmcli device wifi hotspot ifname "$dev" ssid "$ssid" password "$pass" >/dev/null 2>&1; then
+    WIFI="Wi-Fi: <b>$ssid</b>   Contraseña / Password: <b>$pass</b>\n"
+  else
+    WIFI="No se pudo encender el Wi-Fi; los teléfonos no podrán entrar. / The Wi-Fi hotspot didn't start.\n"
+  fi
+fi
+
+KEY="$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 16)"
+"$PY" -m comun up --charter "$CHARTER" --data-dir "$DATA" --engines /opt/comun-engines/engines.json \
+  --key "$KEY" >"$LOG" 2>&1 &
+SALA=$!
+
+# Wait for Sala to print its addresses (the models take a minute or two to load).
+URL=""
+for _ in $(seq 1 240); do
+  URL=$(grep -o 'http[s]*://127.0.0.1:[0-9]*/facilitator?key=[A-Za-z0-9]*' "$LOG" | head -1)
+  [ -n "$URL" ] && break
+  kill -0 "$SALA" 2>/dev/null || break
+  echo "# Cargando los modelos… / Loading the models…"
+  sleep 1
+done | zenity --progress --pulsate --auto-close --no-cancel --title="$TITLE" --width=460 2>/dev/null
+URL=$(grep -o 'http[s]*://127.0.0.1:[0-9]*/facilitator?key=[A-Za-z0-9]*' "$LOG" | head -1)
+[ -n "$URL" ] || fail "Sala no arrancó. / Sala didn't start.\n\n$(tail -n 8 "$LOG" | sed 's/[<>&]/ /g')"
+echo "$URL" > "$RUN/sala-url"
+
+PHONES=$(grep -o 'Participants / Participantes: *http[s]*://10\.42\.[0-9.]*:[0-9]*/' "$LOG" | head -1 | awk '{print $NF}')
+CODE=$(grep -o 'Join code / Código para entrar: .*' "$LOG" | head -1 | sed 's/.*: //')
+firefox-esr --new-window "$URL" &
+say "$WIFI${PHONES:+Los teléfonos abren / Phones open: <b>$PHONES</b>\n}${CODE:+Código / Code: <b>$CODE</b>\n}\nPara volver a la facilitación, abran Sala Común otra vez.\nTo get back to the facilitator page, open Sala Común again." &

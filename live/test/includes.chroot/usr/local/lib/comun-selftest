@@ -1,0 +1,14 @@
+#!/bin/sh
+# Writes its findings to the first serial port, where the CI job reads them.
+out=/dev/ttyS0
+say() { echo "COMUN-TEST $*" > "$out"; }
+sb=$(od -An -t u1 /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c 2>/dev/null | awk '{print $NF}')
+say "secure-boot=${sb:-none}"
+/opt/comun-engines/bin/llama-server --version >/dev/null 2>&1 && say "llama-server ok" || say "llama-server FAILED"
+/opt/comun-engines/bin/whisper-server --help >/dev/null 2>&1 && say "whisper-server ok" || say "whisper-server FAILED"
+FAIRSEQ2_CACHE_DIR=/opt/comun-engines/fairseq2 /opt/comun/.venv/bin/python -c "import torch, fairseq2, omnilingual_asr, comun" \
+  && say "python ok" || say "python FAILED"
+[ -x /usr/bin/sudo ] && say "sudo PRESENT" || say "no sudo"
+say "starting sala"
+exec /opt/comun/.venv/bin/python -m comun --mock --host 0.0.0.0 --port 8001 \
+  --charter /opt/comun/charter.md --data-dir /tmp/comun-test --key test

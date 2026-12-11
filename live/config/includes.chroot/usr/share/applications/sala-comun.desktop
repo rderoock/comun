@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sala Común
+Comment=Abrir la reunión / Open the meeting
+Exec=abrir-sala
+Icon=audio-input-microphone
+Terminal=false
+Categories=Office;

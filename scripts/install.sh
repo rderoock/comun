@@ -7,6 +7,7 @@
 #   scripts/install.sh --better-speech  whisper large-v3-turbo instead of small
 #   scripts/install.sh --text-model=ministral-3-3b   another text model from scripts/models.txt
 #   scripts/install.sh --container      use distrobox even on Ubuntu/Debian
+#   COMUN_PORTABLE=1 scripts/install.sh  engines that run on any x86-64 CPU with AVX2, not just this one
 #
 # On Fedora (any edition) it creates a distrobox container "comun" (Ubuntu 24.04) and
 # re-runs itself inside. Engines and models go to $COMUN_HOME (default ~/comun-engines).
@@ -102,7 +103,10 @@ build() {
   git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$tag" "$repo" "$src"
   # Tags can be moved; the commit cannot.
   [ "$(git -C "$src" rev-parse HEAD)" = "$commit" ] || die "$name $tag is not the expected commit $commit."
-  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF "$@" >/dev/null
+  # By default ggml compiles for this CPU only; a stick has to run on whatever laptop it meets.
+  local portable=()
+  [ "${COMUN_PORTABLE:-0}" = 1 ] && portable=(-DGGML_NATIVE=OFF)
+  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF "${portable[@]}" "$@" >/dev/null
   cmake --build "$src/build" --target "$target" -j "$JOBS"
   install -m 755 "$src/build/bin/$target" "$COMUN_HOME/bin/$target"
   echo "$tag" > "$src/.comun-tag"
@@ -117,7 +121,7 @@ build llama.cpp https://github.com/ggml-org/llama.cpp "$LLAMA_TAG" "$LLAMA_COMMI
 # Download a model and verify its SHA-256.
 fetch() {
   local want="$1" name file url sum
-  read -r name file url sum < <(grep -E "^$want[[:space:]]" "$HERE/scripts/models.txt")
+  read -r name file url sum < <(grep -E "^${want}[[:space:]]" "$HERE/scripts/models.txt")
   [ -n "${file:-}" ] || die "No model called $want in scripts/models.txt"
   local dest="$COMUN_HOME/models/$file"
   if [ ! -f "$dest" ]; then
@@ -158,8 +162,10 @@ if [ "$MIXTEC" = 1 ]; then
   "$PY" -m pip install --quiet "fairseq2n==0.6.*" --no-deps --index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu
   # fairseq2 needs numpy<2; pyarrow>=21 needs numpy>=2.
   "$PY" -m pip install --quiet "omnilingual-asr @ $OMNI_SOURCE" "pyarrow>=20,<21"
-  say "Downloading the $OMNI_MODEL speech model from Meta"
-  "$PY" -m comun.omni_server --preload --model "$OMNI_MODEL"
+  if [ "$MODELS" = 1 ]; then
+    say "Downloading the $OMNI_MODEL speech model from Meta"
+    "$PY" -m comun.omni_server --preload --model "$OMNI_MODEL"
+  fi
 fi
 
 WHISPER_FILE="$(awk -v n="$SPEECH" '$1==n {print $2}' "$HERE/scripts/models.txt")"

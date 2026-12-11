@@ -1,0 +1,49 @@
+# What the stick runs. No sudo: the live user can't become root.
+# Recommends are off, so everything needed is listed; firmware comes from --firmware-chroot.
+
+# Live system and the user it logs in as
+live-boot
+live-config
+live-config-systemd
+user-setup
+locales
+keyboard-configuration
+console-setup
+
+# Desktop: the same GNOME as Tails, so it looks familiar to people who use it
+gnome-core
+gdm3
+xwayland
+desktop-base
+fonts-cantarell
+fonts-noto-core
+libgl1-mesa-dri
+libegl-mesa0
+dconf-cli
+zenity
+firefox-esr
+firefox-esr-l10n-es-mx
+
+# Drives: the group's USB drive mounts on its own, whether it was formatted on Windows or not
+udisks2
+gvfs
+gvfs-daemons
+polkitd
+exfatprogs
+ntfs-3g
+
+# Wi-Fi hotspot for the phones
+network-manager
+dnsmasq-base
+wpasupplicant
+iw
+
+# Microphone (Sala records with parecord) and audio decoding
+pipewire-audio
+pulseaudio-utils
+ffmpeg
+libsndfile1
+
+# Sala's Python lives in /opt; this is for the build hook only
+python3
+python3-venv
