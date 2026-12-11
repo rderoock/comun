@@ -9,9 +9,10 @@ import re
 
 import httpx
 
-from .charter import LANGUAGE_NAMES, fold, words_in
-
-THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
+from .charter import fold, words_in  # noqa: F401
+from .prompts import (WORKSHOP_MAX_CHARS, WORKSHOP_TASKS, ThinkFilter, _lang,  # noqa: F401
+                      _lang_es, glossary_instructions, workshop_prompt)
+from .prompts import clean as _clean
 
 # Whisper sometimes invents these on silence or noise.
 WHISPER_FILLER = {
@@ -20,34 +21,9 @@ WHISPER_FILLER = {
 }
 
 
-def _lang(code: str) -> str:
-    return LANGUAGE_NAMES.get(code, {"en": code})["en"]
-
-
-def _lang_es(code: str) -> str:
-    return LANGUAGE_NAMES.get(code, {"es": code})["es"]
-
-
-def _clean(text: str) -> str:
-    return THINK_BLOCK.sub("", text).strip()
-
-
 def speech_hint(words, limit: int = 40) -> str:
     """Glossary terms as a Whisper initial prompt (Whisper keeps ~220 prompt tokens)."""
     return ", ".join(w.term for w in list(words)[:limit]) + "."
-
-
-def glossary_instructions(words, target: str) -> str:
-    """Glossary instructions for the system prompt."""
-    keep = [w.term for w in words if not w.translation]
-    use = [f"{w.term} -> {w.translation}" for w in words if w.translation]
-    out = ""
-    if keep:
-        out += (" These are the group's own words, names and places: keep them exactly as written, "
-                f"do not translate them: {'; '.join(keep)}.")
-    if use:
-        out += f" Translate these words into {_lang(target)} exactly this way: {'; '.join(use)}."
-    return out
 
 
 # ~3,500 tokens of Spanish per part, well inside an 8K context.
@@ -67,63 +43,6 @@ def split_transcript(transcript: str, words_per_part: int) -> list[str]:
     if current:
         parts.append("\n".join(current))
     return parts
-
-
-# Workshop tasks.
-WORKSHOP_TASKS = ("translate", "plain", "letter", "summary", "ask")
-WORKSHOP_MAX_CHARS = 6000
-
-
-def workshop_prompt(task: str, text: str, target: str, words=()) -> str:
-    found = words_in(words, text)
-    if task == "translate":
-        return (f"Translate the user's text into {_lang(target)}. Keep the meaning, the tone and the paragraphs. "
-                "Reply with the translation only.") + glossary_instructions(found, target)
-    keep = glossary_instructions([w for w in found if not w.translation], target)
-    if task == "plain":
-        return ("Rewrite the user's text in plain, simple words, in the same language as the text, for someone "
-                "reading it once. Keep every fact, date, amount, deadline and obligation. Reply with the rewritten "
-                "text only.") + keep
-    if task == "letter":
-        return ("Write a short, clear letter from the user's notes, in the same language as the notes. Use only "
-                "what the notes say. Where something the letter needs is missing, such as a name, a date or an "
-                "address, leave a blank in square brackets. Reply with the letter only.") + keep
-    if task == "summary":
-        return ("Summarize the user's text in a few short points, in the same language as the text. Use only "
-                "what the text says. Reply with the points only.") + keep
-    return ("Answer the user's question plainly and briefly, in the language of the question. You are a small "
-            "model running offline on this computer: you do not know recent events, and you say so when you "
-            "are not sure.") + keep
-
-
-class ThinkFilter:
-    """Drop a leading <think>...</think> block from streamed text (Qwen3 sends an empty one)."""
-
-    def __init__(self):
-        self.buffer, self.started, self.leading = "", False, True
-
-    def feed(self, piece: str) -> str:
-        if self.started:
-            return self._trim(piece)
-        self.buffer += piece
-        stripped = self.buffer.lstrip()
-        if stripped.startswith("<think>"):
-            end = stripped.find("</think>")
-            if end < 0:
-                return ""
-            self.started = True
-            return self._trim(stripped[end + len("</think>"):])
-        if len(stripped) >= len("<think>") or (stripped and not "<think>".startswith(stripped)):
-            self.started = True
-            return self._trim(stripped)
-        return ""
-
-    def _trim(self, piece: str) -> str:
-        """Strip leading whitespace."""
-        if self.leading:
-            piece = piece.lstrip()
-            self.leading = not piece
-        return piece
 
 
 class WhisperServer:

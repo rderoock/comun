@@ -94,3 +94,14 @@ def test_prompts_carry_the_groups_words_and_streaming_drops_the_think_block():
         return "".join([p async for p in llm.workshop("translate", "La asamblea se reúne.", "en", words)])
 
     assert asyncio.run(run()) == "The assembly meets."
+
+
+def test_prompts_need_only_the_standard_library():
+    # Taller runs on Tails, where nothing can be installed; it imports comun.prompts on its own.
+    import subprocess
+    import sys
+    code = ("import sys\nfor name in ('yaml', 'httpx', 'fastapi', 'cryptography'):\n    sys.modules[name] = None\n"
+            "from comun.prompts import workshop_prompt, ThinkFilter\nprint(workshop_prompt('plain', 'x', 'es')[:7])")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=str(__import__('pathlib').Path(__file__).parents[1]))
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.startswith("Rewrite")

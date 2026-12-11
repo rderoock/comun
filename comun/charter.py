@@ -8,35 +8,18 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
-import json
 import re
-import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
 
-LANGUAGE_NAMES = {
-    "es": {"es": "español", "en": "Spanish"},
-    "en": {"es": "inglés", "en": "English"},
-    "pt": {"es": "portugués", "en": "Portuguese"},
-    "fr": {"es": "francés", "en": "French"},
-}
-
-# Languages the local language model translates and summarizes reasonably well.
-WELL_SUPPORTED = set(LANGUAGE_NAMES)
-# Oaxacan-region varieties the Omnilingual speech models cover (codes like "jmx_Latn").
-LANGUAGE_NAMES.update(json.loads((Path(__file__).parent / "languages.json").read_text(encoding="utf-8")))
-
+from .prompts import LANGUAGE_NAMES, WELL_SUPPORTED, Word, fold, language_name, words_in  # noqa: F401
 
 MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
          "octubre", "noviembre", "diciembre")
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December")
-
-
-def language_name(code: str) -> dict:
-    return LANGUAGE_NAMES.get(code, {"es": code, "en": code})
 
 
 LANGUAGE_CODE = re.compile(r"^[a-z]{2,3}(_[A-Z][a-z]{3})?$")     # es, haw, jmx_Latn
@@ -92,30 +75,6 @@ SHOWN_WORDS = 15     # how many of the group's words the rules list names before
 
 class CharterError(ValueError):
     pass
-
-
-@dataclass(frozen=True)
-class Word:
-    """Glossary entry. Empty `translation` means keep the term untranslated."""
-    term: str
-    translation: str = ""
-
-    def line(self) -> str:
-        return f"{self.term} = {self.translation}" if self.translation else self.term
-
-    def shown(self) -> str:
-        return f"{self.term} ({self.translation})" if self.translation else self.term
-
-
-def fold(text: str) -> str:
-    """Lowercase without accents, so 'Doña' matches 'dona' and 'Asamblea' matches 'asamblea'."""
-    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
-
-
-def words_in(words, text: str) -> list[Word]:
-    """The group's words that appear in this text."""
-    folded = f" {fold(text)} "
-    return [w for w in words if fold(w.term) in folded]
 
 
 def _words(value) -> tuple[Word, ...]:
