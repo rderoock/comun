@@ -12,6 +12,9 @@ RUN="${XDG_RUNTIME_DIR:-/tmp}"
 LOG="$RUN/sala.log"
 TITLE="Sala Común"
 
+# Both languages, the desktop's first.
+both() { if [[ "${LANG:-}" == en* ]]; then printf '%s\n\n%s' "$2" "$1"; else printf '%s\n\n%s' "$1" "$2"; fi; }
+pair() { if [[ "${LANG:-}" == en* ]]; then printf '%s / %s' "$2" "$1"; else printf '%s / %s' "$1" "$2"; fi; }
 say()  { zenity --info --title="$TITLE" --width=460 --text="$1" 2>/dev/null; }
 ask()  { zenity --question --title="$TITLE" --width=460 --text="$1" 2>/dev/null; }
 fail() { zenity --error --title="$TITLE" --width=460 --text="$1" 2>/dev/null; exit 1; }
@@ -30,7 +33,7 @@ pick_charter() {
   english=(community-meeting "Community meeting in English / Reunión en inglés")
   if [[ "${LANG:-}" == en* ]]; then rows=("${english[@]}" "${rows[@]}"); else rows+=("${english[@]}"); fi
   choice=$(zenity --list --title="$TITLE" --width=560 --height=360 \
-    --text="¿Con qué reglas empieza el grupo? Después se pueden cambiar por votación.\nWhich rules does the group start with? They can be changed by vote later." \
+    --text="$(both "¿Con qué reglas empieza el grupo? Después se pueden cambiar por votación." "Which rules does the group start with? They can be changed by vote later.")" \
     --column=file --column="Carta / Charter" --hide-column=1 --print-column=1 "${rows[@]}" 2>/dev/null) || exit 0
   echo "$COMUN/charters/${choice:-reunion-comunitaria}.md"
 }
@@ -47,12 +50,12 @@ done
 if [ -z "$GROUP" ]; then
   drive=""
   for d in /media/"$USER"/*; do [ -d "$d" ] && [ -w "$d" ] && { drive="$d"; break; }; done
-  if [ -n "$drive" ] && ask "La memoria «$(basename "$drive")» no tiene datos de Sala. ¿Guardar ahí la carta y las actas del grupo?\n\nThe drive «$(basename "$drive")» has no Sala data. Keep the group's charter and minutes on it?"; then
+  if [ -n "$drive" ] && ask "$(both "La memoria «$(basename "$drive")» no tiene datos de Sala. ¿Guardar ahí la carta y las actas del grupo?" "The drive «$(basename "$drive")» has no Sala data. Keep the group's charter and minutes on it?")"; then
     template=$(pick_charter); [ -n "$template" ] || exit 0
-    mkdir -p "$drive/comun" && cp "$template" "$drive/comun/charter.md" || fail "No se pudo escribir en la memoria. / Couldn't write to the drive."
+    mkdir -p "$drive/comun" && cp "$template" "$drive/comun/charter.md" || fail "$(pair "No se pudo escribir en la memoria." "Couldn't write to the drive.")"
     GROUP="$drive/comun"
   else
-    say "No hay memoria del grupo, así que nada se guardará al apagar.\n\nNo group drive, so nothing will be kept after shutting down."
+    say "$(both "No hay memoria del grupo, así que nada se guardará al apagar." "No group drive, so nothing will be kept after shutting down.")"
     template=$(pick_charter); [ -n "$template" ] || exit 0
     mkdir -p "$RUN/sala"
     cp "$template" "$RUN/sala/charter.md"
@@ -69,14 +72,14 @@ if [ -n "$dev" ]; then
   ssid="red-$(tr -dc '0-9' </dev/urandom | head -c 4)"
   pass="$(tr -dc 'a-km-z2-9' </dev/urandom | head -c 10)"
   if nmcli device wifi hotspot ifname "$dev" ssid "$ssid" password "$pass" >/dev/null 2>&1; then
-    WIFI="Wi-Fi: <b>$ssid</b>   Contraseña / Password: <b>$pass</b>\n"
+    WIFI="Wi-Fi: <b>$ssid</b>   $(pair Contraseña Password): <b>$pass</b>\n"
   else
-    WIFI="No se pudo encender el Wi-Fi; los teléfonos no podrán entrar. / The Wi-Fi hotspot didn't start.\n"
+    WIFI="$(pair "No se pudo encender el Wi-Fi; los teléfonos no podrán entrar." "The Wi-Fi hotspot didn't start; phones can't join.")\n"
   fi
 fi
 
 KEY="$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 16)"
-cd "$COMUN" || fail "Falta Sala en /opt/comun. / Sala is missing from /opt/comun."
+cd "$COMUN" || fail "$(pair "Falta Sala en /opt/comun." "Sala is missing from /opt/comun.")"
 "$PY" -m comun up --charter "$CHARTER" --data-dir "$DATA" --engines /opt/comun-engines/engines.json \
   --key "$KEY" >"$LOG" 2>&1 &
 SALA=$!
@@ -87,14 +90,14 @@ for _ in $(seq 1 240); do
   URL=$(grep -o 'http[s]*://127.0.0.1:[0-9]*/facilitator?key=[A-Za-z0-9]*' "$LOG" | head -1)
   [ -n "$URL" ] && break
   kill -0 "$SALA" 2>/dev/null || break
-  echo "# Cargando los modelos… / Loading the models…"
+  echo "# $(pair "Cargando los modelos…" "Loading the models…")"
   sleep 1
 done | zenity --progress --pulsate --auto-close --no-cancel --title="$TITLE" --width=460 2>/dev/null
 URL=$(grep -o 'http[s]*://127.0.0.1:[0-9]*/facilitator?key=[A-Za-z0-9]*' "$LOG" | head -1)
-[ -n "$URL" ] || fail "Sala no arrancó. / Sala didn't start.\n\n$(tail -n 8 "$LOG" | sed 's/[<>&]/ /g')"
+[ -n "$URL" ] || fail "$(pair "Sala no arrancó." "Sala didn't start.")\n\n$(tail -n 8 "$LOG" | sed 's/[<>&]/ /g')"
 echo "$URL" > "$RUN/sala-url"
 
 PHONES=$(grep -o 'Participants / Participantes: *http[s]*://10\.42\.[0-9.]*:[0-9]*/' "$LOG" | head -1 | awk '{print $NF}')
 CODE=$(grep -o 'Join code / Código para entrar: .*' "$LOG" | head -1 | sed 's/.*: //')
 firefox-esr --new-window "$URL" &
-say "$WIFI${PHONES:+Los teléfonos abren / Phones open: <b>$PHONES</b>\n}${CODE:+Código / Code: <b>$CODE</b>\n}\nPara volver a la facilitación, abran Sala Común otra vez.\nTo get back to the facilitator page, open Sala Común again." &
+say "$WIFI${PHONES:+$(pair "Los teléfonos abren" "Phones open"): <b>$PHONES</b>\n}${CODE:+$(pair Código Code): <b>$CODE</b>\n}\n$(both "Para volver a la facilitación, abran Sala Común otra vez." "To get back to the facilitator page, open Sala Común again.")" &
