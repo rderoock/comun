@@ -390,7 +390,9 @@ class Room:
         def named(code):
             return {"code": code, **self.charter.language_name(code)}
         speech = self.charter.meeting_languages()
-        targets = [c for c in LANGUAGE_NAMES if c in WELL_SUPPORTED and c != self.speech_language]
+        # The text model can only translate from languages it knows; from others it would invent.
+        targets = [c for c in LANGUAGE_NAMES if c in WELL_SUPPORTED and c != self.speech_language] \
+            if self.speech_language in WELL_SUPPORTED else []
         return {"speech": named(self.speech_language),
                 "captions": named(self.caption_language) if self.caption_language != "none" else None,
                 "speech_choices": [named(c) for c in speech],
@@ -405,7 +407,7 @@ class Room:
         if captions == speech:      # switching languages around: caption in the one spoken before
             before = self.speech_language
             captions = before if before in WELL_SUPPORTED and before != speech else "none"
-        if captions != "none" and captions not in WELL_SUPPORTED:
+        if captions != "none" and (captions not in WELL_SUPPORTED or speech not in WELL_SUPPORTED):
             return
         self.speech_language, self.caption_language = speech, captions
         await self.broadcast_state()

@@ -214,3 +214,24 @@ def test_bad_names_are_refused(tmp_path, names):
     from comun.charter import from_settings
     with pytest.raises(CharterError):
         from_settings({"names": names})
+
+
+def test_no_translation_is_offered_from_a_language_the_text_model_does_not_know(tmp_path):
+    import asyncio
+    from comun.engines import MockEngines
+    from comun.server import Room
+    text = (ROOT / "charter.md").read_text(encoding="utf-8").replace(
+        "source_language: es", "source_language: ood_Latn", 1).replace("target_language: en", "target_language: none", 1)
+    (tmp_path / "charter.md").write_text(text, encoding="utf-8")
+    charter = load_charter(tmp_path / "charter.md")
+
+    async def run():
+        mock = MockEngines(delay=0)
+        room = Room(charter, Storage(tmp_path / "data"), {"stt": mock, "llm": mock}, None, 3, 0.5, "k")
+        assert room.language_state()["caption_choices"] == []
+        await room.set_languages("ood_Latn", "es")             # refused: it would be invented
+        assert room.caption_language == "none"
+        await room.set_languages("en", "es")                   # English can be translated
+        assert (room.speech_language, room.caption_language) == ("en", "es")
+        assert room.language_state()["caption_choices"]
+    asyncio.run(run())
