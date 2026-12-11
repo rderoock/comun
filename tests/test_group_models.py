@@ -55,6 +55,20 @@ def test_models_on_the_drive_are_listed_read_and_destroyed(tmp_path):
     put_model(store, vault)
     [m] = store.list_models()
     assert (m["id"], m["language"], m["samples"], m["before"], m["after"]) == (MODEL, "jmx_Latn", 3, 21.0, 15.2)
+    assert m["withdrawn"] == 3     # none of a, b, c is on this drive
+
+
+def test_a_model_trained_on_a_deleted_sample_says_so(tmp_path):
+    vault = Vault.create(tmp_path, "una clave larga")
+    store = Storage(tmp_path, vault)
+    ids = [store.save_sample("jmx_Latn", b"RIFF", f"palabra {i}", True, train=True) for i in range(3)]
+    put_model(store, vault)
+    folder = store.models_dir / "jmx_Latn"
+    report = json.loads(vault.open((folder / f"{MODEL}.json.enc").read_bytes())) | {"trained_on": ids}
+    (folder / f"{MODEL}.json.enc").write_bytes(vault.seal(json.dumps(report).encode()))
+    assert store.list_models()[0]["withdrawn"] == 0
+    store.delete_sample("jmx_Latn", ids[0])
+    assert store.list_models()[0]["withdrawn"] == 1
     assert store.read_model_weights("jmx_Latn", MODEL) == b"weights"
     assert store.read_model_weights("jmx_Latn", "../x") is None
     store.destroy()

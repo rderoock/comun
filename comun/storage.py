@@ -438,9 +438,15 @@ class Storage:
         return path.read_bytes() if path.exists() else None
 
     def list_models(self) -> list[dict]:
-        """Reports of the models Aprende trained, newest first, without the per-sample details."""
+        """Reports of the models Aprende trained, newest first, without the per-sample details.
+
+        `withdrawn` counts samples a model was trained on that have since been deleted or lost their
+        training consent. A model can't forget them, so it shouldn't be proposed again.
+        """
         out = []
         for folder in sorted(self.models_dir.glob("*/")):
+            consented = {s["id"] for s in self.list_samples() if s["language"] == folder.name
+                         and "train" in self.sample_uses(folder.name, s["id"])}
             for path in sorted(folder.glob("*.json*"), reverse=True):
                 model_id = path.name.split(".")[0]
                 if not self._safe(model_id):
@@ -449,6 +455,7 @@ class Storage:
                 out.append({"id": model_id, "language": folder.name, "base": report.get("base"),
                             "created": report.get("created"), "samples": len(report.get("trained_on", [])),
                             "held_out": len(report.get("held_out", [])),
+                            "withdrawn": sum(1 for i in report.get("trained_on", []) if i not in consented),
                             "before": report.get("before", {}).get("cer"), "after": report.get("after", {}).get("cer")})
         return out
 

@@ -312,12 +312,18 @@
     $("model-list").innerHTML = mine.map((m) => {
       const day = esc((m.created || m.id).slice(0, 10));
       const scores = `${m.before}% → ${m.after}%`;
+      const gone = m.withdrawn
+        ? `<br><strong>Se entrenó con ${m.withdrawn} muestra(s) que ya se borraron. No puede olvidarlas: hay que entrenar
+           otro sin ellas.</strong> <span class="en">Trained on ${m.withdrawn} sample(s) since deleted. It can't forget them;
+           train another without them.</span>`
+        : "";
       const action = m.id === chosen
         ? `<strong>En uso <span class="en">/ In use</span></strong>
            <button class="quiet small-btn" data-model="">Proponer volver al de Meta <span class="en">/ Propose going back to Meta's</span></button>`
+        : m.withdrawn ? ""
         : `<button class="quiet small-btn" data-model="${esc(m.id)}">Proponer usarlo <span class="en">/ Propose using it</span></button>`;
       return `<div class="result"><b>${esc(scores)}</b> ${day} · ${m.samples} muestras <span class="en">/ samples</span>,
-        ${m.held_out} apartadas para calificar <span class="en">/ held out to score</span><br>${action}</div>`;
+        ${m.held_out} apartadas para calificar <span class="en">/ held out to score</span>${gone}<br>${action}</div>`;
     }).join("");
     $("model-list").dataset.chosen = JSON.stringify(d.chosen);
   }
