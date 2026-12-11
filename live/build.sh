@@ -82,9 +82,24 @@ fi
 
 # Sala itself, without its git history, virtualenv or any data.
 mkdir -p config/includes.chroot/opt/comun
-tar -C "$REPO" --exclude=.git --exclude=.venv --exclude=data --exclude=live/out --exclude=__pycache__ -cf - . |
+tar -C "$REPO" --exclude=.git --exclude=.venv --exclude=data --exclude=live/out --exclude=live/cache --exclude=__pycache__ -cf - . |
   tar -C config/includes.chroot/opt/comun -xf -
 printf 'MODELS=%s\nTEXT_MODEL=%s\n' "$MODELS" "$TEXT_MODEL" > config/includes.chroot/etc/comun-build
+
+# The speech and text models go on the stick as plain files, outside the compressed system, so
+# they are read from the stick instead of filling the laptop's memory. Pinned by SHA-256.
+if [ "$MODELS" = 1 ]; then
+  apt-get install -y -qq curl ca-certificates >/dev/null
+  mkdir -p config/includes.binary/comun-models "$HERE/cache"
+  for want in whisper-small "$TEXT_MODEL"; do
+    read -r _ file url sum < <(grep -E "^${want}[[:space:]]" "$REPO/scripts/models.txt")
+    [ -n "${file:-}" ] || { echo "No model called $want in scripts/models.txt" >&2; exit 1; }
+    [ -f "$HERE/cache/$file" ] || curl --proto '=https' -fL --retry 3 -o "$HERE/cache/$file" "$url"
+    echo "$sum  $HERE/cache/$file" | sha256sum -c - >/dev/null ||
+      { rm -f "$HERE/cache/$file"; echo "$file does not match its pinned fingerprint." >&2; exit 1; }
+    cp "$HERE/cache/$file" config/includes.binary/comun-models/
+  done
+fi
 
 lb build 2>&1 | tee "$OUT/build.log" | grep -E '^(P:|E:|== )' || true
 iso="$(ls -1 "$WORK"/*.iso 2>/dev/null | head -1)"
