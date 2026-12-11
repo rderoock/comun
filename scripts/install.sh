@@ -5,6 +5,7 @@
 #   scripts/install.sh --mixtec         also Omnilingual ASR (CPU PyTorch)
 #     --omni-model=omniASR_CTC_1B       a larger speech model; test which one hears the language better
 #   scripts/install.sh --better-speech  whisper large-v3-turbo instead of small
+#   scripts/install.sh --text-model=ministral-3-3b   another text model from scripts/models.txt
 #   scripts/install.sh --container      use distrobox even on Ubuntu/Debian
 #
 # On Fedora (any edition) it creates a distrobox container "comun" (Ubuntu 24.04) and
@@ -27,6 +28,7 @@ SPEECH="whisper-small"
 SYSTEM=1
 MODELS=1
 OMNI_MODEL="omniASR_CTC_300M"
+TEXT_MODEL="qwen3-4b"
 CONTAINER=0
 
 for arg in "$@"; do
@@ -37,7 +39,8 @@ for arg in "$@"; do
     --no-models) MODELS=0 ;;
     --container) CONTAINER=1 ;;
     --omni-model=*) OMNI_MODEL="${arg#*=}" ;;
-    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    --text-model=*) TEXT_MODEL="${arg#*=}" ;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -134,7 +137,7 @@ fetch() {
 
 if [ "$MODELS" = 1 ]; then
   fetch "$SPEECH"
-  fetch qwen3-4b
+  fetch "$TEXT_MODEL"
 fi
 
 say "Setting up Sala Común"
@@ -160,16 +163,18 @@ if [ "$MIXTEC" = 1 ]; then
 fi
 
 WHISPER_FILE="$(awk -v n="$SPEECH" '$1==n {print $2}' "$HERE/scripts/models.txt")"
-"$PY" - "$COMUN_HOME" "$WHISPER_FILE" "$MIXTEC" "$OMNI_MODEL" <<'EOF'
+TEXT_FILE="$(awk -v n="$TEXT_MODEL" '$1==n {print $2}' "$HERE/scripts/models.txt")"
+[ -n "$TEXT_FILE" ] || die "No text model called $TEXT_MODEL in scripts/models.txt"
+"$PY" - "$COMUN_HOME" "$WHISPER_FILE" "$MIXTEC" "$OMNI_MODEL" "$TEXT_FILE" "$TEXT_MODEL" <<'EOF'
 import json, sys
 from pathlib import Path
-home, whisper_file, mixtec, omni_model = sys.argv[1:]
+home, whisper_file, mixtec, omni_model, text_file, text_model = sys.argv[1:]
 engines = {
     "whisper_server": "bin/whisper-server",
     "whisper_model": f"models/{whisper_file}",
     "llama_server": "bin/llama-server",
-    "llm_model": "models/Qwen3-4B-Q4_K_M.gguf",
-    "no_think": True,
+    "llm_model": f"models/{text_file}",
+    "no_think": text_model == "qwen3-4b",   # only the hybrid Qwen3 needs /no_think
     "omni": mixtec == "1",
     "omni_model": omni_model,
 }
