@@ -42,13 +42,13 @@ Then, offline:
 
 `live/build.sh` makes a USB stick that starts a laptop the group already has, Windows or not, straight into Sala, without touching its disk. Sala keeps the group's charter and minutes on the group's own USB drive, in a folder called `comun`, and offers to set one up the first time; with no drive, nothing is kept after shutting down. At start it turns on a Wi-Fi hotspot with a random name and password, shows them, and opens the facilitator page. The person at the laptop can't become administrator.
 
-Build it on any Linux computer with Docker and internet, then write `live/out/sala-comun.iso` to a 16 GB stick with balenaEtcher, Rufus (DD mode) or dd:
+Build it on any Linux computer with Docker and internet, then write `live/out/sala-comun.iso` to a stick of 8 GB or more with balenaEtcher, Rufus (DD mode) or dd:
 
 ```
 docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh --models
 ```
 
-The laptop needs 8 GB of RAM and a processor from about 2013 or later (AVX2). Start it from the stick through its boot menu, often F12, F9 or Esc at power-on; Secure Boot can stay on. On every change, CI builds the stick and starts it in a virtual machine with Secure Boot on. It hasn't been tried on a real laptop yet.
+The laptop needs 8 GB of RAM and a processor from about 2013 or later (AVX2). Start it from the stick through its boot menu, often F12, F9 or Esc at power-on; Secure Boot can stay on. Whenever the stick changes, CI builds it and starts it in a virtual machine with Secure Boot on. It hasn't been tried on a real laptop yet.
 
 ## What else it does
 

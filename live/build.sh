@@ -10,7 +10,7 @@
 #   --text-model=NAME     a text model from scripts/models.txt (default qwen3-4b)
 #   --test                add a self-test that runs at boot (for CI only)
 #
-# Result: live/out/sala-comun.iso and SHA256SUMS. Write the .iso to a stick of 16 GB or more
+# Result: live/out/sala-comun.iso and SHA256SUMS. Write the .iso to a stick of 8 GB or more
 # with balenaEtcher, Rufus (in DD mode) or dd.
 
 set -euo pipefail
