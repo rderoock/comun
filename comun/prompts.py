@@ -1,6 +1,6 @@
 """Language names, the group's word list, and the workshop prompts.
 
-Only the standard library, so tools that cannot install packages (Taller, on Tails) use the
+Only the standard library, so tools that cannot install packages (Morral, on Tails) use the
 same wording as Sala.
 """
 
