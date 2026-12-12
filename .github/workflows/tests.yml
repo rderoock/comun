@@ -70,6 +70,8 @@ jobs:
           print("memory dir:", d)
           assert d and d.startswith("/Volumes/ComunMem"), d
           PY
+          mount | grep ComunMem || echo 'detached'
+          hdiutil info | grep -i 'ram://' || echo 'no ram image'
           ! mount | grep -q ComunMem
       - name: The microphone command is valid for ffmpeg
         run: |

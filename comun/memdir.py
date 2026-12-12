@@ -22,7 +22,9 @@ def _macos_ramdisk() -> str | None:
         return None
 
     def detach():
-        subprocess.run(["hdiutil", "detach", dev, "-force"], capture_output=True, timeout=30)
+        done = subprocess.run(["hdiutil", "detach", dev, "-force"], capture_output=True, timeout=60)
+        if done.returncode != 0:
+            subprocess.run(["diskutil", "eject", dev], capture_output=True, timeout=60)
 
     try:
         subprocess.run(["diskutil", "erasevolume", "HFS+", name, dev], capture_output=True, timeout=60, check=True)
