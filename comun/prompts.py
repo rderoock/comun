@@ -123,6 +123,14 @@ def workshop_prompt(task: str, text: str, target: str, words=(), examples=()) ->
             "are not sure." + NO_MARKDOWN) + keep
 
 
+def workshop_messages(task: str, text: str, target: str, words=(), examples=(), no_think: bool = False) -> list[dict]:
+    """The chat the workshop sends to the text model. Aprende trains add-ons on exactly this shape."""
+    system = workshop_prompt(task, text, target, words, examples)
+    if no_think:
+        system += " /no_think"
+    return [{"role": "system", "content": system}, {"role": "user", "content": text}]
+
+
 class ThinkFilter:
     """Drop a leading <think>...</think> block from streamed text (Qwen3 sends an empty one)."""
 

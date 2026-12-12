@@ -42,6 +42,7 @@ Empiecen con `charters/alto-riesgo.md`: solo memoria, nada se guarda, conexión 
 - Los teléfonos avisan sobre el certificado de la laptop, y la gente necesita práctica para comparar la huella con la pantalla de la sala.
 - La lista de palabras del grupo no está cifrada y todos la ven. No pongan nombres de personas en riesgo.
 - Los pares de traducción son lo que alguien dijo y lo que quiere decir. Se cifran con las muestras, solo van al modelo de esta computadora y se borran con la muestra.
+- Un complemento de traducción se entrena con esos pares en la computadora que corre Aprende, que los ve en memoria mientras entrena. En la unidad está cifrado y solo se descifra en memoria al iniciar Sala. No puede olvidar un par: si alguien retira uno, Sala marca el complemento y no deja que el grupo vote por él. Guarda patrones de la lengua del grupo; si va en un paquete para Morral, es tan delicado como aquello con lo que se entrenó.
 - Las muestras de idioma son grabaciones de voz. Se cifran con `encrypt: true`, y la carta de alto riesgo las apaga.
 - Entrenar un modelo del grupo (Aprende) significa que la computadora que entrena ve las muestras descifradas en su memoria durante una noche. Usen una de confianza, con el swap apagado; una comprometida podría copiarlas. El modelo que escribe se puede comparar con su informe en Sala, pero no revisar qué aprendió.
 - Los teclados y el portapapeles del teléfono pueden guardar el texto del taller. Para algo delicado, usen el taller en la laptop.

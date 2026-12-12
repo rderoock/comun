@@ -212,6 +212,8 @@ engines = {
     "llama_server": "bin/llama-server",
     "llm_model": f"models/{text_file}",
     "no_think": text_model == "qwen3-4b",   # only the hybrid Qwen3 needs /no_think
+    # What Aprende trains translation add-ons on. An add-on only loads into the model it was trained on.
+    **({"llm_base": "Qwen/Qwen3-4B"} if text_model == "qwen3-4b" else {}),
     # Olmo 3's chat template trips llama.cpp's Jinja parser; its built-in detection reads it fine.
     "llm_args": ["--no-jinja"] if text_model == "olmo-3-7b" else [],
     "omni": mixtec == "1",

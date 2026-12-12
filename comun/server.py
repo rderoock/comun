@@ -68,6 +68,7 @@ def same_origin(origin: str | None, host_header: str | None) -> bool:
 
 
 MAX_SAMPLE_BYTES = 8 * 1024 * 1024
+MIN_RATED = 5        # sentences speakers must compare before an add-on can be proposed
 MAX_BODY_BYTES = MAX_SAMPLE_BYTES * 4 // 3 + 64 * 1024   # a sample sent as base64 in JSON
 
 
@@ -238,6 +239,7 @@ class Room:
         self.lock = asyncio.Lock()
         self.outboxes: dict[int, Outbox] = {}                  # id(socket) -> its outbox, once it has joined
         self.asking: set[str] = set()                           # clients with a question being answered
+        self.trials: dict[str, dict] = {}     # add-on comparisons waiting for a verdict: token -> what it was
         self.workshop_turn = asyncio.Lock()                     # one workshop job at a time on the one model
         self.workshop_jobs: dict[str, asyncio.Task] = {}       # client id -> its running job
         self.join_code = new_join_code() if charter.join_code else ""
@@ -273,6 +275,8 @@ class Room:
             "samples": self.charter.samples,
             "training": self.charter.training,
             "translations": self.charter.translations,
+            "addons": [{"code": c, **self.charter.language_name(c)} for c, i in self.charter.text_addons
+                       if i in getattr(self.llm, "addons", {})],
             "saved_count": len(self.storage.list_minutes()),
             "locked": self.locked,
             "join_code": self.join_code if trusted else "",
@@ -541,6 +545,11 @@ class Room:
         except CharterError as exc:
             await self.send(ws, {"type": "notice", "es": f"Cambio no válido: {exc}", "en": f"Invalid change: {exc}"})
             return
+        for language, addon_id in new.text_addons:
+            problem = None if addon_id == self.charter.text_addon(language) else self.addon_problem(language, addon_id)
+            if problem:
+                await self.send(ws, {"type": "notice", "es": problem[0], "en": problem[1]})
+                return
         diff = differences(self.charter, new)
         if not diff:
             await self.send(ws, {"type": "notice", "es": "Ese cambio no modifica ninguna regla.",
@@ -549,6 +558,22 @@ class Room:
         self.amendment = Amendment(new, changes, diff)
         self.charter_notice = None
         await self.broadcast_state()
+
+    def addon_problem(self, language: str, addon_id: str) -> tuple[str, str] | None:
+        """Why this add-on can't be proposed yet, in Spanish and English, or None."""
+        found = next((a for a in self.storage.list_addons() if a["language"] == language and a["id"] == addon_id), None)
+        if not found:
+            return ("Ese complemento no está en la unidad.", "That add-on is not on the drive.")
+        if addon_id not in getattr(self.llm, "addons", {}):
+            return ("Ese complemento no está cargado: es para otro modelo de texto, o se agregó después de iniciar Sala.",
+                    "That add-on is not loaded: it is for another text model, or was added after Sala started.")
+        if found["withdrawn"]:
+            return ("Se entrenó con pares que ya se borraron. Hay que entrenar otro sin ellos.",
+                    "It was trained on pairs that have since been deleted. Train another without them.")
+        if sum(found["rated"].values()) < MIN_RATED:
+            return (f"Primero comparen al menos {MIN_RATED} frases con el modelo base.",
+                    f"First compare at least {MIN_RATED} sentences with the base model.")
+        return None
 
     async def decide_amendment(self, withdraw: bool = False):
         async with self.lock:
@@ -692,8 +717,13 @@ async def workshop(room: "Room", client_id: str, role: str, ws: WebSocket, msg: 
                   en="During the meeting the model is busy with captions. Use it afterwards.")
         return
     task, target = str(msg.get("task", "")), str(msg.get("target", "en"))
+    source = str(msg.get("source", ""))
     text = str(msg.get("text", "")).strip()
-    if task not in WORKSHOP_TASKS or target not in WELL_SUPPORTED or not text:
+    loaded = getattr(room.llm, "addons", {})
+    addon = next((room.charter.text_addon(c) for c in (source, target)
+                  if task == "translate" and room.charter.text_addon(c) in loaded), None)
+    if task not in WORKSHOP_TASKS or not text or not (target in WELL_SUPPORTED or (task == "translate" and addon
+                                                                                   and room.charter.text_addon(target))):
         await say("refused", es="Falta el texto o la tarea.", en="The text or the task is missing.")
         return
     if len(text) > WORKSHOP_MAX_CHARS:
@@ -708,7 +738,7 @@ async def workshop(room: "Room", client_id: str, role: str, ws: WebSocket, msg: 
             await say("start")
             examples = (room.storage.translation_examples(text, target)
                         if task == "translate" and room.charter.translations else [])
-            async for piece in room.llm.workshop(task, text, target, room.charter.words, examples):
+            async for piece in room.llm.workshop(task, text, target, room.charter.words, examples, addon):
                 await say("chunk", text=piece)
             await say("done")
             room.last_activity = time.monotonic()
@@ -817,7 +847,7 @@ def create_app(room: Room) -> FastAPI:
             raise HTTPException(423, "Unlock the minutes first. / Primero abra las actas con la clave.")
         return JSONResponse({"name": Path(path).name, "passphrase": secret,
                              "words": bool(manifest["words"]), "documents": len(manifest["documents"]),
-                             "speech": len(manifest["speech"]), "size": Path(path).stat().st_size})
+                             "speech": len(manifest["speech"]), "addons": len(manifest["addons"]), "size": Path(path).stat().st_size})
 
     @app.get("/package/{name}")
     async def get_package(request: Request, name: str, key: str = Query(default="")):
@@ -876,6 +906,80 @@ def create_app(room: Room) -> FastAPI:
         except VaultError:
             raise HTTPException(423, "Locked. / Bloqueado.")
         return JSONResponse({"models": found, "chosen": dict(room.charter.speech_models), "loaded": room.omni_weights})
+
+    @app.get("/api/addons")
+    async def addons_list(request: Request, key: str = Query(default="")):
+        require_facilitator(request, key)
+        try:
+            found = room.storage.list_addons()
+        except VaultError:
+            raise HTTPException(423, "Locked. / Bloqueado.")
+        return JSONResponse({"addons": found, "chosen": dict(room.charter.text_addons),
+                             "loaded": list(getattr(room.llm, "addons", {})), "need": MIN_RATED})
+
+    @app.post("/api/addons/{language}/{addon_id}/next")
+    async def addon_next(request: Request, language: str, addon_id: str, key: str = Query(default="")):
+        """The next held-out sentence, translated twice, once by the text model alone and once with the
+        add-on, in random order. The page never learns which is which until the verdict is in."""
+        require_facilitator(request, key)
+        if room.session.status in ("live", "drafting", "reviewing"):
+            raise HTTPException(409, "Durante la reunión el modelo se usa para los subtítulos. / "
+                                     "During the meeting the model is busy with captions.")
+        if addon_id not in getattr(room.llm, "addons", {}):
+            raise HTTPException(409, "Ese complemento no está cargado. / That add-on is not loaded.")
+        try:
+            report = room.storage.addon_report(language, addon_id)
+            pairs = {p["id"]: p for p in room.storage.translation_pairs()}
+            rated = {r["item"] for r in room.storage.addon_ratings(language, addon_id)}
+        except VaultError:
+            raise HTTPException(423, "Locked. / Bloqueado.")
+        if not report:
+            raise HTTPException(404, "Not found. / No existe.")
+        into = report.get("into", "es")
+        items = [(f"{i}:{way}", pairs[i], way) for i in report.get("held_out", []) if i in pairs
+                 for way in ("from", "into")]
+        todo = [x for x in items if x[0] not in rated]
+        if not todo:
+            return JSONResponse({"done": True, "rated": len(rated)})
+        item, pair, way = todo[0]
+        source, reference, target = ((pair["text"], pair["translation"], into) if way == "from"
+                                     else (pair["translation"], pair["text"], language))
+
+        async def translate(use: str | None) -> str:
+            return "".join([piece async for piece in room.llm.workshop(
+                "translate", source, target, room.charter.words, (), use)]).strip()
+
+        try:
+            async with room.workshop_turn:
+                room.last_activity = time.monotonic()
+                base, tuned = await translate(None), await translate(addon_id)
+        except Exception as exc:    # the text itself is never logged
+            log.error("add-on comparison failed: %s", type(exc).__name__)
+            raise HTTPException(500, "El modelo no pudo terminar. / The model could not finish.")
+        addon_first = secrets.randbelow(2) == 0
+        token = secrets.token_urlsafe(8)
+        room.trials = dict(list(room.trials.items())[-20:])
+        room.trials[token] = {"language": language, "addon": addon_id, "item": item, "addon_first": addon_first}
+        a, b = (tuned, base) if addon_first else (base, tuned)
+        return JSONResponse({"token": token, "source": source, "reference": reference, "a": a, "b": b,
+                             "left": len(todo) - 1, "rated": len(rated),
+                             "target": {"code": target, **room.charter.language_name(target)}})
+
+    @app.post("/api/addons/{language}/{addon_id}/rate")
+    async def addon_rate(request: Request, language: str, addon_id: str, key: str = Query(default="")):
+        require_facilitator(request, key)
+        body = await request.json()
+        trial = room.trials.pop(str(body.get("token", "")), None)
+        verdict = str(body.get("verdict", ""))
+        if not trial or trial["language"] != language or trial["addon"] != addon_id or verdict not in ("a", "b", "same", "neither"):
+            raise HTTPException(400, "Not a verdict. / No es un voto válido.")
+        choice = verdict if verdict in ("same", "neither") else (
+            "addon" if (verdict == "a") == trial["addon_first"] else "base")
+        try:
+            room.storage.rate_addon(language, addon_id, trial["item"], choice)
+        except VaultError:
+            raise HTTPException(423, "Locked. / Bloqueado.")
+        return JSONResponse({"ok": True})
 
     @app.delete("/api/samples/{language}/{sample_id}")
     async def delete_sample(request: Request, language: str, sample_id: str, key: str = Query(default="")):

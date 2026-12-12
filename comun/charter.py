@@ -60,17 +60,17 @@ def _names(value) -> tuple[tuple[str, str], ...]:
 MODEL_ID = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{4}$")    # as Aprende names them: 20261211-031500-ab12
 
 
-def _models(value) -> tuple[tuple[str, str], ...]:
-    """speech_models: {jmx_Latn: 20261211-031500-ab12} -> sorted pairs."""
+def _models(value, setting: str = "speech_models") -> tuple[tuple[str, str], ...]:
+    """speech_models or text_addons: {jmx_Latn: 20261211-031500-ab12} -> sorted pairs."""
     if value in (None, ""):
         return ()
     if not isinstance(value, dict):
-        raise CharterError("'speech_models' must map a language to a model, like {jmx_Latn: 20261211-031500-ab12}.")
+        raise CharterError(f"'{setting}' must map a language to a model, like {{jmx_Latn: 20261211-031500-ab12}}.")
     out = {}
     for code, model_id in value.items():
         code, model_id = str(code).strip(), str(model_id).strip()
         if not (LANGUAGE_CODE.match(code) and "_" in code):
-            raise CharterError(f"'{code}': group models are for Omnilingual languages, like jmx_Latn.")
+            raise CharterError(f"'{code}': group models and add-ons are for Omnilingual languages, like jmx_Latn.")
         if not MODEL_ID.match(model_id):
             raise CharterError(f"'{model_id}' is not a model id from Aprende.")
         out[code] = model_id
@@ -82,12 +82,12 @@ AMEND_RULES = ("consensus", "majority")
 WHO = ("anyone", "facilitator", "nobody")
 # What members may carry to their own devices in the group's package (for Morral)
 CARRY = {"nothing": set(), "words": {"words"}, "minutes": {"words", "minutes"},
-         "speech": {"words", "speech"}, "all": {"words", "minutes", "speech"}}
+         "speech": {"words", "speech", "addons"}, "all": {"words", "minutes", "speech", "addons"}}
 
 # Settings the group may change by vote from the meeting page. Languages and encryption
 # need a restart of the models or a passphrase, so they are changed by editing the file.
 AMENDABLE = ("keep_audio", "keep_transcript", "keep_minutes", "retention_days",
-             "decision", "export", "ask_records", "amendments", "words", "workshop", "samples", "training", "translations", "speech_models", "carry")
+             "decision", "export", "ask_records", "amendments", "words", "workshop", "samples", "training", "translations", "speech_models", "text_addons", "carry")
 
 MAX_WORDS = 500
 SHOWN_WORDS = 15     # how many of the group's words the rules list names before "and N more"
@@ -155,6 +155,7 @@ class Charter:
     training: bool = False            # samples may also train the group's own model, if each person agrees
     translations: bool = False        # samples may carry a translation that, with consent, teaches the text model
     speech_models: tuple[tuple[str, str], ...] = ()   # (language, model id): the group's own models, chosen by vote
+    text_addons: tuple[tuple[str, str], ...] = ()     # (language, add-on id): translation add-ons for the text model, by vote
     names: tuple[tuple[str, str], ...] = ()   # (language, name): what the group calls its languages
     carry: str = "nothing"            # what members may carry to their own devices: see CARRY
 
@@ -168,6 +169,9 @@ class Charter:
 
     def speech_model(self, language: str) -> str | None:
         return dict(self.speech_models).get(language)
+
+    def text_addon(self, language: str) -> str | None:
+        return dict(self.text_addons).get(language)
 
     def meeting_languages(self) -> list[str]:
         return [self.source_language, *self.languages]
@@ -185,7 +189,8 @@ class Charter:
             "words": [w.line() for w in self.words], "workshop": self.workshop,
             "languages": list(self.languages), "samples": self.samples, "training": self.training,
             "translations": self.translations,
-            "speech_models": dict(self.speech_models), "names": dict(self.names), "carry": self.carry}
+            "speech_models": dict(self.speech_models), "text_addons": dict(self.text_addons),
+            "names": dict(self.names), "carry": self.carry}
 
     def rules(self) -> list[dict]:
         """One statement per rule, in Spanish and English."""
@@ -322,6 +327,20 @@ class Charter:
                 es = f"En {name['es']}, los subtítulos usan el modelo de Meta sin cambios."
                 en = f"In {name['en']}, captions use Meta's model as it comes."
             out.append({"key": f"speech_model:{code}", "es": es, "en": en})
+        for code in self.meeting_languages() if self.translations else ():
+            if "_" not in code:
+                continue
+            addon_id, name = self.text_addon(code), self.language_name(code)
+            if addon_id:
+                day = dt.date(int(addon_id[:4]), int(addon_id[4:6]), int(addon_id[6:8]))
+                es = (f"Para traducir desde y hacia {name['es']}, el taller usa el complemento del grupo "
+                      f"(entrenado el {day.day} de {MESES[day.month - 1]} de {day.year}, {addon_id}).")
+                en = (f"To translate from and into {name['en']}, the workshop uses the group's add-on "
+                      f"(trained {MONTHS[day.month - 1]} {day.day}, {day.year}, {addon_id}).")
+            else:
+                es = f"Para traducir desde y hacia {name['es']}, el taller usa el modelo de texto sin cambios."
+                en = f"To translate from and into {name['en']}, the workshop uses the text model as it comes."
+            out.append({"key": f"text_addon:{code}", "es": es, "en": en})
         if self.words:
             named = ", ".join(w.shown() for w in self.words[:SHOWN_WORDS])
             more = len(self.words) - SHOWN_WORDS
@@ -416,6 +435,7 @@ def from_settings(settings: dict, body: str = "", path: str = "", version: str =
         training=bool(settings.get("training", False)) and bool(settings.get("samples", False)),
         translations=bool(settings.get("translations", False)) and bool(settings.get("samples", False)),
         speech_models=_models(settings.get("speech_models")),
+        text_addons=_models(settings.get("text_addons"), "text_addons"),
         names=_names(settings.get("names")),
         carry=_choice(settings.get("carry"), tuple(CARRY), "carry", "nothing"),
     )
@@ -425,6 +445,11 @@ def from_settings(settings: dict, body: str = "", path: str = "", version: str =
     stray = [code for code, _ in charter.speech_models if code not in charter.meeting_languages()]
     if stray:
         raise CharterError(f"speech_models names {', '.join(stray)}, which is not one of the charter's languages.")
+    stray = [code for code, _ in charter.text_addons if code not in charter.meeting_languages()]
+    if stray:
+        raise CharterError(f"text_addons names {', '.join(stray)}, which is not one of the charter's languages.")
+    if charter.text_addons and not charter.translations:
+        raise CharterError("text_addons needs 'translations: true': the add-ons are trained on the group's translations.")
     return charter
 
 
@@ -478,6 +503,7 @@ def proposed(current: Charter, changes: dict) -> Charter:
         "training": _bool(values["training"]),
         "translations": _bool(values["translations"]),
         "speech_models": values["speech_models"],
+        "text_addons": values["text_addons"],
         "names": values["names"],
         "carry": values["carry"],
     }
@@ -597,7 +623,7 @@ samples: {samples}
 training: {training}
 
 # Samples may carry a translation into Spanish or English. With the person's consent, the pairs teach the
-# text model the group's language (as examples now, for training later): true | false
+# text model the group's language (as examples, and to train an add-on): true | false
 # Las muestras pueden llevar una traducción; con permiso, los pares enseñan la lengua del grupo al modelo de texto.
 translations: {translations}
 
@@ -605,8 +631,12 @@ translations: {translations}
 # Modelos de voz propios del grupo, entrenados con Aprende y elegidos por votación.
 speech_models: {speech_models}
 
+# Translation add-ons for the text model, trained by Aprende on the group's translations and chosen by vote.
+# Complementos de traducción para el modelo de texto, entrenados con Aprende y elegidos por votación.
+text_addons: {text_addons}
+
 # What members may carry to their own devices, in an encrypted package for Morral:
-# nothing | words | minutes (words and approved minutes) | speech (words and speech models) | all
+# nothing | words | minutes (words and approved minutes) | speech (words, speech models and translation add-ons) | all
 # Qué se puede llevar a dispositivos personales, en un paquete cifrado para Morral.
 carry: {carry}
 
@@ -635,6 +665,7 @@ def render(charter: Charter) -> str:
         words=_words_block(s["words"]), workshop=s["workshop"], samples=str(s["samples"]).lower(),
         training=str(s["training"]).lower(), carry=s["carry"], translations=str(s["translations"]).lower(),
         speech_models="{" + ", ".join(f"{k}: {v}" for k, v in sorted(s["speech_models"].items())) + "}",
+        text_addons="{" + ", ".join(f"{k}: {v}" for k, v in sorted(s["text_addons"].items())) + "}",
         names=yaml.safe_dump(s["names"], allow_unicode=True, default_flow_style=True, width=1000).strip()
         if s["names"] else "{}",
     ) + charter.text

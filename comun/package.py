@@ -87,7 +87,7 @@ def contents(charter, storage, today: dt.date | None = None) -> dict[str, bytes]
     files: dict[str, bytes] = {"carta.md": open(charter.path, "rb").read()}
     manifest = {"format": FORMAT, "group": charter.group, "made": today.isoformat(),
                 "charter": charter.version, "carry": sorted(carry), "names": dict(charter.names),
-                "words": None, "documents": [], "speech": []}
+                "words": None, "documents": [], "speech": [], "addons": []}
     if "words" in carry and charter.words:
         files["palabras.txt"] = ("".join(w.line() + "\n" for w in charter.words)).encode("utf-8")
         manifest["words"] = "palabras.txt"
@@ -112,6 +112,15 @@ def contents(charter, storage, today: dt.date | None = None) -> dict[str, bytes]
             report = reports.get((language, model_id), {})
             manifest["speech"].append({"file": path, "language": language, "model": model_id,
                                        "base": report.get("base")})
+    if "addons" in carry:
+        for language, addon_id in charter.text_addons:
+            data, report = storage.read_addon(language, addon_id), storage.addon_report(language, addon_id)
+            if data is None or not report:
+                continue
+            path = f"complementos/{language}-{addon_id}.gguf"
+            files[path] = data
+            manifest["addons"].append({"file": path, "language": language, "id": addon_id,
+                                       "base": report.get("base"), "into": report.get("into")})
     files["manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=1).encode("utf-8")
     files["SHA256SUMS"] = sums(files)
     return files

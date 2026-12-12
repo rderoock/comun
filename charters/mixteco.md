@@ -60,7 +60,7 @@ security:
 amendments: consensus
 
 # What members may carry to their own devices, in an encrypted package for Morral:
-# nothing | words | minutes (words and approved minutes) | speech (words and speech models) | all
+# nothing | words | minutes (words and approved minutes) | speech (words, speech models and translation add-ons) | all
 # Qué se puede llevar a dispositivos personales, en un paquete cifrado para Morral.
 carry: words
 
@@ -81,13 +81,17 @@ samples: true
 training: false
 
 # Samples may carry a translation into Spanish or English. With the person's consent, the pairs teach the
-# text model the group's language (as examples now, for training later): true | false
+# text model the group's language (as examples, and to train an add-on): true | false
 # Las muestras pueden llevar una traducción; con permiso, los pares enseñan la lengua del grupo al modelo de texto.
 translations: true
 
 # The group's own speech models, trained by Aprende and chosen by vote: {jmx_Latn: 20261211-031500-ab12}
 # Modelos de voz propios del grupo, entrenados con Aprende y elegidos por votación.
 speech_models: {}
+
+# Translation add-ons for the text model, trained by Aprende and chosen by vote.
+# Complementos de traducción para el modelo de texto, entrenados con Aprende y elegidos por votación.
+text_addons: {}
 ---
 
 # Reunión en mixteco

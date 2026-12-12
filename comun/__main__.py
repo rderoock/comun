@@ -27,7 +27,7 @@ from pathlib import Path
 import httpx
 import uvicorn
 
-from . import audio
+from . import addons, audio
 from .charter import CharterError, load_charter
 from .engines import LocalLLM, MockEngines, WhisperServer
 from .launcher import DEFAULT_HOME, EngineFiles, Engines, LaunchError, plan
@@ -266,36 +266,44 @@ def main(argv=None):
             args.no_think = args.no_think or files.no_think
             # uvicorn re-raises SIGTERM after shutdown; exit normally so the engines get stopped.
             signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-            with Engines(plan(charter, files, args.whisper_url, args.llm_url, args.engine_output, args.omni_url)):
-                serve(args, charter)
+            storage = open_storage(args, charter)   # before the models start: add-ons live on the drive
+            found = addons.stage(storage, charter, files.llm_base)
+            plan_ = plan(charter, files, args.whisper_url, args.llm_url, args.engine_output, args.omni_url, found)
+            with Engines(plan_):
+                serve(args, charter, storage, found)
         except LaunchError as exc:
             sys.exit(f"\n  {exc}\n")
     else:
-        serve(args, charter)
+        serve(args, charter, open_storage(args, charter))
 
 
-def serve(args, charter):
+def open_storage(args, charter) -> Storage:
     if charter.memory_only:
         # Memory-only: data in /dev/shm, encrypted with an ephemeral key, removed on shutdown.
         base = memory_dir()
         data_dir = Path(tempfile.mkdtemp(prefix="comun-", dir=base))
         atexit.register(shutil.rmtree, data_dir, True)
-        vault = Vault.ephemeral()
-        storage = Storage(data_dir, vault, always_encrypt=True)
-    else:
-        data_dir = Path(args.data_dir)
-        vault = open_vault(data_dir, charter.encrypt)
-        storage = Storage(data_dir, vault)
+        return Storage(data_dir, Vault.ephemeral(), always_encrypt=True)
+    data_dir = Path(args.data_dir)
+    return Storage(data_dir, open_vault(data_dir, charter.encrypt))
 
+
+def serve(args, charter, storage, found=()):
+    data_dir, vault = storage.root, storage.vault
     if args.mock:
         mock = MockEngines(delay=float(os.environ.get("COMUN_MOCK_DELAY", "0.3")))   # tests speed it up
+        try:
+            mock.addons = {a["id"]: i for i, a in enumerate(storage.list_addons())}   # so the add-on pages can be tried
+        except Exception:   # a locked vault: no add-ons to show
+            pass
         engines = {"stt": mock, "llm": mock}
         source = audio.mock_chunks
         chunk = min(args.chunk_seconds, 3.0)
     else:
         engines = {"stt": WhisperServer(args.whisper_url, charter.source_language),
                    "stt_omni": WhisperServer(args.omni_url, charter.source_language),
-                   "llm": LocalLLM(args.llm_url, args.llm_model, args.no_think)}
+                   "llm": LocalLLM(args.llm_url, args.llm_model, args.no_think,
+                                        {a.id: i for i, a in enumerate(found)})}
         command = audio.file_command(args.from_file) if args.from_file else (
             args.mic_command.split() if args.mic_command else audio.default_mic_command())
         source = lambda seconds: audio.chunks(command, seconds)  # noqa: E731

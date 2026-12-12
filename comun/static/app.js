@@ -244,6 +244,7 @@
     $("ask").classList.toggle("hidden", !mayAsk || meetingRunning || s.saved_count === 0);
     const mayWorkshop = s.can_workshop === "anyone" || (s.can_workshop === "facilitator" && role === "facilitator");
     $("workshop").classList.toggle("hidden", !mayWorkshop || meetingRunning || s.locked || isScreen);
+    workshopLanguages(s.addons || []);
     $("package").classList.toggle("hidden", role !== "facilitator" || !s.carry || s.carry === "nothing"
       || meetingRunning || s.locked || isScreen);
 
@@ -305,7 +306,8 @@
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { out.textContent = d.detail || `Error ${r.status}`; return; }
     const what = [d.words ? "palabras / words" : "", d.documents ? `${d.documents} actas / minutes` : "",
-      d.speech ? `${d.speech} modelos de voz / speech models` : ""].filter(Boolean).join(", ") || "solo la carta / only the charter";
+      d.speech ? `${d.speech} modelos de voz / speech models` : "",
+      d.addons ? `${d.addons} complementos de traducción / translation add-ons` : ""].filter(Boolean).join(", ") || "solo la carta / only the charter";
     out.innerHTML = `<p>Clave <span class="en">/ Passphrase</span>: <b class="passphrase">${esc(d.passphrase)}</b></p>
       <p class="small">${esc(what)}. ${Math.ceil(d.size / 1e6)} MB.</p>
       <div class="buttons"><a class="button" href="${api(`/package/${encodeURIComponent(d.name)}`)}" download>Descargar <span class="en">/ Download</span> ${esc(d.name)}</a></div>`;
@@ -319,6 +321,79 @@
     $("sample-count").innerHTML = `Muestras en este idioma: ${n}. <span class="en">Samples in this language: ${n}.</span>`;
     $("btn-test-samples").disabled = n === 0;
     refreshModels();
+    refreshAddons();
+  }
+
+  async function refreshAddons() {
+    const r = await fetch(api("/api/addons"));
+    if (!r.ok) return;
+    const d = await r.json();
+    const lang = $("sample-lang").value;
+    const mine = d.addons.filter((m) => m.language === lang);
+    $("group-addons").classList.toggle("hidden", !mine.length);
+    const chosen = d.chosen[lang];
+    $("addon-list").innerHTML = mine.map((m) => {
+      const day = esc((m.created || m.id).slice(0, 10));
+      const n = Object.values(m.rated).reduce((a, b) => a + b, 0);
+      const t = m.rated;
+      const said = n
+        ? `<br>${n} frases comparadas: complemento mejor ${t.addon || 0}, modelo base mejor ${t.base || 0}, igual ${t.same || 0}, ninguna sirve ${t.neither || 0}.
+           <span class="en">${n} sentences compared: add-on better ${t.addon || 0}, base better ${t.base || 0}, same ${t.same || 0}, neither ${t.neither || 0}.</span>`
+        : "";
+      const score = m.after != null
+        ? `Parecido a sus traducciones, en frases apartadas: ${m.before} → ${m.after} de 100 (automático y aproximado).
+           <span class="en">Likeness to your translations, on held-out sentences: ${m.before} → ${m.after} of 100 (automatic, rough).</span>`
+        : "";
+      const gone = m.withdrawn
+        ? `<br><strong>Se entrenó con ${m.withdrawn} par(es) que ya se borraron. No puede olvidarlos: hay que entrenar otro sin ellos.</strong>
+           <span class="en">Trained on ${m.withdrawn} pair(s) since deleted. It can't forget them; train another without them.</span>`
+        : "";
+      let action = "";
+      if (!d.loaded.includes(m.id)) {
+        action = `<span class="small">No está cargado: es para otro modelo de texto, o se agregó después de iniciar Sala. <span class="en">Not loaded: it is for another text model, or was added after Sala started.</span></span>`;
+      } else {
+        action = `<button class="quiet small-btn" data-compare="${esc(m.id)}">Comparar con el modelo base <span class="en">/ Compare with the base model</span></button> `;
+        if (m.id === chosen) {
+          action += `<strong>En uso <span class="en">/ In use</span></strong>
+            <button class="quiet small-btn" data-addon="">Proponer dejar de usarlo <span class="en">/ Propose stopping</span></button>`;
+        } else if (!m.withdrawn) {
+          action += n >= d.need
+            ? `<button class="quiet small-btn" data-addon="${esc(m.id)}">Proponer usarlo <span class="en">/ Propose using it</span></button>`
+            : `<span class="small">Comparen ${d.need - n} frases más para poder proponerlo. <span class="en">Compare ${d.need - n} more sentences to propose it.</span></span>`;
+        }
+      }
+      return `<div class="result"><b>${day}</b> · ${m.pairs} pares <span class="en">/ pairs</span>, ${m.held_out} apartados <span class="en">/ held out</span>
+        <br>${score}${said}${gone}<br>${action}</div>`;
+    }).join("");
+    $("addon-list").dataset.chosen = JSON.stringify(d.chosen);
+  }
+
+  async function nextTrial(lang, id) {
+    const box = $("addon-trial");
+    box.classList.remove("hidden");
+    box.innerHTML = `<p class="small">Traduciendo con los dos… <span class="en">Translating both ways…</span></p>`;
+    const r = await fetch(api(`/api/addons/${lang}/${id}/next`), { method: "POST" });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { box.innerHTML = `<p>${esc(d.detail || r.status)}</p>`; return; }
+    if (d.done) {
+      box.innerHTML = `<p>Ya compararon todas las frases apartadas. <span class="en">All the held-out sentences are compared.</span></p>`;
+      refreshAddons();
+      return;
+    }
+    box.dataset.token = d.token;
+    box.dataset.lang = lang;
+    box.dataset.id = id;
+    box.innerHTML = `<p class="small">Frase ${d.rated + 1}; quedan ${d.left}. Traducir a ${esc(d.target.es)}. <span class="en">Sentence ${d.rated + 1}; ${d.left} left. Translate into ${esc(d.target.en)}.</span></p>
+      <p><b>${esc(d.source)}</b></p>
+      <p class="small">Como lo tradujo el grupo <span class="en">/ As the group translated it</span>: ${esc(d.reference)}</p>
+      <div class="result"><b>A</b> ${esc(d.a) || "…"}</div>
+      <div class="result"><b>B</b> ${esc(d.b) || "…"}</div>
+      <div class="buttons">
+        <button class="quiet small-btn" data-verdict="a">A es mejor <span class="en">/ A is better</span></button>
+        <button class="quiet small-btn" data-verdict="b">B es mejor <span class="en">/ B is better</span></button>
+        <button class="quiet small-btn" data-verdict="same">Igual de buenas <span class="en">/ Equally good</span></button>
+        <button class="quiet small-btn" data-verdict="neither">Ninguna sirve <span class="en">/ Neither works</span></button>
+      </div>`;
   }
 
   async function refreshModels() {
@@ -371,6 +446,24 @@
     const [es, en] = WORKSHOP_VERB[task];
     $("btn-workshop").innerHTML = `${es} <span class="en">/ ${en}</span>`;
     $("workshop-target").classList.toggle("hidden", task !== "translate");
+    $("workshop-source").classList.toggle("hidden", task !== "translate" || !workshopAddons.length);
+  }
+
+  let workshopAddons = [];
+  function workshopLanguages(addons) {
+    // Languages with a chosen add-on can be named as the text's language, or translated into.
+    const key = JSON.stringify(addons);
+    if (key === JSON.stringify(workshopAddons)) return;
+    workshopAddons = addons;
+    fillSelect($("workshop-source"), [{ code: "", es: "El texto está en: cualquiera", en: "text is in: any" },
+      ...addons.map((a) => ({ code: a.code, es: `El texto está en ${a.es}`, en: `text is in ${a.en}` }))], "");
+    $("workshop-target").querySelectorAll("[data-addon]").forEach((o) => o.remove());
+    for (const a of addons) {
+      const o = document.createElement("option");
+      o.value = a.code; o.dataset.addon = "1"; o.textContent = `al ${a.es} / into ${a.en}`;
+      $("workshop-target").append(o);
+    }
+    workshopTask();
   }
 
   function setWorkshopBusy(busy) {
@@ -577,6 +670,31 @@
     else delete chosen[lang];
     send({ action: "propose", changes: { speech_models: chosen } });
   };
+  $("addon-list").onclick = (ev) => {
+    const compare = ev.target.closest("[data-compare]");
+    if (compare) return nextTrial($("sample-lang").value, compare.dataset.compare);
+    const target = ev.target.closest("[data-addon]");
+    if (!target) return;
+    const chosen = JSON.parse($("addon-list").dataset.chosen || "{}");
+    const lang = $("sample-lang").value;
+    if (target.dataset.addon) chosen[lang] = target.dataset.addon;
+    else delete chosen[lang];
+    send({ action: "propose", changes: { text_addons: chosen } });
+  };
+  $("addon-trial").onclick = async (ev) => {
+    const target = ev.target.closest("[data-verdict]");
+    if (!target) return;
+    const box = $("addon-trial");
+    const { lang, id, token } = box.dataset;
+    box.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+    const r = await fetch(api(`/api/addons/${lang}/${id}/rate`), {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token, verdict: target.dataset.verdict }),
+    });
+    if (!r.ok) return failure(r);
+    refreshAddons();
+    nextTrial(lang, id);
+  };
   $("sample-results").onclick = async (ev) => {
     const target = ev.target.closest("[data-delete]");
     if (!target) return;
@@ -593,7 +711,8 @@
     setWorkshopBusy(true);
     $("workshop-out").classList.remove("hidden");
     $("workshop-status").innerHTML = `Enviando… <span class="en">Sending…</span>`;
-    send({ action: "workshop", task: $("workshop-task").value, target: $("workshop-target").value, text });
+    send({ action: "workshop", task: $("workshop-task").value, target: $("workshop-target").value,
+      source: $("workshop-source").value, text });
   };
   $("btn-workshop-stop").onclick = () => send({ action: "workshop_stop" });
   $("btn-workshop-clear").onclick = () => {

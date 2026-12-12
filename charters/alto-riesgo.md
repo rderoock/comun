@@ -60,12 +60,12 @@ security:
 amendments: consensus
 
 # Samples may carry a translation into Spanish or English. With the person's consent, the pairs teach the
-# text model the group's language (as examples now, for training later): true | false
+# text model the group's language (as examples, and to train an add-on): true | false
 # Las muestras pueden llevar una traducción; con permiso, los pares enseñan la lengua del grupo al modelo de texto.
 translations: false
 
 # What members may carry to their own devices, in an encrypted package for Morral:
-# nothing | words | minutes (words and approved minutes) | speech (words and speech models) | all
+# nothing | words | minutes (words and approved minutes) | speech (words, speech models and translation add-ons) | all
 # Qué se puede llevar a dispositivos personales, en un paquete cifrado para Morral.
 carry: nothing
 

@@ -11,7 +11,7 @@ import httpx
 
 from .charter import fold, words_in  # noqa: F401
 from .prompts import (WORKSHOP_MAX_CHARS, WORKSHOP_TASKS, ThinkFilter, _lang,  # noqa: F401
-                      _lang_es, glossary_instructions, workshop_prompt)
+                      _lang_es, glossary_instructions, workshop_messages, workshop_prompt)
 from .prompts import clean as _clean
 
 # Whisper sometimes invents these on silence or noise.
@@ -66,10 +66,11 @@ class WhisperServer:
 class LocalLLM:
     """Any OpenAI-compatible server on this machine (llama.cpp, llamafile, Ollama)."""
 
-    def __init__(self, url: str, model: str = "local", no_think: bool = False):
+    def __init__(self, url: str, model: str = "local", no_think: bool = False, addons: dict[str, int] | None = None):
         self.url = url.rstrip("/") + "/v1/chat/completions"
         self.model = model
         self.no_think = no_think   # Qwen3 models skip their slow "thinking" step when told /no_think
+        self.addons = dict(addons or {})   # language -> position of its translation add-on in llama-server
         self.client = httpx.AsyncClient(timeout=300)
 
     async def _chat(self, system: str, user: str, max_tokens: int) -> str:
@@ -117,18 +118,18 @@ class LocalLLM:
         ) + glossary
         return await self._chat(system, transcript, max_tokens=1500)
 
-    async def workshop(self, task: str, text: str, target: str, words=(), examples=()):
-        """Stream the reply as it is generated."""
-        system = workshop_prompt(task, text, target, words, examples)
-        if self.no_think:
-            system += " /no_think"
+    async def workshop(self, task: str, text: str, target: str, words=(), examples=(), addon: str | None = None):
+        """Stream the reply as it is generated. `addon` is a language whose translation add-on to switch on
+        for this one request; llama-server keeps every add-on off otherwise."""
         body = {
             "model": self.model,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": text}],
+            "messages": workshop_messages(task, text, target, words, examples, self.no_think),
             "temperature": 0.3,
             "max_tokens": 1500,
             "stream": True,
         }
+        if addon in self.addons:
+            body["lora"] = [{"id": self.addons[addon], "scale": 1.0}]
         think = ThinkFilter()
         async with self.client.stream("POST", self.url, json=body) as resp:
             resp.raise_for_status()
@@ -230,6 +231,7 @@ class MockEngines:
 
     def __init__(self, delay: float = 0.3):
         self.delay = delay
+        self.addons: dict[str, int] = {}
         self._lines = itertools.cycle(MOCK_LINES)
         self._lookup = {es: en for es, en in MOCK_LINES}
         self._spanish = {en: es for es, en in MOCK_LINES}
@@ -255,9 +257,9 @@ class MockEngines:
         await asyncio.sleep(self.delay * 3)
         return MOCK_MINUTES
 
-    async def workshop(self, task: str, text: str, target: str, words=(), examples=()):
-        """Stream a canned reply."""
-        reply = MOCK_WORKSHOP[task].format(lang=_lang_es(target))
+    async def workshop(self, task: str, text: str, target: str, words=(), examples=(), addon: str | None = None):
+        """Stream a canned reply. With an add-on on, it says so, so tests can tell the two apart."""
+        reply = MOCK_WORKSHOP[task].format(lang=_lang_es(target)) + (" (con complemento)" if addon else "")
         for piece in re.findall(r"\S+\s*", reply):
             await asyncio.sleep(self.delay / 6)
             yield piece

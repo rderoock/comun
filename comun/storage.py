@@ -151,6 +151,9 @@ def date_en(d: dt.date) -> str:
     return f"{MONTHS[d.month - 1]} {d.day}, {d.year}"
 
 
+ADDON_CHOICES = ("addon", "base", "same", "neither")
+
+
 class Storage:
     def __init__(self, root: str | Path, vault: Vault | None = None, always_encrypt: bool = False):
         self.root = Path(root)
@@ -162,6 +165,7 @@ class Storage:
         self.charter_dir = self.root / "charters"
         self.samples_dir = self.root / "samples"
         self.models_dir = self.root / "models"
+        self.addons_dir = self.root / "addons"
         for d in (self.minutes_dir, self.audio_dir, self.transcript_dir, self.charter_dir, self.samples_dir):
             d.mkdir(parents=True, exist_ok=True)
 
@@ -363,7 +367,7 @@ class Storage:
             record.unlink()
             count += 1
         for folder in (self.minutes_dir, self.audio_dir, self.transcript_dir, *self.samples_dir.glob("*/"),
-                       *self.models_dir.glob("*/")):
+                       *self.models_dir.glob("*/"), *self.addons_dir.glob("*/")):
             for path in folder.iterdir():
                 if path.is_file():
                     path.unlink()
@@ -508,6 +512,67 @@ class Storage:
         if not (self._safe(model_id) and self._safe(language.replace("_", ""))):
             return None
         return self._read(self.models_dir / language / f"{model_id}.pt")
+
+    # -- translation add-ons (trained by Aprende, loaded into the text model) -----------
+
+    def _seal_addons(self) -> bool:
+        return self.vault is not None or self.always_encrypt
+
+    def save_addon(self, language: str, gguf: bytes, report: dict) -> str:
+        """Write a trained add-on and its report to addons/<language>/. Returns its id."""
+        folder = self.addons_dir / language
+        folder.mkdir(parents=True, exist_ok=True)
+        addon_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
+        seal = self._seal_addons()
+        self._write(folder / f"{addon_id}.gguf", gguf, seal)
+        self._write(folder / f"{addon_id}.json", json.dumps(report, ensure_ascii=False, indent=1).encode("utf-8"), seal)
+        return addon_id
+
+    def addon_report(self, language: str, addon_id: str) -> dict | None:
+        if not (self._safe(addon_id) and self._safe(language.replace("_", ""))):
+            return None
+        raw = self._read(self.addons_dir / language / f"{addon_id}.json")
+        return json.loads(raw) if raw else None
+
+    def read_addon(self, language: str, addon_id: str) -> bytes | None:
+        if not (self._safe(addon_id) and self._safe(language.replace("_", ""))):
+            return None
+        return self._read(self.addons_dir / language / f"{addon_id}.gguf")
+
+    def addon_ratings(self, language: str, addon_id: str) -> list[dict]:
+        raw = self._read(self.addons_dir / language / f"{addon_id}.ratings.json") if self._safe(addon_id) else None
+        return json.loads(raw) if raw else []
+
+    def rate_addon(self, language: str, addon_id: str, item: str, choice: str) -> None:
+        """One speaker verdict on one held-out sentence: addon | base | same | neither. A sentence is rated once."""
+        if choice not in ADDON_CHOICES or not (self._safe(addon_id) and self._safe(language.replace("_", ""))):
+            raise ValueError("Not a verdict.")
+        rows = [r for r in self.addon_ratings(language, addon_id) if r["item"] != item] + [{"item": item, "choice": choice}]
+        self._write(self.addons_dir / language / f"{addon_id}.ratings.json", json.dumps(rows).encode("utf-8"),
+                    self._seal_addons())
+
+    def list_addons(self) -> list[dict]:
+        """Reports of the add-ons Aprende trained, newest first: what was trained on, the automatic score,
+        and what speakers said. `withdrawn` counts pairs it learned from that have since been deleted or
+        lost their consent; an add-on can't forget them, so it shouldn't be proposed."""
+        current = {p["id"] for p in self.translation_pairs()}
+        out = []
+        for folder in sorted(self.addons_dir.glob("*/")):
+            for path in sorted(folder.glob("*.json*"), reverse=True):
+                addon_id = path.name.split(".")[0]
+                if not self._safe(addon_id) or ".ratings." in path.name:
+                    continue
+                report = self.addon_report(folder.name, addon_id)
+                if not report:
+                    continue
+                tally = Counter(r["choice"] for r in self.addon_ratings(folder.name, addon_id))
+                out.append({"id": addon_id, "language": folder.name, "into": report.get("into"),
+                            "base": report.get("base"), "created": report.get("created"),
+                            "pairs": len(report.get("trained_on", [])), "held_out": len(report.get("held_out", [])),
+                            "withdrawn": sum(1 for i in report.get("trained_on", []) if i not in current),
+                            "before": report.get("before", {}).get("chrf"), "after": report.get("after", {}).get("chrf"),
+                            "rated": dict(tally)})
+        return out
 
     def delete_sample(self, language: str, sample_id: str) -> bool:
         if not (self._safe(sample_id) and self._safe(language.replace("_", ""))):

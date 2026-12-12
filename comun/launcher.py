@@ -39,6 +39,7 @@ class EngineFiles:
     omni: bool
     omni_model: str
     llm_args: tuple[str, ...] = ()   # extra llama-server options a model needs
+    llm_base: str | None = None      # the Hugging Face model the text model was made from; add-ons must match
 
     @classmethod
     def load(cls, path: Path) -> "EngineFiles":
@@ -54,7 +55,8 @@ class EngineFiles:
 
         return cls(where("whisper_server"), where("whisper_model"), where("llama_server"), where("llm_model"),
                    bool(raw.get("no_think", False)), bool(raw.get("omni", False)),
-                   raw.get("omni_model", "omniASR_CTC_300M"), tuple(str(a) for a in raw.get("llm_args", [])))
+                   raw.get("omni_model", "omniASR_CTC_300M"), tuple(str(a) for a in raw.get("llm_args", [])),
+                   raw.get("llm_base"))
 
 
 def _die_with_parent():
@@ -146,7 +148,7 @@ def needs_language_model(charter) -> bool:
 
 
 def plan(charter, files: EngineFiles, whisper_url: str, llm_url: str, show_output: bool = False,
-         omni_url: str = "http://127.0.0.1:8082") -> list[Engine]:
+         omni_url: str = "http://127.0.0.1:8082", addons=()) -> list[Engine]:
     """Engines this charter needs: whisper and/or Omnilingual for its languages, and the LLM."""
     speech = charter.meeting_languages()
     omni = [c for c in speech if "_" in c]
@@ -170,9 +172,11 @@ def plan(charter, files: EngineFiles, whisper_url: str, llm_url: str, show_outpu
                                               "--port", str(_port(omni_url))],
                               omni_url, "/", show_output))
     if needs_language_model(charter):
+        # Each add-on is loaded switched off (scale 0); a request switches one on.
+        lora = ["--lora-scaled", ",".join(f"{a.path}:0.0" for a in addons)] if addons else []
         engines.append(Engine("llama-server", [str(files.llama_server), "-m", str(files.llm_model),
                                                "--host", "127.0.0.1", "--port", str(_port(llm_url)), "-c", "8192",
-                                               *files.llm_args],
+                                               *files.llm_args, *lora],
                               llm_url, "/health", show_output))
     return engines
 

@@ -156,6 +156,7 @@
           <option value="summary">Resumir / Summarize</option>
           <option value="ask">Preguntar / Ask</option>
         </select>
+        <select id="workshop-source" class="hidden" aria-label="El texto está en / The text is in"></select>
         <select id="workshop-target" aria-label="A qué idioma / Into which language">
           <option value="en">al inglés / into English</option>
           <option value="es">al español / into Spanish</option>
@@ -216,6 +217,13 @@
       <p class="small">Entrenados con Aprende en las muestras con permiso. Usar uno es un cambio de reglas: el grupo vota.
         <span class="en">Trained by Aprende on samples with training consent. Using one is a rule change: the group votes.</span></p>
       <div id="model-list"></div>
+    </div>
+    <div id="group-addons" class="hidden">
+      <h3>Complementos de traducción <span class="en">/ Translation add-ons</span></h3>
+      <p class="small">Entrenados con Aprende en las traducciones con permiso. Antes de proponer uno, comparen sus traducciones con las del modelo base. Usar uno es un cambio de reglas: el grupo vota.
+        <span class="en">Trained by Aprende on translations with consent. Before proposing one, compare its translations with the base model's. Using one is a rule change: the group votes.</span></p>
+      <div id="addon-list"></div>
+      <div id="addon-trial" class="hidden"></div>
     </div>
   </section>
 
