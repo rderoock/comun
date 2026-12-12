@@ -272,3 +272,21 @@ def test_the_package_carries_the_chosen_addon(mixteco, tmp_path):
     assert files[entry["file"]] == b"GGUF-" + ADDON.encode()
     plain = package.contents(proposed(charter, {"carry": "words"}), store)
     assert json.loads(plain["manifest.json"])["addons"] == [] and not any(p.startswith("complementos/") for p in plain)
+
+
+def test_two_saves_in_one_second_never_share_an_id(tmp_path, monkeypatch):
+    import datetime
+    import types
+
+    import comun.storage as st
+    frozen = datetime.datetime(2026, 12, 12, 1, 2, 3, tzinfo=datetime.timezone.utc)
+    clock = type("Clock", (datetime.datetime,), {"now": classmethod(lambda cls, tz=None: frozen)})
+    monkeypatch.setattr(st, "dt", types.SimpleNamespace(datetime=clock, timezone=datetime.timezone,
+                                                        timedelta=datetime.timedelta, date=datetime.date))
+    ids = iter(["aaaa", "aaaa", "bbbb"])
+    monkeypatch.setattr(st.secrets, "token_hex", lambda n=0: next(ids))
+    store = st.Storage(tmp_path, None)
+    first = store.save_sample("es", b"RIFF", "uno", False)
+    second = store.save_sample("es", b"RIFF", "dos", False)
+    assert first == "20261212-010203-aaaa" and second == "20261212-010203-bbbb"
+    assert store.read_sample("es", first)[1].strip() == "uno"

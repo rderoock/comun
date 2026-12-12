@@ -154,6 +154,14 @@ def date_en(d: dt.date) -> str:
 ADDON_CHOICES = ("addon", "base", "same", "neither")
 
 
+def _fresh_id(folder: Path) -> str:
+    """A time-stamped id no file in `folder` already uses, so two saves in one second never overwrite each other."""
+    while True:
+        found = dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
+        if not any(folder.glob(f"{found}.*")):
+            return found
+
+
 class Storage:
     def __init__(self, root: str | Path, vault: Vault | None = None, always_encrypt: bool = False):
         self.root = Path(root)
@@ -389,7 +397,7 @@ class Storage:
         """
         folder = self.samples_dir / language
         folder.mkdir(parents=True, exist_ok=True)
-        sample_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
+        sample_id = _fresh_id(folder)
         encrypt = encrypt or self.always_encrypt
         self._write(folder / f"{sample_id}.wav", wav, encrypt)
         self._write(folder / f"{sample_id}.txt", text.encode("utf-8"), encrypt)
@@ -522,7 +530,7 @@ class Storage:
         """Write a trained add-on and its report to addons/<language>/. Returns its id."""
         folder = self.addons_dir / language
         folder.mkdir(parents=True, exist_ok=True)
-        addon_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
+        addon_id = _fresh_id(folder)
         seal = self._seal_addons()
         self._write(folder / f"{addon_id}.gguf", gguf, seal)
         self._write(folder / f"{addon_id}.json", json.dumps(report, ensure_ascii=False, indent=1).encode("utf-8"), seal)
