@@ -79,7 +79,7 @@ jobs:
           ffmpeg -hide_banner -f avfoundation -list_devices true -i "" 2>&1 | head -20 || true
       - name: A mock meeting starts and answers
         run: |
-          python -m comun --mock --charter charters/community-meeting.md --data-dir "$RUNNER_TEMP/sala" --port 8001 > sala.log 2>&1 &
+          PYTHONUNBUFFERED=1 python -m comun --mock --charter charters/community-meeting.md --data-dir "$RUNNER_TEMP/sala" --port 8001 > sala.log 2>&1 &
           sleep 8
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8001/ || true)
           cat sala.log
