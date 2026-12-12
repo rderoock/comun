@@ -110,6 +110,12 @@ def _tokens(text: str) -> list[str]:
     return [w for w in re.findall(r"[a-z0-9ñ]+", text) if len(w) > 2 and w not in STOPWORDS]
 
 
+def _own_words(text: str) -> list[str]:
+    """Words as the group writes them: tones, saltillo (') and long-vowel colons kept, short words too."""
+    text = unicodedata.normalize("NFC", text.lower()).replace("\u2019", "'").replace("\ua78c", "'")
+    return [w.strip("':") for w in re.findall(r"[\w'\u02bc:]+", text) if w.strip("':")]
+
+
 def rank(question: str, docs: list[tuple[str, str]], k: int = 3) -> list[tuple[str, str, float]]:
     """BM25 ranking of (id, text) pairs against a question."""
     q = _tokens(question)
@@ -370,10 +376,12 @@ class Storage:
         """A copy of the charter in force, so the drive carries its own rules (Aprende reads it)."""
         (self.root / "charter.md").write_text(Path(charter.path).read_text(encoding="utf-8"), encoding="utf-8")
 
-    def save_sample(self, language: str, wav: bytes, text: str, encrypt: bool, train: bool = False) -> str:
+    def save_sample(self, language: str, wav: bytes, text: str, encrypt: bool, train: bool = False,
+                    translation: str = "", translation_language: str = "", teach: bool = False) -> str:
         """A short recording and what was said, for testing a speech model. Encrypted like minutes.
 
-        `train` records that the person also agreed to the group training its own model on it.
+        `train` records that the person also agreed to the group training its own model on it. A
+        `translation` is kept only with `teach`: the person agreed that the pair may teach the text model.
         """
         folder = self.samples_dir / language
         folder.mkdir(parents=True, exist_ok=True)
@@ -383,6 +391,9 @@ class Storage:
         self._write(folder / f"{sample_id}.txt", text.encode("utf-8"), encrypt)
         uses = ["test", "train"] if train else ["test"]
         meta = {"uses": uses, "created": _now().isoformat()}
+        if teach and translation.strip():
+            uses.append("text")
+            meta["translation"] = {"language": translation_language, "text": translation.strip()}
         self._write(folder / f"{sample_id}.json", json.dumps(meta).encode("utf-8"), encrypt)
         return sample_id
 
@@ -401,6 +412,40 @@ class Storage:
         else:
             return ["test"]
         return list(json.loads(raw).get("uses", ["test"]))
+
+    def _sample_meta(self, language: str, sample_id: str) -> dict:
+        plain = self.samples_dir / language / f"{sample_id}.json"
+        raw = self._read(plain)
+        return json.loads(raw) if raw else {}
+
+    def translation_pairs(self, translation_language: str | None = None) -> list[dict]:
+        """Samples whose person agreed that they may teach the text model: what was said, and its translation."""
+        out = []
+        for s in self.list_samples():
+            try:
+                meta = self._sample_meta(s["language"], s["id"])
+                if "text" not in meta.get("uses", []) or "translation" not in meta:
+                    continue
+                tr = meta["translation"]
+                if translation_language and tr.get("language") != translation_language:
+                    continue
+                said = self.read_sample(s["language"], s["id"])
+            except (VaultError, InvalidTag):
+                continue
+            if said:
+                out.append({"id": s["id"], "language": s["language"], "text": said[1],
+                            "translation": tr["text"], "translation_language": tr.get("language")})
+        return out
+
+    def translation_examples(self, text: str, translation_language: str, k: int = 8) -> list[tuple[str, str]]:
+        """The group's pairs that share the most words with `text`, for a translation request."""
+        pairs = self.translation_pairs(translation_language)
+        words = [set(_own_words(p["text"])) for p in pairs]
+        df = Counter(w for ws in words for w in ws)
+        asked = set(_own_words(text))
+        scored = [(sum(math.log(1 + len(pairs) / df[w]) for w in ws & asked), i) for i, ws in enumerate(words)]
+        best = sorted((x for x in scored if x[0] > 0), reverse=True)[:k]
+        return [(pairs[i]["text"], pairs[i]["translation"]) for _, i in best]
 
     def list_samples(self) -> list[dict]:
         out = []

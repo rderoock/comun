@@ -117,9 +117,9 @@ class LocalLLM:
         ) + glossary
         return await self._chat(system, transcript, max_tokens=1500)
 
-    async def workshop(self, task: str, text: str, target: str, words=()):
+    async def workshop(self, task: str, text: str, target: str, words=(), examples=()):
         """Stream the reply as it is generated."""
-        system = workshop_prompt(task, text, target, words)
+        system = workshop_prompt(task, text, target, words, examples)
         if self.no_think:
             system += " /no_think"
         body = {
@@ -255,7 +255,7 @@ class MockEngines:
         await asyncio.sleep(self.delay * 3)
         return MOCK_MINUTES
 
-    async def workshop(self, task: str, text: str, target: str, words=()):
+    async def workshop(self, task: str, text: str, target: str, words=(), examples=()):
         """Stream a canned reply."""
         reply = MOCK_WORKSHOP[task].format(lang=_lang_es(target))
         for piece in re.findall(r"\S+\s*", reply):

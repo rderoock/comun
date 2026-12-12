@@ -331,3 +331,31 @@ def test_package_refuses_tampering():
         package.unpack(package.pack({**files, "carta.md": b"other rules"}))
     with pytest.raises(package.PackageError):
         package.unpack(package.pack({**files, "extra.txt": b"x"}))
+
+
+# --- Translation pairs (teaching the text model the group's language) -------------------------
+
+def test_translation_kept_only_with_consent_and_found_by_shared_words(tmp_path):
+    storage = Storage(tmp_path / "data")
+    wav = b"RIFF0000WAVEfmt "
+    storage.save_sample("jmx_Latn", wav, "Ve'e tu'un ñuu", False, translation="La casa de la palabra del pueblo",
+                        translation_language="es", teach=True)
+    storage.save_sample("jmx_Latn", wav, "Ñuu savi", False, translation="Pueblo de la lluvia",
+                        translation_language="es", teach=False)
+    storage.save_sample("jmx_Latn", wav, "Tu'un savi", False, translation="Rain words",
+                        translation_language="en", teach=True)
+    pairs = storage.translation_pairs()
+    assert sorted(p["text"] for p in pairs) == ["Tu'un savi", "Ve'e tu'un ñuu"]
+    assert all("text" in storage.sample_uses("jmx_Latn", p["id"]) for p in pairs)
+    assert storage.translation_examples("ñuu kuu ve'e", "es") == [("Ve'e tu'un ñuu", "La casa de la palabra del pueblo")]
+    assert storage.translation_examples("nada que ver", "es") == []
+    assert storage.translation_examples("tu'un", "en") == [("Tu'un savi", "Rain words")]
+
+
+def test_translations_rule_needs_samples_and_examples_reach_the_prompt(tmp_path):
+    from comun.prompts import workshop_prompt
+    charter = _charter_with(tmp_path, samples="false", translations="true")
+    assert charter.translations is False
+    prompt = workshop_prompt("translate", "ve'e", "es", (), [("Ve'e tu'un", "Casa de la palabra")])
+    assert "Ve'e tu'un\n=> Casa de la palabra" in prompt
+    assert "translated these sentences" not in workshop_prompt("translate", "ve'e", "es")

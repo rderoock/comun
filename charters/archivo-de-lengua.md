@@ -80,6 +80,11 @@ samples: true
 # Las muestras pueden entrenar un modelo propio del grupo, si la persona lo permite.
 training: true
 
+# Samples may carry a translation into Spanish or English. With the person's consent, the pairs teach the
+# text model the group's language (as examples now, for training later): true | false
+# Las muestras pueden llevar una traducción; con permiso, los pares enseñan la lengua del grupo al modelo de texto.
+translations: true
+
 # The group's own speech models, trained by Aprende and chosen by vote: {jmx_Latn: 20261211-031500-ab12}
 # Modelos de voz propios del grupo, entrenados con Aprende y elegidos por votación.
 speech_models: {}

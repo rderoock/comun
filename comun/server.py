@@ -272,6 +272,7 @@ class Room:
             "carry": self.charter.carry,
             "samples": self.charter.samples,
             "training": self.charter.training,
+            "translations": self.charter.translations,
             "saved_count": len(self.storage.list_minutes()),
             "locked": self.locked,
             "join_code": self.join_code if trusted else "",
@@ -705,7 +706,9 @@ async def workshop(room: "Room", client_id: str, role: str, ws: WebSocket, msg: 
         async with room.workshop_turn:
             room.last_activity = time.monotonic()
             await say("start")
-            async for piece in room.llm.workshop(task, text, target, room.charter.words):
+            examples = (room.storage.translation_examples(text, target)
+                        if task == "translate" and room.charter.translations else [])
+            async for piece in room.llm.workshop(task, text, target, room.charter.words, examples):
                 await say("chunk", text=piece)
             await say("done")
             room.last_activity = time.monotonic()
@@ -839,6 +842,11 @@ def create_app(room: Room) -> FastAPI:
             sent = json.loads(await read_body(request, MAX_BODY_BYTES))
             language, text, consent = str(sent["language"]), str(sent["text"]), sent.get("consent")
             train = sent.get("train") == "yes" and room.charter.training
+            teach = sent.get("teach") == "yes" and room.charter.translations
+            translation = str(sent.get("translation", ""))[:2000]
+            translation_language = str(sent.get("translation_language", ""))
+            if translation_language not in ("es", "en"):
+                translation_language = "es"
             data = base64.b64decode(sent["audio"], validate=True)
         except (ValueError, KeyError, TypeError):
             raise HTTPException(400, "Could not read that recording. / No se pudo leer esa grabación.")
@@ -853,7 +861,9 @@ def create_app(room: Room) -> FastAPI:
         except RuntimeError:
             raise HTTPException(400, "Could not read that recording. / No se pudo leer esa grabación.")
         try:
-            sample_id = room.storage.save_sample(language, wav, text.strip(), room.charter.encrypt, train=train)
+            sample_id = room.storage.save_sample(language, wav, text.strip(), room.charter.encrypt, train=train,
+                                                 translation=translation, translation_language=translation_language,
+                                                 teach=teach)
         except VaultError:
             raise HTTPException(423, "Locked. / Bloqueado.")
         return JSONResponse({"id": sample_id})

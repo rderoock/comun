@@ -41,6 +41,7 @@ Start from `charters/alto-riesgo.md`: memory only, nothing kept, encrypted conne
 - A package for Morral leaves the room. The passphrase protects the file, but once someone opens it on their own device the group is trusting that person. Morral deletes each set of minutes on its date, but anyone can copy them first. The `carry` setting starts at `nothing`.
 - Phones warn about the laptop's certificate, and people need practice comparing its fingerprint with the room screen.
 - The group's word list is not encrypted and everyone sees it. Leave out the names of people at risk.
+- Translation pairs are what someone said and what it means. They are encrypted with the samples, go only to the model on this computer, and are deleted with the sample.
 - Language samples are voice recordings. They are encrypted with `encrypt: true`, and the high-risk charter turns them off.
 - Training a group model (Aprende) means the computer that trains sees the decrypted samples in memory for a night. Use one the group trusts, with swap off; a compromised one could copy them. The model it writes can be compared to its report in Sala, but not checked for what it learned.
 - Phone keyboards and clipboards can keep workshop text. Use the workshop on the laptop for anything sensitive.

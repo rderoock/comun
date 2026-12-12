@@ -237,6 +237,8 @@
     if (showSamples && s.languages) fillSelect($("sample-lang"), s.languages.speech_choices, $("sample-lang").value || s.languages.speech.code);
     if (showSamples && $("samples").classList.contains("hidden")) refreshSamples();
     $("train-line").classList.toggle("hidden", !s.training);
+    $("translation-lines").classList.toggle("hidden", !s.translations);
+    $("teach-line").classList.toggle("hidden", !s.translations);
     $("samples").classList.toggle("hidden", !showSamples);
     const mayAsk = s.can_ask === "anyone" || (s.can_ask === "facilitator" && role === "facilitator");
     $("ask").classList.toggle("hidden", !mayAsk || meetingRunning || s.saved_count === 0);
@@ -535,7 +537,10 @@
     const r = await fetch(api("/api/samples"), {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ language: $("sample-lang").value, text, consent: "yes", audio: btoa(binary),
-                             train: state && state.training && $("sample-train").checked ? "yes" : "no" }),
+                             train: state && state.training && $("sample-train").checked ? "yes" : "no",
+                             translation: state && state.translations ? $("sample-translation").value.trim() : "",
+                             translation_language: $("sample-tr-lang").value,
+                             teach: state && state.translations && $("sample-teach").checked ? "yes" : "no" }),
     });
     if (!r.ok) return failure(r);
     recorded = null;

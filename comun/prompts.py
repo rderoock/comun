@@ -91,11 +91,20 @@ OWN_WORDS = "Keep the text's own words for what people did, decided or accused o
 NO_MARKDOWN = " Write plain text, without Markdown (no asterisks or # signs)."
 
 
-def workshop_prompt(task: str, text: str, target: str, words=()) -> str:
+def examples_block(examples) -> str:
+    """The group's own translations of sentences like the user's, to follow closely."""
+    if not examples:
+        return ""
+    lines = "\n".join(f"{src}\n=> {tgt}" for src, tgt in examples)
+    return ("\n\nThe group translated these sentences itself. Follow their words and spelling wherever the "
+            "user's text uses the same words:\n" + lines)
+
+
+def workshop_prompt(task: str, text: str, target: str, words=(), examples=()) -> str:
     found = words_in(words, text)
     if task == "translate":
         return (f"Translate the user's text into {_lang(target)}. Keep the meaning, the tone and the paragraphs. "
-                "Reply with the translation only.") + glossary_instructions(found, target)
+                "Reply with the translation only.") + glossary_instructions(found, target) + examples_block(examples)
     keep = glossary_instructions([w for w in found if not w.translation], target)
     if task == "plain":
         return ("Rewrite the user's text in plain, simple words, in the same language as the text, for someone "

@@ -41,6 +41,7 @@ Empiecen con `charters/alto-riesgo.md`: solo memoria, nada se guarda, conexión 
 - Un paquete para Morral sale de la sala. La clave protege el archivo, pero cuando alguien lo abre en su propio dispositivo el grupo confía en esa persona. Morral borra cada acta en su fecha, pero cualquiera puede copiarla antes. El ajuste `carry` empieza en `nothing`.
 - Los teléfonos avisan sobre el certificado de la laptop, y la gente necesita práctica para comparar la huella con la pantalla de la sala.
 - La lista de palabras del grupo no está cifrada y todos la ven. No pongan nombres de personas en riesgo.
+- Los pares de traducción son lo que alguien dijo y lo que quiere decir. Se cifran con las muestras, solo van al modelo de esta computadora y se borran con la muestra.
 - Las muestras de idioma son grabaciones de voz. Se cifran con `encrypt: true`, y la carta de alto riesgo las apaga.
 - Entrenar un modelo del grupo (Aprende) significa que la computadora que entrena ve las muestras descifradas en su memoria durante una noche. Usen una de confianza, con el swap apagado; una comprometida podría copiarlas. El modelo que escribe se puede comparar con su informe en Sala, pero no revisar qué aprendió.
 - Los teclados y el portapapeles del teléfono pueden guardar el texto del taller. Para algo delicado, usen el taller en la laptop.

@@ -192,10 +192,20 @@
       <audio id="sample-preview" controls class="hidden"></audio>
       <textarea id="sample-text" rows="3" maxlength="2000" spellcheck="false" aria-label="Lo que se dijo / What was said"
                 placeholder="Lo que se dijo, escrito como lo escribe la comunidad / What was said, written the community's way"></textarea>
+      <div id="translation-lines" class="hidden">
+        <div class="row wrap">
+          <select id="sample-tr-lang" aria-label="Traducción al / Translation into">
+            <option value="es">Traducción al español</option><option value="en">Translation into English</option></select>
+        </div>
+        <textarea id="sample-translation" rows="3" maxlength="2000" aria-label="Traducción / Translation"
+                  placeholder="Lo que quiere decir, como lo traduciría la comunidad / What it means, as the community would translate it"></textarea>
+      </div>
       <label class="check"><input type="checkbox" id="sample-consent"> La persona grabada está de acuerdo.
         <span class="en">The person recorded agreed.</span></label>
       <label class="check hidden" id="train-line"><input type="checkbox" id="sample-train"> También para entrenar el modelo propio del grupo.
         <span class="en">Also to train the group's own model.</span></label>
+      <label class="check hidden" id="teach-line"><input type="checkbox" id="sample-teach"> Las palabras y su traducción también pueden enseñar la lengua al modelo de texto.
+        <span class="en">The words and their translation may also teach the language to the text model.</span></label>
       <div class="buttons"><button type="submit" id="btn-save-sample">Guardar la muestra <span class="en">/ Save the sample</span></button></div>
     </form>
     <p id="sample-count" class="small"></p>
@@ -240,6 +250,8 @@
         <select name="workshop"><option value="anyone">cualquiera / anyone</option><option value="facilitator">facilitación / facilitator</option><option value="nobody">nadie / nobody</option></select></label>
       <label>Guardar muestras de voz <span class="en">Keep voice samples</span>
         <select name="samples"><option value="true">sí / yes</option><option value="false">no</option></select></label>
+      <label>Traducciones de las muestras <span class="en">Sample translations</span>
+        <select name="translations"><option value="true">sí, con permiso / yes, with consent</option><option value="false">no</option></select></label>
       <label>Entrenar con las muestras <span class="en">Train on samples</span>
         <select name="training"><option value="true">sí, con permiso / yes, with consent</option><option value="false">no</option></select></label>
       <label>Qué se puede llevar a Morral <span class="en">What may go to Morral</span>
