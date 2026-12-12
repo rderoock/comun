@@ -62,16 +62,16 @@ jobs:
         id: pytest
         continue-on-error: true
         run: python -m pytest -q tests/
-      - name: Memory-only meetings get a RAM disk
+      - name: Memory-only meetings get a RAM disk, and a killed one is cleaned up next time
         run: |
+          python -c "from comun.memdir import memory_dir; import os; print('memory dir:', memory_dir()); os._exit(0)"
+          mount | grep ComunMem
           python - <<'PY'
           from comun.memdir import memory_dir
           d = memory_dir()
           print("memory dir:", d)
           assert d and d.startswith("/Volumes/ComunMem"), d
           PY
-          mount | grep ComunMem || echo 'detached'
-          hdiutil info | grep -i 'ram://' || echo 'no ram image'
           ! mount | grep -q ComunMem
       - name: The microphone command is valid for ffmpeg
         run: |
