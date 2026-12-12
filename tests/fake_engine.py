@@ -1,6 +1,7 @@
 """Fake whisper-server / llama-server for test_up."""
 import json
 import os
+import socketserver
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -35,5 +36,13 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({"choices": [{"message": {"content": "hello everyone"}}]})
 
 
+class Server(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer.server_bind asks DNS for this machine's name, which stalls on some Macs.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = host, port
+
+
+server = Server((host, port), Handler)
 print(f"listening on {host}:{port}", flush=True)
-ThreadingHTTPServer((host, port), Handler).serve_forever()
+server.serve_forever()
