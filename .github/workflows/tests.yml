@@ -58,6 +58,16 @@ jobs:
           python-version: "3.12"
       - run: brew install ffmpeg
       - run: pip install -r requirements.txt pytest
+      - name: DEBUG up with stand-in engines
+        continue-on-error: true
+        run: |
+          E=$RUNNER_TEMP/e; mkdir -p $E/bin $E/models
+          for n in whisper-server llama-server; do
+            printf '#!/bin/sh\nexec "%s" "%s" "$@"\n' "$(which python)" "$PWD/tests/fake_engine.py" > $E/bin/$n; chmod +x $E/bin/$n
+          done
+          echo x > $E/models/w.bin; echo x > $E/models/q.gguf
+          echo '{"whisper_server":"bin/whisper-server","whisper_model":"models/w.bin","llama_server":"bin/llama-server","llm_model":"models/q.gguf","no_think":true,"omni":false,"omni_model":"omniASR_CTC_300M"}' > $E/engines.json
+          timeout 25 python -m comun up --engines $E/engines.json --engine-output --charter charter.md --data-dir $E/data --port 8101 --key abc --mic-command "sleep 600" --whisper-url http://127.0.0.1:8102 --llm-url http://127.0.0.1:8103 || true
       - run: python -m pytest -q tests/
       - name: Memory-only meetings get a RAM disk
         run: |
