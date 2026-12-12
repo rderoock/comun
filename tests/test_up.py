@@ -84,6 +84,7 @@ def test_up_starts_models_locally_and_stops_them(up):
     assert wait_for(lambda: get(wport) is None and get(lport) is None, 10), "models still running after Común stopped"
 
 
+@pytest.mark.skipif(sys.platform != "linux", reason="only Linux can stop engines when their parent is killed")
 def test_models_stop_even_if_comun_is_killed(up):
     proc, port, wport, lport = up()
     assert wait_for(lambda: get(port) is not None)

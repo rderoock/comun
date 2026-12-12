@@ -58,7 +58,8 @@ class EngineFiles:
 
 
 def _die_with_parent():
-    """PR_SET_PDEATHSIG: the engine gets SIGTERM if this process dies."""
+    """PR_SET_PDEATHSIG: the engine gets SIGTERM if this process dies. Linux only; on macOS
+    loading a library between fork and exec can hang, so Macs do without."""
     try:
         ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)   # PR_SET_PDEATHSIG
     except Exception:
@@ -102,7 +103,7 @@ class Engine:
             raise LaunchError(f"{self.cmd[0]} not found. Run scripts/install.sh.")
         self.proc = subprocess.Popen(self.cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                      stderr=subprocess.STDOUT, text=True, errors="replace",
-                                     start_new_session=True, preexec_fn=_die_with_parent,
+                                     start_new_session=True, preexec_fn=_die_with_parent if sys.platform.startswith("linux") else None,
                                      cwd=Path(__file__).resolve().parent.parent)
         threading.Thread(target=self._read, daemon=True).start()
 
