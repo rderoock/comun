@@ -113,8 +113,7 @@ def contents(charter, storage, today: dt.date | None = None) -> dict[str, bytes]
             manifest["speech"].append({"file": path, "language": language, "model": model_id,
                                        "base": report.get("base")})
     files["manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=1).encode("utf-8")
-    files["SHA256SUMS"] = "".join(f"{hashlib.sha256(files[p]).hexdigest()}  {p}\n"
-                                  for p in sorted(files)).encode("utf-8")
+    files["SHA256SUMS"] = sums(files)
     return files
 
 
@@ -159,6 +158,24 @@ def expired(manifest: dict, today: dt.date | None = None) -> list[str]:
     """Documents whose deletion date under the charter has passed."""
     today = (today or dt.date.today()).isoformat()
     return [d["file"] for d in manifest.get("documents", []) if d.get("delete_after") and d["delete_after"] < today]
+
+
+def sums(files: dict[str, bytes]) -> bytes:
+    return "".join(f"{hashlib.sha256(files[p]).hexdigest()}  {p}\n"
+                   for p in sorted(files) if p != "SHA256SUMS").encode("utf-8")
+
+
+def prune(files: dict[str, bytes], today: dt.date | None = None) -> tuple[dict[str, bytes], list[str]]:
+    """The package without documents past their deletion date, and the ones removed."""
+    manifest = json.loads(files["manifest.json"])
+    gone = expired(manifest, today)
+    if not gone:
+        return files, []
+    manifest["documents"] = [d for d in manifest["documents"] if d["file"] not in gone]
+    kept = {p: b for p, b in files.items() if p not in gone}
+    kept["manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=1).encode("utf-8")
+    kept["SHA256SUMS"] = sums(kept)
+    return kept, gone
 
 
 def make(charter, storage, out_dir, today: dt.date | None = None) -> tuple[str, str, dict]:

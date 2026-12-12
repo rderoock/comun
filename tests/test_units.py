@@ -315,6 +315,8 @@ def test_package_round_trip_keeps_only_what_the_charter_allows(tmp_path):
     assert set(files) >= {"manifest.json", "carta.md", "SHA256SUMS", "documentos/2026-12-01-100000.md"}
     assert manifest["documents"][0]["title"] == "Asamblea 2026-12-01"
     assert package.expired(manifest, dt.date(2027, 3, 2)) == ["documentos/2026-12-01-100000.md"]
+    kept, gone = package.prune(files, dt.date(2027, 3, 2))
+    assert gone and "documentos/2026-12-01-100000.md" not in package.unpack(package.pack(kept))
     with pytest.raises(package.PackageError):
         package.decrypt(blob, "wrong-pass")
 
