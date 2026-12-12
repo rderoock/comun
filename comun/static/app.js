@@ -185,6 +185,7 @@
 
   function render(s) {
     state = s;
+    if (s.languages) setEnglishFirst(s.languages.speech.code === "en");
     $("join").classList.add("hidden");
     $("charter").classList.remove("hidden");
     $("locked").classList.toggle("hidden", !s.locked);
@@ -211,9 +212,9 @@
     if (reviewFirst && capCard.previousElementSibling !== review) capCard.before(review);
     if (!reviewFirst && capCard.nextElementSibling !== review) capCard.after(review);
     const st = STATUS[s.status] || [s.status, s.status];
-    $("status").textContent = `${st[0]} / ${st[1]}`;
+    $("status").textContent = englishFirst ? `${st[1]} / ${st[0]}` : `${st[0]} / ${st[1]}`;
     $("status").classList.toggle("live", s.status === "live");
-    $("connected").textContent = `Conectados / Connected: ${s.connected}`;
+    $("connected").textContent = `${englishFirst ? "Connected / Conectados" : "Conectados / Connected"}: ${s.connected}`;
 
     $("captions").innerHTML = "";
     s.captions.forEach((c) => addCaption(c.src, c.tgt));
@@ -598,6 +599,51 @@
     $("ask-answer").innerHTML = `<p class="small">Buscando en las actas… <span class="en">Searching the minutes…</span></p>`;
     send({ action: "ask", question: q });
   };
+
+  // English first: when the meeting is held in English (or, before joining, the phone is set to
+  // English), each "Spanish <span class=en>English</span>" pair is turned around.
+  const INLINE = new Set(["B", "STRONG", "EM", "I", "CODE", "A", "KBD"]);
+  let englishFirst = false;
+  function swapPair(span) {
+    if (span.dataset.swapped) return;
+    const before = [];
+    for (let n = span.previousSibling; n; n = n.previousSibling) {
+      if (n.nodeType === 3 || (n.nodeType === 1 && INLINE.has(n.tagName))) before.unshift(n);
+      else return;                                   // something else in front: leave it as is
+    }
+    if (!before.length || !before.some((n) => n.textContent.trim())) return;
+    const slash = /^\s*\/\s*/.test(span.textContent);
+    const first = span.firstChild;
+    if (slash && first && first.nodeType === 3) first.textContent = first.textContent.replace(/^\s*\/\s*/, "");
+    const english = [...span.childNodes];
+    before.forEach((n) => span.appendChild(n));
+    if (span.lastChild && span.lastChild.nodeType === 3) span.lastChild.textContent = span.lastChild.textContent.replace(/\s+$/, "");
+    if (slash) span.insertBefore(document.createTextNode("/ "), span.firstChild);
+    english.forEach((n) => span.parentNode.insertBefore(n, span));
+    span.parentNode.insertBefore(document.createTextNode(" "), span);
+    span.dataset.swapped = "1";
+  }
+  function swapParagraph(p) {
+    if (p.dataset.swapped) return;
+    const prev = p.previousElementSibling;
+    if (prev && prev.tagName === "P" && !prev.classList.contains("en")) p.parentNode.insertBefore(p, prev);
+    p.dataset.swapped = "1";
+  }
+  function leadWithEnglish(root) {
+    if (!englishFirst || root.nodeType !== 1) return;
+    const all = root.matches(".en") ? [root] : [];
+    all.push(...root.querySelectorAll(".en"));
+    all.forEach((el) => (el.tagName === "SPAN" ? swapPair(el) : el.tagName === "P" && swapParagraph(el)));
+  }
+  function setEnglishFirst(on) {
+    if (!on || englishFirst) return;                 // turning back needs a reload
+    englishFirst = true;
+    document.documentElement.lang = "en";
+    leadWithEnglish(document.body);
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(leadWithEnglish)))
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  setEnglishFirst((navigator.language || "").toLowerCase().startsWith("en"));
 
   setTextSize(1);
   workshopTask();
