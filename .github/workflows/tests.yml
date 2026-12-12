@@ -49,7 +49,7 @@ jobs:
 
   macos:
     # The Mac port: tests, the RAM disk for memory-only meetings, and a mock meeting.
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
@@ -84,7 +84,7 @@ jobs:
   macos-install:
     # Manual: build whisper.cpp and llama.cpp with Metal exactly as on a Mac laptop.
     if: github.event_name == 'workflow_dispatch' && inputs.mac_install
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
