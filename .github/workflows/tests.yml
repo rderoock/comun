@@ -81,7 +81,7 @@ jobs:
         run: |
           python -m comun --mock --charter charters/community-meeting.md --data-dir "$RUNNER_TEMP/sala" --port 8001 > sala.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8001/ >/dev/null && break; sleep 1; done
-          curl -sf http://127.0.0.1:8001/ | head -c 200
+          curl -sf http://127.0.0.1:8001/ -o /dev/null
           cat sala.log
           grep -E "Participants / Participantes: *http://[0-9.]+:8001" sala.log
           kill %1
