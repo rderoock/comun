@@ -86,7 +86,7 @@ if [ "$MAC" = 1 ]; then
   [ "$SYSTEM" = 1 ] && {
     xcode-select -p >/dev/null 2>&1 || die "Run 'xcode-select --install' first, then this again."
     say "Installing Mac packages with Homebrew"
-    brew install cmake ffmpeg python@3.12 libsndfile
+    brew install cmake ffmpeg gnupg python@3.12 libsndfile
   }
   PYTHON="$(brew --prefix python@3.12 2>/dev/null)/bin/python3.12"
   [ -x "$PYTHON" ] || PYTHON=python3
@@ -96,7 +96,7 @@ if [ "$MAC" = 1 ]; then
 fi
 
 if [ "$SYSTEM" = 1 ] && command -v apt-get >/dev/null; then
-  NEED=(build-essential cmake git python3-venv python3-pip pulseaudio-utils ffmpeg curl ca-certificates)
+  NEED=(build-essential cmake git python3-venv python3-pip pulseaudio-utils ffmpeg curl ca-certificates gnupg)
   [ "$OMNI" = 1 ] && NEED+=(libsndfile1)
   MISSING=()
   for pkg in "${NEED[@]}"; do dpkg -s "$pkg" >/dev/null 2>&1 || MISSING+=("$pkg"); done

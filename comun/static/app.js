@@ -242,6 +242,8 @@
     $("ask").classList.toggle("hidden", !mayAsk || meetingRunning || s.saved_count === 0);
     const mayWorkshop = s.can_workshop === "anyone" || (s.can_workshop === "facilitator" && role === "facilitator");
     $("workshop").classList.toggle("hidden", !mayWorkshop || meetingRunning || s.locked || isScreen);
+    $("package").classList.toggle("hidden", role !== "facilitator" || !s.carry || s.carry === "nothing"
+      || meetingRunning || s.locked || isScreen);
 
     if (role === "facilitator") {
       $("controls").classList.remove("hidden");
@@ -291,6 +293,21 @@
   let recorder = null;
   let recorded = null;
   const api = (path) => `${path}${path.includes("?") ? "&" : "?"}key=${encodeURIComponent(key)}`;
+
+  $("btn-package").onclick = async () => {
+    const out = $("package-result");
+    $("btn-package").disabled = true;
+    out.textContent = "Cifrando… / Encrypting…";
+    const r = await fetch(api("/api/package"), { method: "POST" });
+    $("btn-package").disabled = false;
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { out.textContent = d.detail || `Error ${r.status}`; return; }
+    const what = [d.words ? "palabras / words" : "", d.documents ? `${d.documents} actas / minutes` : "",
+      d.speech ? `${d.speech} modelos de voz / speech models` : ""].filter(Boolean).join(", ") || "solo la carta / only the charter";
+    out.innerHTML = `<p>Clave <span class="en">/ Passphrase</span>: <b class="passphrase">${esc(d.passphrase)}</b></p>
+      <p class="small">${esc(what)}. ${Math.ceil(d.size / 1e6)} MB.</p>
+      <div class="buttons"><a class="button" href="${api(`/package/${encodeURIComponent(d.name)}`)}" download>Descargar <span class="en">/ Download</span> ${esc(d.name)}</a></div>`;
+  };
 
   async function refreshSamples() {
     const r = await fetch(api("/api/samples"));

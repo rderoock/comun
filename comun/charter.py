@@ -80,11 +80,14 @@ def _models(value) -> tuple[tuple[str, str], ...]:
 DECISIONS = ("consensus", "majority", "facilitator")
 AMEND_RULES = ("consensus", "majority")
 WHO = ("anyone", "facilitator", "nobody")
+# What members may carry to their own devices in the group's package (for Morral)
+CARRY = {"nothing": set(), "words": {"words"}, "minutes": {"words", "minutes"},
+         "speech": {"words", "speech"}, "all": {"words", "minutes", "speech"}}
 
 # Settings the group may change by vote from the meeting page. Languages and encryption
 # need a restart of the models or a passphrase, so they are changed by editing the file.
 AMENDABLE = ("keep_audio", "keep_transcript", "keep_minutes", "retention_days",
-             "decision", "export", "ask_records", "amendments", "words", "workshop", "samples", "training", "speech_models")
+             "decision", "export", "ask_records", "amendments", "words", "workshop", "samples", "training", "speech_models", "carry")
 
 MAX_WORDS = 500
 SHOWN_WORDS = 15     # how many of the group's words the rules list names before "and N more"
@@ -152,11 +155,15 @@ class Charter:
     training: bool = False            # samples may also train the group's own model, if each person agrees
     speech_models: tuple[tuple[str, str], ...] = ()   # (language, model id): the group's own models, chosen by vote
     names: tuple[tuple[str, str], ...] = ()   # (language, name): what the group calls its languages
+    carry: str = "nothing"            # what members may carry to their own devices: see CARRY
 
     def language_name(self, code: str) -> dict:
         """The group's own name for a language if it gave one, otherwise the standard one."""
         own = dict(self.names).get(code)
         return {"es": own, "en": own} if own else language_name(code)
+
+    def carried(self) -> set[str]:
+        return set(CARRY[self.carry])
 
     def speech_model(self, language: str) -> str | None:
         return dict(self.speech_models).get(language)
@@ -176,7 +183,7 @@ class Charter:
             "https", "join_code", "facilitator_from_phone", "destroy_key", "memory_only", "auto_lock_minutes")} | {
             "words": [w.line() for w in self.words], "workshop": self.workshop,
             "languages": list(self.languages), "samples": self.samples, "training": self.training,
-            "speech_models": dict(self.speech_models), "names": dict(self.names)}
+            "speech_models": dict(self.speech_models), "names": dict(self.names), "carry": self.carry}
 
     def rules(self) -> list[dict]:
         """One statement per rule, in Spanish and English."""
@@ -267,6 +274,21 @@ class Charter:
                        "The workshop for translating and writing is off."),
         }[self.workshop]
         out.append({"key": "workshop", "es": workshop[0], "en": workshop[1]})
+        carry = self.carried()
+        if not carry:
+            out.append({"key": "carry", "es": "Nada de estas reuniones se lleva a dispositivos personales.",
+                        "en": "Nothing from these meetings goes to personal devices."})
+        else:
+            es = {"words": "las palabras del grupo", "minutes": "las actas aprobadas, hasta su fecha de borrado",
+                  "speech": "los modelos de voz del grupo"}
+            en = {"words": "the group's words", "minutes": "the approved minutes, until they are due for deletion",
+                  "speech": "the group's speech models"}
+            order = [k for k in ("words", "minutes", "speech") if k in carry]
+            out.append({"key": "carry",
+                        "es": "La persona facilitadora puede hacer un paquete cifrado para Morral con "
+                              + ", ".join(es[k] for k in order) + ".",
+                        "en": "The facilitator can make an encrypted package for Morral with "
+                              + ", ".join(en[k] for k in order) + "."})
         out.append({"key": "samples",
                     "es": "Se pueden guardar muestras cortas de voz, con permiso de cada persona, para probar el modelo."
                     if self.samples else "No se guardan muestras de voz.",
@@ -386,7 +408,11 @@ def from_settings(settings: dict, body: str = "", path: str = "", version: str =
         training=bool(settings.get("training", False)) and bool(settings.get("samples", False)),
         speech_models=_models(settings.get("speech_models")),
         names=_names(settings.get("names")),
+        carry=_choice(settings.get("carry"), tuple(CARRY), "carry", "nothing"),
     )
+    if "minutes" in charter.carried() and charter.export == "nobody":
+        raise CharterError("'carry' includes the minutes, but 'export: nobody' says no one can take them off "
+                           "this computer. Change one of the two.")
     stray = [code for code, _ in charter.speech_models if code not in charter.meeting_languages()]
     if stray:
         raise CharterError(f"speech_models names {', '.join(stray)}, which is not one of the charter's languages.")
@@ -443,6 +469,7 @@ def proposed(current: Charter, changes: dict) -> Charter:
         "training": _bool(values["training"]),
         "speech_models": values["speech_models"],
         "names": values["names"],
+        "carry": values["carry"],
     }
     return from_settings(as_settings, current.text, current.path, current.version)
 
@@ -563,6 +590,11 @@ training: {training}
 # Modelos de voz propios del grupo, entrenados con Aprende y elegidos por votación.
 speech_models: {speech_models}
 
+# What members may carry to their own devices, in an encrypted package for Morral:
+# nothing | words | minutes (words and approved minutes) | speech (words and speech models) | all
+# Qué se puede llevar a dispositivos personales, en un paquete cifrado para Morral.
+carry: {carry}
+
 # The group's own words, spelled this way in captions. 'asamblea = assembly' sets a translation.
 # Not encrypted; everyone sees it. / Palabras propias del grupo. No está cifrada; todos la ven.
 words:{words}
@@ -586,7 +618,7 @@ def render(charter: Charter) -> str:
         join_code=str(s["join_code"]).lower(), facilitator_from_phone=str(s["facilitator_from_phone"]).lower(),
         destroy_key=str(s["destroy_key"]).lower(), auto_lock_minutes=_fmt(s["auto_lock_minutes"]),
         words=_words_block(s["words"]), workshop=s["workshop"], samples=str(s["samples"]).lower(),
-        training=str(s["training"]).lower(),
+        training=str(s["training"]).lower(), carry=s["carry"],
         speech_models="{" + ", ".join(f"{k}: {v}" for k, v in sorted(s["speech_models"].items())) + "}",
         names=yaml.safe_dump(s["names"], allow_unicode=True, default_flow_style=True, width=1000).strip()
         if s["names"] else "{}",

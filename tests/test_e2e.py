@@ -211,3 +211,21 @@ def test_facilitator_picks_the_meeting_language_from_the_charter(server):
 
     swapped, captions, speech = asyncio.run(run())
     assert swapped == "es" and captions is None and speech == "es"   # "fr" refused; phones can't choose
+
+
+@pytest.mark.skipif(not shutil.which("gpg"), reason="needs gpg")
+@pytest.mark.parametrize("server", [[("carry: nothing", "carry: words")]], indirect=True)
+def test_package_only_from_this_computer_with_the_key(server):
+    from comun import package
+    base = f"http://127.0.0.1:{server['port']}"
+    assert httpx.post(f"{base}/api/package").status_code == 403
+    made = httpx.post(f"{base}/api/package?key={KEY}", timeout=60).json()
+    blob = httpx.get(f"{base}/package/{made['name']}?key={KEY}").content
+    files = package.unpack(package.decrypt(blob, made["passphrase"]))
+    assert "carta.md" in files and httpx.get(f"{base}/package/{made['name']}").status_code == 403
+
+
+def test_no_package_when_the_charter_carries_nothing(server):
+    base = f"http://127.0.0.1:{server['port']}"
+    r = httpx.post(f"{base}/api/package?key={KEY}", timeout=60)
+    assert r.status_code == 400 and "carried" in r.json()["detail"]

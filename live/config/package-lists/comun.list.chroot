@@ -47,3 +47,4 @@ libsndfile1
 # Sala's Python lives in /opt; this is for the build hook only
 python3
 python3-venv
+gnupg

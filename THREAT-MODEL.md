@@ -34,10 +34,11 @@ Start from `charters/alto-riesgo.md`: memory only, nothing kept, encrypted conne
 ## Known gaps
 
 - No independent audit yet.
-- The laptop runs ordinary Linux. A bootable USB modeled on Tails is planned.
+- The laptop runs ordinary Linux, or the Sala stick, which is Debian without Tails' hardening.
 - Python and the models may leave text in memory until it is reused.
 - Deleted files on flash storage can be recovered. Encryption is what protects saved files.
-- Releases are not signed yet. The installer does check the models against pinned SHA-256 fingerprints.
+- No signed release has been published yet; `scripts/sign-release.sh` is ready for the first one. The installer checks the models against pinned SHA-256 fingerprints.
+- A package for Morral leaves the room. The passphrase protects the file, but once someone opens it on their own device the group is trusting that person. Morral deletes each set of minutes on its date, but anyone can copy them first. The `carry` setting starts at `nothing`.
 - Phones warn about the laptop's certificate, and people need practice comparing its fingerprint with the room screen.
 - The group's word list is not encrypted and everyone sees it. Leave out the names of people at risk.
 - Language samples are voice recordings. They are encrypted with `encrypt: true`, and the high-risk charter turns them off.

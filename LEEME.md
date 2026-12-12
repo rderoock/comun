@@ -64,6 +64,7 @@ Con `--omnilingual`, Sala subtitula cualquiera de las más de 1,600 lenguas que 
 - La facilitación elige el idioma de cada reunión entre los que lista la carta, y puede grabar muestras cortas, con permiso, para medir qué tan bien escucha el modelo una lengua.
 - Con la regla `training` de la carta y el permiso de cada persona, las muestras pueden entrenar un modelo propio del grupo con Aprende Común, en otra computadora, durante la noche. El grupo vota si lo usa.
 - Mixteco, triqui, zapoteco y otras lenguas de Oaxaca con los modelos Omnilingual de Meta. Cada comunidad mide primero qué tan bien funcionan con sus propias grabaciones (`python -m comun.langtest`).
+- Un paquete para Morral: si la regla `carry` de la carta lo permite, la facilitación hace un archivo cifrado con las palabras del grupo, las actas aprobadas o los modelos de voz, para que cada quien lo abra en Morral en su propio Tails. Morral borra cada acta en la fecha que fijó la carta. El grupo vota `carry` como cualquier otra regla.
 
 ## Seguridad
 

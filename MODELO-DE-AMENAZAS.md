@@ -34,10 +34,11 @@ Empiecen con `charters/alto-riesgo.md`: solo memoria, nada se guarda, conexión 
 ## Lo que falta
 
 - Todavía no hay auditoría independiente.
-- La laptop usa un Linux común. Está planeada una USB de arranque al estilo de Tails.
+- La laptop usa un Linux común, o la memoria de Sala, que es Debian sin el blindaje de Tails.
 - Python y los modelos pueden dejar texto en la memoria hasta que se reutiliza.
 - Los archivos borrados en memorias flash se pueden recuperar. Lo que protege lo guardado es el cifrado.
-- Las versiones todavía no están firmadas. El instalador sí revisa los modelos contra huellas SHA-256 fijas.
+- Todavía no se ha publicado una versión firmada; `scripts/sign-release.sh` está listo para la primera. El instalador revisa los modelos contra huellas SHA-256 fijas.
+- Un paquete para Morral sale de la sala. La clave protege el archivo, pero cuando alguien lo abre en su propio dispositivo el grupo confía en esa persona. Morral borra cada acta en su fecha, pero cualquiera puede copiarla antes. El ajuste `carry` empieza en `nothing`.
 - Los teléfonos avisan sobre el certificado de la laptop, y la gente necesita práctica para comparar la huella con la pantalla de la sala.
 - La lista de palabras del grupo no está cifrada y todos la ven. No pongan nombres de personas en riesgo.
 - Las muestras de idioma son grabaciones de voz. Se cifran con `encrypt: true`, y la carta de alto riesgo las apaga.

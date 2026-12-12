@@ -62,6 +62,11 @@ security:
 # Cómo cambia el grupo estas reglas desde la página: consenso | mayoría
 amendments: consensus
 
+# What members may carry to their own devices, in an encrypted package for Morral:
+# nothing | words | minutes (words and approved minutes) | speech (words and speech models) | all
+# Qué se puede llevar a dispositivos personales, en un paquete cifrado para Morral.
+carry: nothing
+
 # The group's own words, spelled this way in captions. 'asamblea = assembly' sets a translation.
 # Not encrypted; everyone sees it. / Palabras propias del grupo. No está cifrada; todos la ven.
 words: []

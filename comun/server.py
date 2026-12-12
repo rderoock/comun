@@ -17,7 +17,7 @@ import httpx
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 
-from . import audio, langtest
+from . import audio, langtest, package
 from .charter import (AMENDABLE, LANGUAGE_NAMES, WELL_SUPPORTED, Charter, CharterError, differences,
                       proposed, write_amended)
 from .engines import WORKSHOP_MAX_CHARS, WORKSHOP_TASKS
@@ -269,6 +269,7 @@ class Room:
             "charter_notice": self.charter_notice,
             "can_ask": self.charter.ask_records,
             "can_workshop": self.charter.workshop,
+            "carry": self.charter.carry,
             "samples": self.charter.samples,
             "training": self.charter.training,
             "saved_count": len(self.storage.list_minutes()),
@@ -794,6 +795,34 @@ def create_app(room: Room) -> FastAPI:
         if not (key and secrets.compare_digest(key, room.key)
                 and (room.charter.facilitator_from_phone or is_local(address))):
             raise HTTPException(403, "Facilitator only. / Solo la facilitación.")
+
+    def require_this_computer(request: Request, key: str) -> None:
+        require_facilitator(request, key)
+        if not is_local(request.client.host if request.client else ""):
+            raise HTTPException(403, "Only from this computer. / Solo desde esta computadora.")
+
+    @app.post("/api/package")
+    async def make_package(request: Request, key: str = Query(default="")):
+        """An encrypted package for Morral with what the charter lets members carry. Shown once."""
+        require_this_computer(request, key)
+        try:
+            path, secret, manifest = await asyncio.to_thread(
+                package.make, room.charter, room.storage, room.storage.root / "paquetes")
+        except package.PackageError as exc:
+            raise HTTPException(400, str(exc))
+        except VaultError:
+            raise HTTPException(423, "Unlock the minutes first. / Primero abra las actas con la clave.")
+        return JSONResponse({"name": Path(path).name, "passphrase": secret,
+                             "words": bool(manifest["words"]), "documents": len(manifest["documents"]),
+                             "speech": len(manifest["speech"]), "size": Path(path).stat().st_size})
+
+    @app.get("/package/{name}")
+    async def get_package(request: Request, name: str, key: str = Query(default="")):
+        require_this_computer(request, key)
+        path = room.storage.root / "paquetes" / name
+        if "/" in name or not name.endswith(package.SUFFIX) or not path.is_file():
+            raise HTTPException(404, "Not found. / No existe.")
+        return FileResponse(path, media_type="application/octet-stream", filename=name)
 
     @app.get("/api/samples")
     async def samples(request: Request, key: str = Query(default="")):

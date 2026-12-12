@@ -64,6 +64,7 @@ With `--omnilingual`, Sala captions any of the 1,600+ languages Meta's Omnilingu
 - The facilitator picks each meeting's language from those the charter lists, and can record short samples, with consent, to measure how well the speech model hears a language.
 - With the charter's `training` rule and each person's consent, samples can train the group's own model with Aprende Común, on another computer, overnight. The group votes on whether to use it.
 - Mixtec, Triqui, Zapotec and other Oaxacan languages through Meta's Omnilingual models. Communities check accuracy on their own recordings with `python -m comun.langtest` first.
+- A package for Morral: if the charter's `carry` rule allows it, the facilitator makes one encrypted file with the group's words, approved minutes or speech models, for members to open in Morral on their own Tails. Morral deletes each set of minutes on the date the charter set. The group votes on `carry` like any other rule.
 
 ## Security
 

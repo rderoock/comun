@@ -138,8 +138,10 @@ body[data-size="5"] { --cap-scale: 2.1; }
 
 /* Buttons */
 .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
-button {
+button, a.button {
   font: inherit;
+  display: inline-block;
+  text-decoration: none;
   font-weight: 700;
   min-height: 48px;
   padding: 10px 16px;
@@ -396,3 +398,5 @@ body.screen .textsize { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.passphrase { font-size: 1.5rem; letter-spacing: 0.04em; word-break: break-all; }

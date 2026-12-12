@@ -1,6 +1,7 @@
 """Charter and storage rules, tested without a server."""
 import datetime as dt
 import shutil
+import re
 from pathlib import Path
 
 import pytest
@@ -267,3 +268,64 @@ def test_memory_dir_prefers_dev_shm_on_linux():
     import sys
     if sys.platform.startswith("linux") and __import__("os").path.isdir("/dev/shm"):
         assert memory_dir() == "/dev/shm"
+
+
+# --- The group's package for Morral ---------------------------------------------------------
+
+def _charter_with(tmp_path, **changes):
+    from comun.charter import load_charter
+    text = (ROOT / "charter.md").read_text(encoding="utf-8")
+    for key, value in changes.items():
+        text = re.sub(rf"(?m)^{key}: .*$", f"{key}: {value}", text, count=1)
+    path = tmp_path / "charter.md"
+    path.write_text(text, encoding="utf-8")
+    return load_charter(path)
+
+
+def test_carry_defaults_to_nothing_and_says_so():
+    from comun.charter import load_charter
+    charter = load_charter(ROOT / "charter.md")
+    assert charter.carry == "nothing" and charter.carried() == set()
+    assert any(r["key"] == "carry" and "Nothing" in r["en"] for r in charter.rules())
+
+
+def test_carrying_minutes_needs_export(tmp_path):
+    from comun.charter import CharterError
+    with pytest.raises(CharterError, match="export"):
+        _charter_with(tmp_path, carry="minutes", export="nobody")
+
+
+@pytest.mark.skipif(not shutil.which("gpg"), reason="needs gpg")
+def test_package_round_trip_keeps_only_what_the_charter_allows(tmp_path):
+    import datetime as dt
+    from comun import package
+    from comun.storage import Storage
+    charter = _charter_with(tmp_path, carry="minutes", export="facilitator")
+    storage = Storage(tmp_path / "data")
+    today = dt.date(2026, 12, 12)
+    (storage.minutes_dir).mkdir(parents=True, exist_ok=True)
+    for sid, after in (("2026-12-01-100000", "2027-03-01"), ("2026-08-01-100000", "2026-11-01")):
+        (storage.minutes_dir / f"{sid}.md").write_text(
+            f"---\ncreated: {sid[:10]}\ndelete_after: {after}\n---\n# Asamblea {sid[:10]}\nAcuerdos.\n", encoding="utf-8")
+    path, secret, manifest = package.make(charter, storage, tmp_path / "out", today)
+    blob = Path(path).read_bytes()
+    assert b"Acuerdos" not in blob and len(secret.split("-")) == 6
+    files = package.unpack(package.decrypt(blob, secret))
+    assert [d["file"] for d in manifest["documents"]] == ["documentos/2026-12-01-100000.md"]
+    assert set(files) >= {"manifest.json", "carta.md", "SHA256SUMS", "documentos/2026-12-01-100000.md"}
+    assert manifest["documents"][0]["title"] == "Asamblea 2026-12-01"
+    assert package.expired(manifest, dt.date(2027, 3, 2)) == ["documentos/2026-12-01-100000.md"]
+    with pytest.raises(package.PackageError):
+        package.decrypt(blob, "wrong-pass")
+
+
+def test_package_refuses_tampering():
+    from comun import package
+    files = {"manifest.json": b'{"format": "comun-paquete/1"}', "carta.md": b"rules"}
+    import hashlib
+    files["SHA256SUMS"] = "".join(f"{hashlib.sha256(files[p]).hexdigest()}  {p}\n" for p in sorted(files)).encode()
+    assert package.unpack(package.pack(files))["carta.md"] == b"rules"
+    with pytest.raises(package.PackageError):
+        package.unpack(package.pack({**files, "carta.md": b"other rules"}))
+    with pytest.raises(package.PackageError):
+        package.unpack(package.pack({**files, "extra.txt": b"x"}))

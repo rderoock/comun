@@ -209,6 +209,14 @@
     </div>
   </section>
 
+  <section id="package" class="panel hidden">
+    <h2>Paquete para Morral <span class="en">/ Package for Morral</span></h2>
+    <p class="small">Un archivo cifrado con lo que la carta permite llevar a dispositivos personales. La clave se muestra una sola vez: dígala en voz alta y no la guarde junto al archivo.
+      <span class="en">An encrypted file with what the charter lets members carry to their own devices. The passphrase is shown once: read it aloud and don't keep it with the file.</span></p>
+    <div class="buttons"><button id="btn-package">Hacer el paquete <span class="en">/ Make the package</span></button></div>
+    <div id="package-result"></div>
+  </section>
+
   <details id="rules-editor" class="panel hidden">
     <summary><h2>Proponer un cambio de reglas <span class="en">/ Propose a rule change</span></h2></summary>
     <form id="rules-form" class="grid">
@@ -234,6 +242,8 @@
         <select name="samples"><option value="true">sí / yes</option><option value="false">no</option></select></label>
       <label>Entrenar con las muestras <span class="en">Train on samples</span>
         <select name="training"><option value="true">sí, con permiso / yes, with consent</option><option value="false">no</option></select></label>
+      <label>Qué se puede llevar a Morral <span class="en">What may go to Morral</span>
+        <select name="carry"><option value="nothing">nada / nothing</option><option value="words">palabras / words</option><option value="minutes">palabras y actas / words and minutes</option><option value="speech">palabras y voz / words and speech</option><option value="all">todo / all</option></select></label>
       <label class="wide">Palabras del grupo <span class="en">The group's words</span>
         <textarea name="words" rows="5" spellcheck="false" placeholder="tequio&#10;asamblea = assembly"></textarea>
         <span class="small">Una por línea. Para fijar la traducción: palabra = translation. No está cifrada y todos la ven.
