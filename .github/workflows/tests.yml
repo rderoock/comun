@@ -23,6 +23,10 @@ on:
         description: "Test how each text model handles political meetings (scripts/politics.py)"
         type: boolean
         default: false
+      mac_install:
+        description: "On a Mac runner, build the engines with Metal (scripts/install.sh --no-models)"
+        type: boolean
+        default: true
       text_models:
         description: "Text models for the political test (names from scripts/models.txt)"
         default: '["qwen3-4b", "qwen3-4b-abliterated", "ministral-3-3b", "olmo-3-7b"]'
@@ -42,6 +46,55 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q tests/
+
+  macos:
+    # The Mac port: tests, the RAM disk for memory-only meetings, and a mock meeting.
+    runs-on: macos-14
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: brew install ffmpeg
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests/
+      - name: Memory-only meetings get a RAM disk
+        run: |
+          python - <<'PY'
+          from comun.memdir import memory_dir
+          d = memory_dir()
+          print("memory dir:", d)
+          assert d and d.startswith("/Volumes/ComunMem"), d
+          PY
+          ! mount | grep -q ComunMem
+      - name: The microphone command is valid for ffmpeg
+        run: |
+          python -c "from comun.audio import default_mic_command as d; print(' '.join(d()))"
+          ffmpeg -hide_banner -f avfoundation -list_devices true -i "" 2>&1 | head -20 || true
+      - name: A mock meeting starts and answers
+        run: |
+          python -m comun --mock --charter charters/community-meeting.md --data-dir "$RUNNER_TEMP/sala" --port 8001 > sala.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8001/ >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8001/ | head -c 200
+          cat sala.log
+          grep -E "Participants / Participantes: *http://[0-9.]+:8001" sala.log
+          kill %1
+
+  macos-install:
+    # Manual: build whisper.cpp and llama.cpp with Metal exactly as on a Mac laptop.
+    if: github.event_name == 'workflow_dispatch' && inputs.mac_install
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - run: scripts/install.sh --no-models
+      - name: The engines run
+        run: |
+          E=$HOME/comun-engines
+          "$E/bin/llama-server" --version 2>&1 | head -5
+          "$E/bin/whisper-server" --help 2>&1 | head -3
+          .venv/bin/python -c "import comun; print('comun imports')"
 
   real-models:
     # Manual: install as on a laptop, caption a Spanish recording, draft minutes.

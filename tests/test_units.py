@@ -235,3 +235,35 @@ def test_no_translation_is_offered_from_a_language_the_text_model_does_not_know(
         assert (room.speech_language, room.caption_language) == ("en", "es")
         assert room.language_state()["caption_choices"]
     asyncio.run(run())
+
+
+def test_parse_ifconfig_skips_loopback_and_link_local():
+    from comun.__main__ import parse_ifconfig
+    text = """lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384
+\tinet 127.0.0.1 netmask 0xff000000
+en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
+\tinet6 fe80::1c%en0 prefixlen 64 scopeid 0x6
+\tinet 192.168.8.23 netmask 0xffffff00 broadcast 192.168.8.255
+en1: flags=8863<UP> mtu 1500
+\tinet 169.254.3.4 netmask 0xffff0000
+"""
+    assert parse_ifconfig(text) == ["192.168.8.23"]
+
+
+def test_mac_records_with_ffmpeg_avfoundation(monkeypatch):
+    from comun import audio
+    monkeypatch.setattr(audio.sys, "platform", "darwin")
+    monkeypatch.setattr(audio.shutil, "which", lambda name: "/usr/bin/ffmpeg" if name == "ffmpeg" else None)
+    monkeypatch.delenv("COMUN_MIC", raising=False)
+    cmd = audio.default_mic_command()
+    assert cmd[0] == "ffmpeg" and "avfoundation" in cmd and ":default" in cmd
+    assert cmd[-1] == "-"
+    monkeypatch.setenv("COMUN_MIC", ":1")
+    assert ":1" in audio.default_mic_command()
+
+
+def test_memory_dir_prefers_dev_shm_on_linux():
+    from comun.memdir import memory_dir
+    import sys
+    if sys.platform.startswith("linux") and __import__("os").path.isdir("/dev/shm"):
+        assert memory_dir() == "/dev/shm"

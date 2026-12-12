@@ -6,7 +6,9 @@ import array
 import asyncio
 import io
 import math
+import os
 import shutil
+import sys
 import wave
 
 RATE = 16000
@@ -33,7 +35,14 @@ def loudness(pcm: bytes) -> float:
 
 
 def default_mic_command() -> list[str]:
-    """Pick a recorder that exists on this machine (PipeWire or PulseAudio)."""
+    """Pick a recorder that exists on this machine (PipeWire or PulseAudio; ffmpeg on a Mac)."""
+    if sys.platform == "darwin":
+        if not shutil.which("ffmpeg"):
+            raise RuntimeError("ffmpeg is needed to record on a Mac. Run scripts/install.sh, or: brew install ffmpeg")
+        # COMUN_MIC picks another input; list them with: ffmpeg -f avfoundation -list_devices true -i ""
+        device = os.environ.get("COMUN_MIC", ":default")
+        return ["ffmpeg", "-loglevel", "error", "-f", "avfoundation", "-i", device,
+                "-ac", "1", "-ar", "16000", "-f", "s16le", "-"]
     if shutil.which("parec"):
         return ["parec", "--format=s16le", "--rate=16000", "--channels=1", "--raw"]
     if shutil.which("pw-record"):

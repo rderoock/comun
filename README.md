@@ -26,7 +26,7 @@ Once, with internet:
 scripts/install.sh            # --omnilingual adds Mixtec, O'odham and 1,600+ other languages
 ```
 
-On Fedora it builds inside a distrobox container; on Ubuntu 24.04 it installs directly.
+On Fedora it builds inside a distrobox container; on Ubuntu 24.04 it installs directly; on a Mac it uses Homebrew and Metal (see [MAC.md](MAC.md), still a prototype).
 
 The default text model is Qwen3 4B, made by Alibaba, which avoids topics sensitive to the Chinese government. `--text-model=ministral-3-3b` (Mistral), `olmo-3-7b` (Ai2, with its training data published) or `qwen3-4b-abliterated` (Qwen with its refusals removed) install another. `scripts/politics.py` tests whether a model keeps what was said in meetings about land defense, police violence, migration and more.
 

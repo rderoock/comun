@@ -10,6 +10,9 @@
 #   scripts/install.sh --container      use distrobox even on Ubuntu/Debian
 #   COMUN_PORTABLE=1 scripts/install.sh  engines that run on any x86-64 CPU with AVX2, not just this one
 #
+# On a Mac (macOS 14 or later, Apple silicon recommended) it uses Homebrew and builds the engines
+# with Metal. Omnilingual needs Apple silicon. See MAC.md.
+#
 # On Fedora (any edition) it creates a distrobox container "comun" (Ubuntu 24.04) and
 # re-runs itself inside. Engines and models go to $COMUN_HOME (default ~/comun-engines).
 
@@ -23,7 +26,9 @@ LLAMA_TAG="b13133"
 LLAMA_COMMIT="6a7b0a01df6f28d5784e9dfcc6c2cadac60a0839"
 # PyPI has only Omnilingual 0.1.0, without the more accurate v2 models.
 OMNI_SOURCE="https://github.com/facebookresearch/omnilingual-asr/archive/81f51e224ce9e74b02cc2a3eaf21b2d91d743455.tar.gz"
-JOBS="$(nproc 2>/dev/null || echo 4)"
+JOBS="$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
+MAC=0
+[ "$(uname -s)" = Darwin ] && MAC=1
 
 OMNI=0
 SPEECH="whisper-small"
@@ -50,10 +55,12 @@ done
 say() { printf '\n== %s\n' "$*"; }
 die() { printf '\n!! %s\n' "$*" >&2; exit 1; }
 
+sha256() { if command -v sha256sum >/dev/null; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
+
 in_container() { [ -f /run/.containerenv ] || [ -f /.dockerenv ] || [ -n "${CONTAINER_ID:-}" ]; }
 
 # Non-apt hosts (Fedora etc.): build in a distrobox container.
-if ! in_container && { [ "$CONTAINER" = 1 ] || [ -f /run/ostree-booted ] || ! command -v apt-get >/dev/null; }; then
+if [ "$MAC" = 0 ] && ! in_container && { [ "$CONTAINER" = 1 ] || [ -f /run/ostree-booted ] || ! command -v apt-get >/dev/null; }; then
   if ! command -v distrobox >/dev/null; then
     if command -v dnf >/dev/null && [ ! -f /run/ostree-booted ]; then
       say "Installing distrobox"
@@ -73,6 +80,21 @@ fi
 SUDO=""
 [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 
+PYTHON=python3
+if [ "$MAC" = 1 ]; then
+  command -v brew >/dev/null || die "Homebrew is missing. Install it from https://brew.sh, then run this again."
+  [ "$SYSTEM" = 1 ] && {
+    xcode-select -p >/dev/null 2>&1 || die "Run 'xcode-select --install' first, then this again."
+    say "Installing Mac packages with Homebrew"
+    brew install cmake ffmpeg python@3.12 libsndfile
+  }
+  PYTHON="$(brew --prefix python@3.12 2>/dev/null)/bin/python3.12"
+  [ -x "$PYTHON" ] || PYTHON=python3
+  if [ "$OMNI" = 1 ] && [ "$(uname -m)" != arm64 ]; then
+    die "Omnilingual speech models need a Mac with Apple silicon (M1 or later). Run without --omnilingual."
+  fi
+fi
+
 if [ "$SYSTEM" = 1 ] && command -v apt-get >/dev/null; then
   NEED=(build-essential cmake git python3-venv python3-pip pulseaudio-utils ffmpeg curl ca-certificates)
   [ "$OMNI" = 1 ] && NEED+=(libsndfile1)
@@ -85,7 +107,7 @@ if [ "$SYSTEM" = 1 ] && command -v apt-get >/dev/null; then
   fi
 fi
 
-for tool in git cmake c++ curl python3 sha256sum; do
+for tool in git cmake c++ curl python3; do
   command -v "$tool" >/dev/null || die "$tool is missing. Install it, or run without --skip-system."
 done
 
@@ -105,9 +127,11 @@ build() {
   # Tags can be moved; the commit cannot.
   [ "$(git -C "$src" rev-parse HEAD)" = "$commit" ] || die "$name $tag is not the expected commit $commit."
   # By default ggml compiles for this CPU only; a stick has to run on whatever laptop it meets.
-  local portable=()
-  [ "${COMUN_PORTABLE:-0}" = 1 ] && portable=(-DGGML_NATIVE=OFF)
-  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF "${portable[@]}" "$@" >/dev/null
+  local extra=()
+  [ "${COMUN_PORTABLE:-0}" = 1 ] && [ "$MAC" = 0 ] && extra+=(-DGGML_NATIVE=OFF)
+  # On a Mac the GPU code (Metal) goes inside the program, so it runs from any folder.
+  [ "$MAC" = 1 ] && extra+=(-DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON)
+  cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF ${extra[@]+"${extra[@]}"} "$@" >/dev/null
   cmake --build "$src/build" --target "$target" -j "$JOBS"
   install -m 755 "$src/build/bin/$target" "$COMUN_HOME/bin/$target"
   echo "$tag" > "$src/.comun-tag"
@@ -131,7 +155,7 @@ fetch() {
     mv "$dest.part" "$dest"
   fi
   local got
-  got="$(sha256sum "$dest" | cut -d' ' -f1)"
+  got="$(sha256 "$dest")"
   if [ "$sum" != "-" ] && [ "$got" != "$sum" ]; then
     rm -f "$dest"
     die "$file does not match its pinned fingerprint. It was deleted; run the installer again. If it fails twice, do not use this copy."
@@ -147,7 +171,7 @@ fi
 
 say "Setting up Sala Común"
 cd "$HERE"
-[ -x .venv/bin/python ] || python3 -m venv .venv
+[ -x .venv/bin/python ] || "$PYTHON" -m venv .venv
 PY="$HERE/.venv/bin/python"
 "$PY" -m pip install --quiet --upgrade pip
 "$PY" -m pip install --quiet -r requirements.txt
@@ -158,9 +182,15 @@ if [ "$OMNI" = 1 ]; then
   "$PY" -c 'import sys; sys.exit(0 if (3, 10) <= sys.version_info[:2] <= (3, 12) else 1)' ||
     die "Omnilingual needs Python 3.10 to 3.12 (Ubuntu 24.04 has 3.12). This Python is $("$PY" -V)."
   say "Installing Omnilingual ASR (CPU PyTorch 2.8.0, about 1 GB)"
-  "$PY" -m pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-  # PyPI's fairseq2n is built against CUDA torch; use Meta's CPU build.
-  "$PY" -m pip install --quiet "fairseq2n==0.6.*" --no-deps --index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu
+  if [ "$MAC" = 1 ]; then
+    # PyPI's torch and fairseq2n wheels for Apple silicon are CPU/Metal builds already.
+    "$PY" -m pip install --quiet torch==2.8.0 torchaudio==2.8.0
+    "$PY" -m pip install --quiet "fairseq2n==0.6.*" --no-deps
+  else
+    "$PY" -m pip install --quiet torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+    # PyPI's fairseq2n is built against CUDA torch; use Meta's CPU build.
+    "$PY" -m pip install --quiet "fairseq2n==0.6.*" --no-deps --index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu
+  fi
   # fairseq2 needs numpy<2; pyarrow>=21 needs numpy>=2.
   "$PY" -m pip install --quiet "omnilingual-asr @ $OMNI_SOURCE" "pyarrow>=20,<21"
   if [ "$MODELS" = 1 ]; then

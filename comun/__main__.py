@@ -16,6 +16,7 @@ import logging
 import os
 import secrets
 import shutil
+import re
 import signal
 import socket
 import subprocess
@@ -30,17 +31,27 @@ from . import audio
 from .charter import CharterError, load_charter
 from .engines import LocalLLM, MockEngines, WhisperServer
 from .launcher import DEFAULT_HOME, EngineFiles, Engines, LaunchError, plan
+from .memdir import memory_dir
 from .server import Room, create_app
 from .storage import Storage, Vault, VaultError
 from .tls import ensure_certificate, fingerprint
+
+
+def parse_ifconfig(text: str) -> list[str]:
+    """IPv4 addresses from macOS `ifconfig`, without loopback and link-local ones."""
+    return [a for a in re.findall(r"\binet (\d+\.\d+\.\d+\.\d+)", text) if not a.startswith(("127.", "169.254."))]
 
 
 def local_addresses() -> list[str]:
     """Addresses phones on the same Wi-Fi can use to reach this computer."""
     found = []
     try:
-        out = subprocess.run(["hostname", "-I"], capture_output=True, text=True, timeout=3).stdout
-        found = [a for a in out.split() if "." in a and not a.startswith("127.")]
+        if sys.platform == "darwin":
+            out = subprocess.run(["ifconfig"], capture_output=True, text=True, timeout=3).stdout
+            found = parse_ifconfig(out)
+        else:
+            out = subprocess.run(["hostname", "-I"], capture_output=True, text=True, timeout=3).stdout
+            found = [a for a in out.split() if "." in a and not a.startswith("127.")]
     except Exception:
         pass
     if not found:
@@ -188,11 +199,16 @@ def doctor(args) -> int:
     except OSError:
         pass
     try:
-        out = subprocess.run(["lsblk", "-o", "TYPE"], capture_output=True, text=True, timeout=5).stdout
-        crypt = "crypt" in out.split()
+        if sys.platform == "darwin":
+            out = subprocess.run(["fdesetup", "status"], capture_output=True, text=True, timeout=5).stdout
+            crypt = "FileVault is On" in out
+            hint = "turn on FileVault in System Settings > Privacy & Security, or keep data on an encrypted drive"
+        else:
+            out = subprocess.run(["lsblk", "-o", "TYPE"], capture_output=True, text=True, timeout=5).stdout
+            crypt = "crypt" in out.split()
+            hint = "turn on full-disk encryption (LUKS) when installing the system, or keep data on an encrypted stick"
         line(True if crypt else None, "Disco cifrado detectado" if crypt else "No se detectó disco cifrado",
-             "Encrypted disk found" if crypt else "No encrypted disk found",
-             "turn on full-disk encryption (LUKS) when installing the system, or keep data on an encrypted stick")
+             "Encrypted disk found" if crypt else "No encrypted disk found", hint)
     except (OSError, subprocess.SubprocessError):
         pass
 
@@ -221,8 +237,12 @@ def doctor(args) -> int:
             line(True, f"Puerto {args.port} libre", f"Port {args.port} free")
         except OSError:
             line(False, f"Puerto {args.port} ocupado", f"Port {args.port} in use", "another copy may be running")
-    line(None, "Abrir el puerto en el cortafuegos (en el host)", "Open the port in the firewall (on the host)",
-         f"sudo firewall-cmd --zone=nm-shared --add-port={args.port}/tcp && sudo firewall-cmd --add-port={args.port}/tcp")
+    if sys.platform == "darwin":
+        line(None, "Si el Mac pregunta por conexiones entrantes, elige Permitir", "If the Mac asks about incoming connections, choose Allow",
+             "System Settings > Network > Firewall; Python must be allowed or phones cannot connect")
+    else:
+        line(None, "Abrir el puerto en el cortafuegos (en el host)", "Open the port in the firewall (on the host)",
+             f"sudo firewall-cmd --zone=nm-shared --add-port={args.port}/tcp && sudo firewall-cmd --add-port={args.port}/tcp")
     print()
     return 0 if ok_all else 1
 
@@ -257,7 +277,7 @@ def main(argv=None):
 def serve(args, charter):
     if charter.memory_only:
         # Memory-only: data in /dev/shm, encrypted with an ephemeral key, removed on shutdown.
-        base = "/dev/shm" if Path("/dev/shm").is_dir() else None
+        base = memory_dir()
         data_dir = Path(tempfile.mkdtemp(prefix="comun-", dir=base))
         atexit.register(shutil.rmtree, data_dir, True)
         vault = Vault.ephemeral()
