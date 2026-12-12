@@ -111,7 +111,9 @@ def test_only_addons_for_this_text_model_are_loaded_into_ram(mixteco, tmp_path, 
 
 
 def test_llama_server_starts_with_each_addon_switched_off(mixteco, tmp_path):
-    files = EngineFiles(Path("/bin/true"), Path("/etc/hostname"), Path("/bin/true"), Path("/etc/hostname"), False,
+    model = tmp_path / "model.gguf"
+    model.write_bytes(b"GGUF")
+    files = EngineFiles(Path("/bin/true"), model, Path("/bin/true"), model, False,
                         True, "x", llm_base=BASE)
     cmd = next(e.cmd for e in plan(mixteco, files, "http://127.0.0.1:1", "http://127.0.0.1:2", False,
                                    "http://127.0.0.1:3", [addons.Addon("jmx_Latn", ADDON, Path("/ram/a.gguf")),
@@ -189,7 +191,7 @@ def compare_one(room, verdict="a"):
     return got
 
 
-def test_speakers_compare_without_knowing_which_is_which_and_the_vote_waits_for_them(room):
+def test_speakers_compare_without_knowing_which_is_which_and_the_vote_waits_for_them(room, monkeypatch):
     assert call(room, "GET", "/api/addons").status_code == 200
     assert httpx.get(f"{room['base']}/api/addons?key=wrong", trust_env=False).status_code == 403
     listing = call(room, "GET", "/api/addons").json()
@@ -203,6 +205,10 @@ def test_speakers_compare_without_knowing_which_is_which_and_the_vote_waits_for_
         return out
 
     assert "al menos 5 frases" in asyncio.run(propose())["es"]
+    import itertools
+    import secrets
+    flips = itertools.cycle([0, 1])
+    monkeypatch.setattr(secrets, "randbelow", lambda n: next(flips))     # a fair coin, made certain
     sides = set()
     for _ in range(5):
         got = compare_one(room, "a")
