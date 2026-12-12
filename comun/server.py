@@ -246,6 +246,7 @@ class Room:
         self.failures: dict[str, list[float]] = {}            # address -> times of wrong codes
         self.locked = False                                   # after "forget now", a restart is needed
         self.fingerprint = ""                                 # https certificate fingerprint, if any
+        self.demo = False                                     # a made-up meeting, shown with a banner
         self.last_activity = time.monotonic()
 
     # -- messaging ----------------------------------------------------------------
@@ -255,6 +256,7 @@ class Room:
         trusted = role in ("facilitator", "screen")
         return {
             "type": "state",
+            "demo": self.demo,
             "status": s.status,
             "session_id": s.id,
             "captions": [{"src": a, "tgt": b} for a, b in s.captions[-50:]],

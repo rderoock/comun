@@ -13,10 +13,12 @@ Sala Común is the first tool of Común, community-held AI on devices people alr
 ```
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python -m comun --mock
+python -m comun --demo
 ```
 
-Test mode uses stand-in models. Open the two links it prints, one as facilitator and one as a participant.
+Demo mode plays a made-up parents' meeting with stand-in models, saves nothing (its folder is deleted when it stops), and puts a banner on every screen saying so. Use it to show people how it works. Open the two links it prints, one as facilitator and one as a participant. Each part of the page has a small "?" circle: tap it (or press Enter on it) for a short note in plain words; tap again or press Escape to close it. `--mock` is the same without the banner, for tests.
+
+The pages are checked with axe-core in a real browser on every change (`tests/test_accessibility.py`). That finds missing labels, low contrast and keyboard traps. It does not replace watching people use it.
 
 ## Install
 

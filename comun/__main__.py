@@ -80,6 +80,8 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--chunk-seconds", type=float, default=6.0, help="length of each stretch sent to whisper")
     p.add_argument("--silence", type=float, default=0.01, help="skip stretches quieter than this (0 to 1)")
     p.add_argument("--mock", action="store_true", help="fake captions, no models or microphone needed")
+    p.add_argument("--demo", action="store_true",
+                   help="a made-up meeting to show people how it works: no models, nothing saved, a banner says so")
     p.add_argument("--key", help="facilitator key (default: a new random key each start)")
     p.add_argument("--engines", default=str(DEFAULT_HOME / "engines.json"),
                    help="for up: the engines.json written by scripts/install.sh")
@@ -260,6 +262,11 @@ def main(argv=None):
     except (OSError, CharterError) as exc:
         sys.exit(f"Could not read the charter: {exc}")
 
+    if args.demo:
+        args.mock = True
+        if charter.encrypt or charter.memory_only:
+            sys.exit("--demo needs a charter without encryption, such as the example charter.md. / "
+                     "--demo necesita una carta sin cifrado, como la carta de ejemplo charter.md.")
     if args.command == "up" and not args.mock:
         try:
             files = EngineFiles.load(Path(args.engines))
@@ -278,6 +285,11 @@ def main(argv=None):
 
 
 def open_storage(args, charter) -> Storage:
+    if getattr(args, "demo", False):
+        # A demo never touches the real data folder: everything lives in a folder that is removed at exit.
+        demo_dir = Path(tempfile.mkdtemp(prefix="comun-demo-"))
+        atexit.register(shutil.rmtree, demo_dir, True)
+        return Storage(demo_dir, None)
     if charter.memory_only:
         # Memory-only: data in /dev/shm, encrypted with an ephemeral key, removed on shutdown.
         base = memory_dir()
@@ -311,6 +323,7 @@ def serve(args, charter, storage, found=()):
 
     key = args.key or secrets.token_urlsafe(12)
     room = Room(charter, storage, engines, source, chunk, args.silence, key)
+    room.demo = bool(getattr(args, "demo", False))
     app = create_app(room)
     if charter.memory_only:
         # Remove the tmpfs folder on shutdown.
@@ -325,7 +338,7 @@ def serve(args, charter, storage, found=()):
         room.fingerprint = fingerprint(cert_file)
         scheme = "https"
 
-    print("\n  Sala Común")
+    print("\n  Sala Común" + ("   [DEMO / DEMOSTRACIÓN: reunión inventada, no se guarda nada]" if getattr(args, "demo", False) else ""))
     print(f"  Charter / Carta: {charter.path}  ({charter.group}, version {charter.version})")
     if charter.memory_only:
         print("  Memory only: nothing is written to disk. / Solo en memoria: nada se escribe en el disco.")

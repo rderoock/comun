@@ -19,6 +19,16 @@
     <span id="status" class="status"></span>
   </header>
 
+  <main>
+
+  <aside id="demo-banner" class="demo hidden" role="note">
+    <p class="demo-title">Demostración: esta es una reunión inventada. Nada de lo que se ve es real y nada se guarda.
+      <span class="en">Demo: this is a made-up meeting. Nothing you see is real and nothing is kept.</span></p>
+    <p class="small">Para probar: abran la pantalla de facilitación, pulsen «Empezar», esperen unos subtítulos, pulsen «Terminar y escribir el acta» y voten.
+      Los círculos con «?» explican cada parte.
+      <span class="en">To try it: open the facilitator screen, press "Start", wait for some captions, press "End and draft minutes", and vote. The circles with "?" explain each part.</span></p>
+  </aside>
+
   <section id="locked" class="panel hidden">
     <p class="no">Bloqueado. Nada de la reunión queda en la memoria. Para volver a usarlo, reinicien el programa en la computadora.</p>
     <p class="en">Locked. Nothing from the meeting remains in memory. To use it again, restart the program on the computer.</p>
@@ -101,12 +111,12 @@
     <div class="section-head">
       <h2>Subtítulos <span class="en">/ Captions</span></h2>
       <div class="textsize" role="group" aria-label="Tamaño de letra / Text size">
-        <button id="btn-smaller" class="quiet icon" aria-label="Letra más chica / Smaller text">A−</button>
-        <button id="btn-larger" class="quiet icon" aria-label="Letra más grande / Larger text">A+</button>
+        <button id="btn-smaller" class="quiet icon" aria-label="A− Letra más chica / Smaller text">A−</button>
+        <button id="btn-larger" class="quiet icon" aria-label="A+ Letra más grande / Larger text">A+</button>
       </div>
     </div>
     <p id="lang-now" class="small"></p>
-    <div id="captions" aria-live="polite"></div>
+    <div id="captions" aria-live="polite" tabindex="0" role="log" aria-label="Subtítulos / Captions"></div>
     <p id="waiting" class="small">Esperando a que empiece la reunión. <span class="en">Waiting for the meeting to start.</span></p>
   </section>
 
@@ -273,8 +283,11 @@
     <button id="btn-propose">Proponer al grupo <span class="en">/ Propose to the group</span></button>
   </details>
 
+  </main>
+
   <div id="notice" class="notice hidden" role="status"></div>
 
   <script src="/static/app.js"></script>
+  <script src="/static/help.js"></script>
 </body>
 </html>

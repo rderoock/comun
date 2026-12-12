@@ -13,10 +13,12 @@ Sala Común es la primera herramienta de Común: inteligencia artificial en mano
 ```
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python -m comun --mock
+python -m comun --demo
 ```
 
-El modo de prueba usa modelos simulados. Abran los dos enlaces que imprime: uno para facilitar y otro como participante.
+El modo de demostración reproduce una reunión de padres inventada con modelos simulados, no guarda nada (su carpeta se borra al terminar) y pone un letrero en cada pantalla que lo dice. Sirve para mostrar cómo funciona. Abran los dos enlaces que imprime: uno para facilitar y otro como participante. Cada parte de la página tiene un círculo con «?»: tóquenlo (o pulsen Enter) para ver una nota corta en palabras sencillas; vuelvan a tocarlo o pulsen Escape para cerrarla. `--mock` es lo mismo sin el letrero, para las pruebas.
+
+Las páginas se revisan con axe-core en un navegador real en cada cambio (`tests/test_accessibility.py`). Eso encuentra etiquetas que faltan, poco contraste y trampas de teclado. No reemplaza ver a la gente usarlas.
 
 ## Instalarlo
 

@@ -189,6 +189,7 @@
     $("join").classList.add("hidden");
     $("charter").classList.remove("hidden");
     $("locked").classList.toggle("hidden", !s.locked);
+    $("demo-banner").classList.toggle("hidden", !s.demo);
     if (isScreen) {
       $("screen-code").classList.toggle("hidden", !s.join_code);
       $("screen-code-value").textContent = groupCode(s.join_code);
