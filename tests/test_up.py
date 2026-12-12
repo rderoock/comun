@@ -48,7 +48,7 @@ def up(tmp_path):
         port, wport, lport = free_port(), free_port(), free_port()
         proc = subprocess.Popen(
             [sys.executable, "-m", "comun", "up", "--engines", str(engines), "--charter", str(ROOT / charter),
-             "--data-dir", str(tmp_path / "data"), "--port", str(port), "--key", KEY, "--mic-command", "sleep 600",
+             "--data-dir", str(tmp_path / "data"), "--port", str(port), "--key", KEY, "--engine-output", "--mic-command", "sleep 600",
              "--whisper-url", f"http://127.0.0.1:{wport}", "--llm-url", f"http://127.0.0.1:{lport}"],
             cwd=ROOT, env=dict(os.environ, PYTHONUNBUFFERED="1", **(env or {})), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         procs.append(proc)
