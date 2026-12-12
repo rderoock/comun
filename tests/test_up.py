@@ -50,7 +50,7 @@ def up(tmp_path):
             [sys.executable, "-m", "comun", "up", "--engines", str(engines), "--charter", str(ROOT / charter),
              "--data-dir", str(tmp_path / "data"), "--port", str(port), "--key", KEY, "--mic-command", "sleep 600",
              "--whisper-url", f"http://127.0.0.1:{wport}", "--llm-url", f"http://127.0.0.1:{lport}"],
-            cwd=ROOT, env=dict(os.environ, **(env or {})), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            cwd=ROOT, env=dict(os.environ, PYTHONUNBUFFERED="1", **(env or {})), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         procs.append(proc)
         return proc, port, wport, lport
 

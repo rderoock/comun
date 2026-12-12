@@ -58,7 +58,10 @@ jobs:
           python-version: "3.12"
       - run: brew install ffmpeg
       - run: pip install -r requirements.txt pytest
-      - run: python -m pytest -q tests/
+      - name: Tests
+        id: pytest
+        continue-on-error: true
+        run: python -m pytest -q tests/
       - name: Memory-only meetings get a RAM disk
         run: |
           python - <<'PY'
@@ -80,6 +83,9 @@ jobs:
           cat sala.log
           grep -E "Participants / Participantes: *http://[0-9.]+:8001" sala.log
           kill %1
+      - name: Tests passed
+        if: steps.pytest.outcome == 'failure'
+        run: exit 1
 
   macos-install:
     # Manual: build whisper.cpp and llama.cpp with Metal exactly as on a Mac laptop.
