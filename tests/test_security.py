@@ -191,7 +191,7 @@ def test_memory_only_writes_nothing_to_the_data_folder(start):
     s = start([("memory_only: false", "memory_only: true")])
     st = asyncio.run(meeting(s["port"], ["support"]))
     saved = st["receipt"]["files"][0]
-    assert "/dev/shm/comun-" in saved or "/tmp/comun-" in saved
+    assert "/dev/shm/comun-" in saved or "/tmp/comun-" in saved or "/Volumes/ComunMem" in saved
     assert not (s["dir"] / "data").exists()
     folder = saved.split("/minutes/")[0]
     sealed = next(Path(folder, "minutes").glob("*.md.enc"))

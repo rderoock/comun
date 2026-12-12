@@ -72,7 +72,9 @@ def wait_for(check, seconds=30):
 
 def test_up_starts_models_locally_and_stops_them(up):
     proc, port, wport, lport = up()
-    assert wait_for(lambda: get(port) is not None), proc.stdout.read() if proc.poll() is not None else ""
+    if not wait_for(lambda: get(port) is not None):
+        proc.kill()
+        pytest.fail("Común did not answer:\n" + proc.communicate()[0])
     whisper, llama = get(wport).json(), get(lport).json()
     for argv in (whisper["argv"], llama["argv"]):
         assert argv[argv.index("--host") + 1] == "127.0.0.1"
