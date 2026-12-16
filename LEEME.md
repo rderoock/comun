@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+¿Es la primera vez? Empiecen con el [inicio rápido](EMPIEZA-AQUI.md) de una página. Incluye una forma de probar Sala sin comandos.
+
 Sala Común lleva una reunión en una laptop que es del grupo. Los teléfonos de la sala se conectan al Wi-Fi de la laptop y ven subtítulos en vivo, en español con inglés debajo. Al final, la laptop escribe un borrador del acta en los dos idiomas y el grupo lo vota. Los modelos de voz y de lenguaje corren en la laptop, sin internet.
 
 Las reglas del grupo están en `charter.md`: qué se guarda, por cuánto tiempo, cómo se aprueba el acta y quién puede sacar una copia. El programa las hace cumplir, muestra un recibo después de cada reunión y deja que el grupo cambie sus reglas votando.

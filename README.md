@@ -2,6 +2,8 @@
 
 [Español](LEEME.md)
 
+New to this? Start with the one-page [quick start](START-HERE.md). It has a way to try Sala with no commands.
+
 Sala Común runs a meeting on a laptop the group owns. Phones in the room join the laptop's Wi-Fi and see live captions, Spanish with English underneath. At the end, the laptop drafts minutes in both languages and the group votes on them. The speech and language models run on the laptop, with no internet.
 
 The group's rules live in `charter.md`: what is kept, for how long, how minutes are approved, and who can take a copy. The program enforces them, shows a receipt after every meeting, and lets the group change its rules by vote.
