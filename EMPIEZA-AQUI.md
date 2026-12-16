@@ -19,9 +19,11 @@ Reproduce una reunión de padres inventada. No guarda nada y un letrero en cada 
 
 **En una Mac:** descarguen esta carpeta (en GitHub: botón verde Code, Download ZIP, y abran el zip). Hagan doble clic en `Demo.command`. La primera vez, macOS puede decir que no puede abrir el archivo: den clic derecho al archivo, elijan Abrir y otra vez Abrir. La primera vez necesita internet por un minuto. Después, el navegador abre la demostración solo. Cierren la ventana de Terminal para detenerla.
 
-**En otro equipo:** abran una terminal en la carpeta y escriban estas tres líneas.
+**En Linux u otro equipo:** abran una terminal y escriban estas cinco líneas. Las dos primeras descargan la carpeta y entran en ella. Cada comando posterior debe correrse dentro de esa carpeta.
 
 ```
+git clone https://github.com/rderoock/comun
+cd comun
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m comun --demo

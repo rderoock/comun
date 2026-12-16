@@ -13,6 +13,8 @@ Sala Común is the first tool of Común, community-held AI on devices people alr
 ## Try it
 
 ```
+git clone https://github.com/rderoock/comun
+cd comun
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m comun --demo

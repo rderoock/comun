@@ -19,9 +19,11 @@ It plays a made-up parents' meeting. It saves nothing and a banner on every scre
 
 **On a Mac:** download this folder (on GitHub: green Code button, Download ZIP, then open the zip). Double-click `Demo.command`. The first time macOS may say it cannot open the file: right-click the file, choose Open, then Open again. The first run needs internet for a minute. After that, your browser opens the demo by itself. Close the Terminal window to stop it.
 
-**Anywhere else:** open a terminal in the folder and type these three lines.
+**On Linux or anywhere else:** open a terminal and type these five lines. The first two download the folder and go into it. Every later command must be run from inside that folder.
 
 ```
+git clone https://github.com/rderoock/comun
+cd comun
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m comun --demo

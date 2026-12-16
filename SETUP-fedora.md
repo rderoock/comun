@@ -4,7 +4,15 @@ For Fedora Workstation or an atomic edition (Bazzite, Silverblue, Aurora). 16 GB
 
 ## Install, once, with internet
 
-On the host, in this folder:
+First get the folder, into your home folder, and go into it:
+
+```
+cd ~
+git clone https://github.com/rderoock/comun
+cd comun
+```
+
+Then, on the host, from inside that folder:
 
 ```
 scripts/install.sh            # --omnilingual adds Mixtec, O'odham and 1,600+ other languages
