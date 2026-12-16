@@ -15,7 +15,7 @@ Sala Común es la primera herramienta de Común: inteligencia artificial en mano
 ```
 git clone https://github.com/rderoock/comun
 cd comun
-python3 -m venv .venv && . .venv/bin/activate
+python3 -m venv .venv-demo && . .venv-demo/bin/activate
 pip install -r requirements.txt
 python -m comun --demo
 ```

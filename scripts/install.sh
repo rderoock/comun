@@ -171,7 +171,11 @@ fi
 
 say "Setting up Sala Común"
 cd "$HERE"
-[ -x .venv/bin/python ] || "$PYTHON" -m venv .venv
+# A .venv made by another Python (for example on the host, before the container) has no pip here: start over.
+if ! { [ -x .venv/bin/python ] && .venv/bin/python -m pip --version >/dev/null 2>&1; }; then
+  rm -rf .venv
+  "$PYTHON" -m venv .venv
+fi
 PY="$HERE/.venv/bin/python"
 "$PY" -m pip install --quiet --upgrade pip
 "$PY" -m pip install --quiet -r requirements.txt

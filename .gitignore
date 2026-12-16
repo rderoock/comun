@@ -1,6 +1,7 @@
 # Meeting data and local settings never go in the repository.
 data/
 .venv/
+.venv-demo/
 __pycache__/
 *.pyc
 .pytest_cache/

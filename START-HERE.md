@@ -24,7 +24,7 @@ It plays a made-up parents' meeting. It saves nothing and a banner on every scre
 ```
 git clone https://github.com/rderoock/comun
 cd comun
-python3 -m venv .venv && . .venv/bin/activate
+python3 -m venv .venv-demo && . .venv-demo/bin/activate
 pip install -r requirements.txt
 python -m comun --demo
 ```
