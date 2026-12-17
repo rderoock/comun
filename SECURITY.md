@@ -6,7 +6,7 @@ Report security problems privately through GitHub: the Security tab, then "Repor
 
 ## Checking a release
 
-Releases are signed with an SSH key. The public key is in `allowed_signers` at the top of this repository, and its fingerprint is on the project site. In the folder you downloaded:
+No release has been published yet; for now the code is only on GitHub. Releases will be signed with an SSH key, with the public key in an `allowed_signers` file in this repository and its fingerprint on the project site. To check one, in the folder you downloaded:
 
 ```
 scripts/verify-release.sh path/to/release/
@@ -16,4 +16,4 @@ It checks `SHA256SUMS.sig` against that key, then every file against `SHA256SUMS
 
 ## Comprobar una versión
 
-Las versiones se firman con una llave SSH. La llave pública está en `allowed_signers`, arriba en este repositorio, y su huella está en el sitio del proyecto. Corra `scripts/verify-release.sh carpeta/` sobre lo que bajó: revisa la firma y luego cada archivo.
+Todavía no se ha publicado ninguna versión; por ahora el código está solo en GitHub. Las versiones se firmarán con una llave SSH, con la llave pública en un archivo `allowed_signers` en este repositorio y su huella en el sitio del proyecto. Para comprobar una, corran `scripts/verify-release.sh carpeta/` sobre lo que bajaron: revisa la firma y luego cada archivo.
