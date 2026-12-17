@@ -6,7 +6,7 @@ Sala Común lleva la reunión de un grupo en una laptop que es del grupo, sin in
 
 El grupo escribe sus reglas en una carta: qué se guarda, por cuánto tiempo, cómo se aprueba el acta y quién puede sacar una copia. Sala cumple esas reglas, muestra después de cada reunión un recibo de lo que se guardó, y deja que el grupo cambie las reglas votando.
 
-**Prototipo temprano.** Solo se ha probado en la laptop y el teléfono de quien lo desarrolla, y ningún grupo lo ha usado todavía en una reunión real. Vean [qué se ha probado](#qué-se-ha-probado).
+**Prototipo temprano.** Solo se ha probado en el equipo de quien lo desarrolla (varias laptops, computadoras de escritorio y teléfonos), y ningún grupo lo ha usado todavía en una reunión real. Vean [qué se ha probado](#qué-se-ha-probado).
 
 ## Por dónde empezar
 
@@ -43,7 +43,7 @@ La carta puede pedir un código para entrar, cifrar la conexión y los archivos 
 
 ## Qué se ha probado
 
-Probado en la laptop de quien lo desarrolla (Bazzite Linux) y un teléfono Android:
+Probado en el equipo de quien lo desarrolla, sobre todo una laptop con Bazzite Linux y un teléfono Android:
 - La demostración, en la laptop y en el teléfono.
 - Dos reuniones de prueba con los modelos reales, con teléfonos conectados por el Wi-Fi de la casa. Los subtítulos llegaron unos 5 segundos tarde con el modelo de voz pequeño y unos 10 con el grande. Los dos se equivocan con ruido de fondo o con alguien lejos del micrófono.
 - El taller, las etiquetas de quién habla y el cambio de modelo de voz.

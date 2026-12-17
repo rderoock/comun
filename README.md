@@ -6,7 +6,7 @@ Sala Común runs a group's meeting on a laptop the group owns, with no internet.
 
 The group writes its rules in a charter: what is kept, for how long, how minutes are approved and who can take a copy. Sala follows those rules, shows a receipt after each meeting of what was kept, and lets the group change the rules by vote.
 
-**Early prototype.** It has been tried only on the developer's own laptop and phone, and no group has used it in a real meeting yet. See [what has been tested](#what-has-been-tested).
+**Early prototype.** It has been tried only on the developer's own hardware (several laptops, desktops and phones), and no group has used it in a real meeting yet. See [what has been tested](#what-has-been-tested).
 
 ## Start here
 
@@ -43,7 +43,7 @@ The charter can require a join code, encrypt the connection and saved files, kee
 
 ## What has been tested
 
-Tried on the developer's laptop (Bazzite Linux) and one Android phone:
+Tried on the developer's hardware, mostly a Bazzite Linux laptop and an Android phone:
 - The demo, on the laptop and on the phone.
 - Two test meetings with the real models, phones joining over home Wi-Fi. Captions arrived about 5 seconds late with the smaller speech model and about 10 with the larger one. Both make mistakes with background noise or a speaker far from the microphone.
 - The workshop, speaker labels, and switching speech models.
