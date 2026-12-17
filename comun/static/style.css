@@ -288,6 +288,12 @@ input[type=file]::file-selector-button {
 /* Facilitator controls */
 #lang-pick { margin: 6px 0 14px; }
 #speaker-pick { margin: 6px 0 14px; }
+#models-pick { margin: 6px 0 14px; }
+.model { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--dim); }
+.model .about { flex: 1 1 16rem; }
+.model .about b { display: block; }
+.model progress { width: 100%; max-width: 20rem; }
+.model .state { font-size: 0.875rem; }
 #speaker-buttons { margin: 8px 0; align-items: center; }
 #speaker-buttons .speaker-item { display: inline-flex; gap: 2px; }
 #speaker-buttons button[aria-pressed="true"] { outline: 3px solid var(--cal); outline-offset: 2px; font-weight: 700; }

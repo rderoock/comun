@@ -181,6 +181,16 @@ def plan(charter, files: EngineFiles, whisper_url: str, llm_url: str, show_outpu
     return engines
 
 
+def swap_model(engine: Engine, path: Path, timeout: float = 180):
+    """Stop a whisper-server and start it again on another model file. Blocking."""
+    engine.stop()
+    engine.cmd[engine.cmd.index("-m") + 1] = str(path)
+    engine.proc, engine.reused = None, False
+    engine.tail.clear()
+    engine.start()
+    engine.wait(time.monotonic() + timeout)
+
+
 class Engines:
     """Start engines, wait for health checks, stop on exit."""
 

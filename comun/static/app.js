@@ -200,6 +200,36 @@
     }
   }
 
+  // Speech models: download one while there is internet, switch between the ones on this computer.
+  const MODEL_NAMES = { "whisper-small": ["Estándar", "Standard"], "whisper-turbo": ["Más exacto", "More accurate"] };
+  function renderModels(sm) {
+    const running = state && ["live", "drafting"].includes(state.status);
+    $("models-pick").classList.toggle("hidden", role !== "facilitator" || !sm || running);
+    if (!sm) return;
+    const busy = !!sm.working;
+    $("models-list").innerHTML = sm.models.map((m) => {
+      const [es, en] = MODEL_NAMES[m.name] || [m.name, m.name];
+      const mine = busy && sm.working.name === m.name;
+      let action;
+      if (m.active) action = `<span class="state">En uso <span class="en">/ In use</span></span>`;
+      else if (mine && sm.working.what === "download")
+        action = `<progress max="100" value="${sm.working.percent || 0}" aria-label="Descarga / Download"></progress>` +
+          `<span class="state">${sm.working.percent || 0} %</span> <button type="button" class="quiet small-btn" data-model-cancel>Cancelar <span class="en">/ Cancel</span></button>`;
+      else if (mine) action = `<span class="state">Cambiando de modelo; puede tardar un minuto… <span class="en">Switching; this can take a minute…</span></span>`;
+      else if (m.installed) action = `<button type="button" class="small-btn" data-model-use="${esc(m.name)}" ${busy ? "disabled" : ""}>Usar <span class="en">/ Use</span></button>`;
+      else action = `<button type="button" class="small-btn" data-model-get="${esc(m.name)}" ${busy || !sm.can_download ? "disabled" : ""}>Descargar, unos ${m.size_mb} MB <span class="en">/ Download, about ${m.size_mb} MB</span></button>`;
+      return `<div class="model"><div class="about"><b>${esc(es)} <span class="en">/ ${esc(en)}</span></b>` +
+        `${esc(m.es)} <span class="en">${esc(m.en)}</span></div><div>${action}</div></div>`;
+    }).join("");
+    const bits = [];
+    if (sm.message) bits.push(`${esc(sm.message.es)} <span class="en">${esc(sm.message.en)}</span>`);
+    if (!sm.can_download) bits.push(`${esc(sm.why_not.es)} <span class="en">${esc(sm.why_not.en)}</span>`);
+    else if (sm.models.some((m) => !m.installed))
+      bits.push(`Para descargar, la computadora necesita internet; después puede volver a quedar sin conexión. Nada de la reunión se envía. <span class="en">To download, the computer needs internet; afterwards it can go offline again. Nothing from the meeting is sent.</span>`);
+    if (!sm.remembered) bits.push(`El cambio vale hasta que se apague el programa. <span class="en">The change lasts until the program stops.</span>`);
+    $("models-note").innerHTML = bits.join(" ");
+  }
+
   function renderLanguages(L, meetingRunning) {
     if (!L) return;
     const none = { code: "none", es: "sin traducción", en: "none" };
@@ -264,6 +294,7 @@
 
     const meetingRunning = ["live", "drafting", "reviewing"].includes(s.status);
     renderLanguages(s.languages, meetingRunning);
+    renderModels(s.speech_models);
     const showSamples = role === "facilitator" && !meetingRunning && s.samples && !s.locked;
     if (showSamples && s.languages) fillSelect($("sample-lang"), s.languages.speech_choices, $("sample-lang").value || s.languages.speech.code);
     if (showSamples && $("samples").classList.contains("hidden")) refreshSamples();
@@ -589,6 +620,7 @@
           notice("El enlace de facilitación no es válido.", "The facilitator link is not valid.");
         }
       } else if (m.type === "state") render(m);
+      else if (m.type === "speech_models") renderModels(m.speech_models);
       else if (m.type === "caption") addCaption(m.src, m.tgt, m.who);
       else if (m.type === "tally") $("tally").innerHTML = tallyHTML(m.tally);
       else if (m.type === "amend_tally") $("amend-tally").innerHTML = tallyHTML(m.tally);
@@ -659,6 +691,13 @@
     if (code) connect();
   };
   $("btn-new-code").onclick = () => send({ action: "new_code" });
+  $("models-list").onclick = (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.modelGet) send({ action: "model_download", name: b.dataset.modelGet });
+    else if (b.dataset.modelUse) send({ action: "model_use", name: b.dataset.modelUse });
+    else if ("modelCancel" in b.dataset) send({ action: "model_cancel" });
+  };
   $("speaker-buttons").onclick = (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;

@@ -281,3 +281,48 @@ def test_a_saved_transcript_carries_the_labels(server):
     files = list((server["dir"] / "data").rglob("transcripts/*.txt*"))
     if files and files[0].suffix == ".txt":
         assert files[0].read_text().startswith("Carmen: ")
+
+
+def test_facilitator_downloads_and_switches_speech_models(server):
+    async def run():
+        port = server["port"]
+        fac, _ = await connect(port, KEY)
+        st = await until(fac, lambda m: m["type"] == "state")
+        names = {m["name"]: m for m in st["speech_models"]["models"]}
+        assert names["whisper-small"]["active"] and not names["whisper-turbo"]["installed"]
+        part, _ = await connect(port, code=st["join_code"])
+        assert (await until(part, lambda m: m["type"] == "state"))["speech_models"] is None
+        await part.send(json.dumps({"action": "model_download", "name": "whisper-turbo"}))   # not theirs to do
+        await fac.send(json.dumps({"action": "model_download", "name": "whisper-turbo"}))
+        done = await until(fac, lambda m: m["type"] == "state" and m["speech_models"]["models"][1]["installed"])
+        assert done["speech_models"]["working"] is None
+        await fac.send(json.dumps({"action": "model_use", "name": "whisper-turbo"}))
+        done = await until(fac, lambda m: m["type"] == "state" and m["speech_models"]["models"][1]["active"])
+        assert not done["speech_models"]["models"][0]["active"]
+        await fac.send(json.dumps({"action": "start"}))
+        await until(fac, lambda m: m["type"] == "state" and m["status"] == "live")
+        await fac.send(json.dumps({"action": "model_use", "name": "whisper-small"}))    # not while captions run
+        await fac.send(json.dumps({"action": "stop"}))
+        st = await until(fac, lambda m: m["type"] == "state" and m["status"] == "reviewing")
+        assert st["speech_models"]["models"][1]["active"]
+        await fac.send(json.dumps({"action": "discard"}))
+        await fac.close(); await part.close()
+    asyncio.run(run())
+
+
+def test_discarding_while_the_minutes_are_being_written_stays_discarded(server):
+    async def run():
+        fac, _ = await connect(server["port"], KEY)
+        await until(fac, lambda m: m["type"] == "state")
+        await fac.send(json.dumps({"action": "start"}))
+        await until(fac, lambda m: m["type"] == "caption")
+        await fac.send(json.dumps({"action": "stop"}))
+        await until(fac, lambda m: m["type"] == "state" and m["status"] == "drafting")
+        await fac.send(json.dumps({"action": "discard"}))
+        await until(fac, lambda m: m["type"] == "state" and m["status"] == "closed")
+        await asyncio.sleep(3)                  # longer than the mock model takes to write the minutes
+        await fac.send(json.dumps({"action": "set_speaker", "name": "x"}))     # any message that brings the state back
+        st = await until(fac, lambda m: m["type"] == "state")
+        assert st["status"] == "closed" and st["minutes"] == ""
+        await fac.close()
+    asyncio.run(run())

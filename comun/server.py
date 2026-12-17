@@ -22,6 +22,7 @@ from .charter import (AMENDABLE, LANGUAGE_NAMES, WELL_SUPPORTED, Charter, Charte
                       proposed, write_amended)
 from .engines import WORKSHOP_MAX_CHARS, WORKSHOP_TASKS
 from .prompts import clean_history
+from .speechmodels import ModelError
 from .storage import Storage, VaultError
 
 log = logging.getLogger("comun")
@@ -254,6 +255,8 @@ class Room:
         self.join_code = new_join_code() if charter.join_code else ""
         self.failures: dict[str, list[float]] = {}            # address -> times of wrong codes
         self.locked = False                                   # after "forget now", a restart is needed
+        self.speech_models = None                             # SpeechModels, when this program started the speech engine
+        self.model_task: asyncio.Task | None = None
         self.fingerprint = ""                                 # https certificate fingerprint, if any
         self.demo = False                                     # a made-up meeting, shown with a banner
         self.last_activity = time.monotonic()
@@ -270,6 +273,7 @@ class Room:
             "session_id": s.id,
             "captions": [{"src": a, "tgt": b, "who": w}
                          for (a, b), w in list(zip(s.captions, s.who))[-50:]],
+            "speech_models": self.speech_models.state() if role == "facilitator" and self.speech_models else None,
             "speakers": {"names": list(s.speakers), "current": s.speaker} if role == "facilitator" else None,
             "minutes": s.minutes if s.status == "reviewing" else "",
             "tally": tally(s.votes),
@@ -318,6 +322,35 @@ class Room:
 
     async def broadcast(self, message: dict):
         await asyncio.gather(*(self.send(ws, message) for ws, _ in list(self.clients.values())))
+
+    async def send_facilitators(self, message: dict):
+        await asyncio.gather(*(self.send(ws, message) for ws, role in list(self.clients.values()) if role == "facilitator"))
+
+    async def model_job(self, kind: str, name: str):
+        """Download a speech model, or switch to one. Never while captions are being made."""
+        sm = self.speech_models
+        if not sm or self.model_task or self.session.status in ("live", "drafting") or self.locked:
+            return
+
+        async def progress():
+            await self.send_facilitators({"type": "speech_models", "speech_models": sm.state()})
+
+        async def job():
+            try:
+                if kind == "download":
+                    await sm.download(name, progress)
+                else:
+                    await sm.switch(name, progress)
+            except (ModelError, asyncio.CancelledError):
+                pass            # the page shows sm.message
+            except Exception as exc:
+                log.error("speech model %s failed: %s", kind, exc)
+                sm.message = {"es": "Algo falló. Vuelva a intentar.", "en": "Something failed. Try again."}
+            finally:
+                self.model_task = None
+                await self.broadcast_state()
+
+        self.model_task = asyncio.create_task(job())
 
     async def broadcast_state(self):
         self.last_activity = time.monotonic()
@@ -509,19 +542,22 @@ class Room:
         speech = self.speech_language
         second = self.caption_language if self.caption_language != "none" else ("en" if speech != "en" else "es")
         if speech not in WELL_SUPPORTED:
-            s.minutes = ("_(El modelo de esta computadora no escribe actas en esta lengua. La persona facilitadora "
+            minutes = ("_(El modelo de esta computadora no escribe actas en esta lengua. La persona facilitadora "
                          "escribe el acta aquí y el grupo vota. / The model on this computer does not write minutes "
                          "in this language. The facilitator writes them here and the group votes.)_")
         elif not transcript.strip():
-            s.minutes = "_(No hubo subtítulos en esta reunión. / There were no captions in this meeting.)_"
+            minutes = "_(No hubo subtítulos en esta reunión. / There were no captions in this meeting.)_"
         else:
             try:
-                s.minutes = await self.llm.minutes(transcript, speech, second, self.charter.words)
+                minutes = await self.llm.minutes(transcript, speech, second, self.charter.words)
             except Exception as exc:
                 log.error("minutes failed: %s", exc)
-                s.minutes = ("_(No se pudo escribir el acta automáticamente. La persona facilitadora puede "
+                minutes = ("_(No se pudo escribir el acta automáticamente. La persona facilitadora puede "
                              "escribirla aquí. / The minutes could not be drafted automatically. The facilitator "
                              "can write them here.)_")
+        if s.status != "drafting":      # the facilitator discarded (or the room was wiped) while the model was writing
+            return
+        s.minutes = minutes
         s.status = "reviewing"
         s.votes.clear()
         await self.broadcast_state()
@@ -1175,6 +1211,12 @@ def create_app(room: Room) -> FastAPI:
                     await room.destroy_key(str(msg.get("confirm", "")), socket)
                 elif action == "set_languages":
                     await room.set_languages(str(msg.get("speech", "")), str(msg.get("captions", "")))
+                elif action in ("model_download", "model_use"):
+                    await room.model_job("download" if action == "model_download" else "switch", str(msg.get("name", "")))
+                elif action == "model_cancel":
+                    sm = room.speech_models
+                    if room.model_task and sm and sm.working and sm.working["what"] == "download":
+                        room.model_task.cancel()       # a switch cannot be stopped halfway
                 elif action == "set_speaker":
                     await room.set_speaker(str(msg.get("name", "")), add=bool(msg.get("add")))
                 elif action == "remove_speaker":

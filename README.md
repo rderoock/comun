@@ -66,6 +66,7 @@ With `--omnilingual`, Sala captions any of the 1,600+ languages Meta's Omnilingu
 
 - Keeps a list of the group's own words (names, places, its own language) for captions and translation.
 - A workshop outside meetings: translate, put a letter in plain words, draft a letter, summarize, or ask questions in a running conversation (the last twelve turns stay in the page, nothing is saved). Reloading the page keeps you in the room; closing the tab does not.
+- Speech models: under "Speech model" the facilitator can download the larger, more accurate Whisper model while the computer has internet, and switch between the models on the computer before a meeting (the larger one is slower, around 10 seconds a sentence on a laptop CPU). Only the models listed in `scripts/models.txt` can be fetched, over https, checked against their fingerprint. Memory-only charters turn downloading off. Needs `comun up`; with `comun run` the models are started by hand and the list is not shown.
 - Speaker labels: Sala does not recognize voices. The facilitator keeps a short list of names or letters and taps whoever is speaking (or keys 1 to 9); each caption carries the label in force when it ended, and the minutes and any saved transcript use it. The list lives in memory only.
 - Answers questions about saved minutes, citing meeting dates.
 - The facilitator picks each meeting's language from those the charter lists, and can record short samples, with consent, to measure how well the speech model hears a language.

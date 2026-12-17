@@ -98,6 +98,7 @@ def test_ask_keeps_a_conversation_and_clear_all_ends_it(demo, browser):
 
 def test_speaker_buttons_label_the_captions(demo, browser):
     page = browser.new_page()
+    page.on("dialog", lambda d: d.accept())      # "Discard everything" asks first
     page.goto(f"{demo}/facilitator?key={KEY}")
     page.wait_for_selector("#speaker-pick:not(.hidden)")
     for name in ("María", "Luis"):
@@ -115,3 +116,22 @@ def test_speaker_buttons_label_the_captions(demo, browser):
     page.locator("#btn-stop").click()
     page.wait_for_selector("#review:not(.hidden)", timeout=20000)
     page.locator("#btn-discard").click()
+    page.wait_for_selector("#btn-discard:disabled")      # the meeting is closed before the next test starts
+
+
+def test_speech_model_download_and_switch_from_the_page(demo, browser):
+    page = browser.new_page()
+    page.on("dialog", lambda d: d.accept())      # "Discard everything" asks first
+    page.goto(f"{demo}/facilitator?key={KEY}")
+    page.wait_for_selector("#models-pick:not(.hidden)")
+    page.locator("[data-model-get='whisper-turbo']").click()
+    page.wait_for_selector("[data-model-use='whisper-turbo']", timeout=15000)
+    page.locator("[data-model-use='whisper-turbo']").click()
+    page.wait_for_selector(".model:has-text('More accurate'):has-text('In use')", timeout=15000)
+    assert page.locator("[data-model-use='whisper-small']").count() == 1
+    page.locator("#btn-start").click()
+    page.wait_for_selector("#models-pick.hidden", state="attached")      # not while captions run
+    page.locator("#btn-stop").click()
+    page.wait_for_selector("#review:not(.hidden)", timeout=20000)
+    page.locator("#btn-discard").click()
+    page.wait_for_selector("#btn-discard:disabled")      # the meeting is closed before the next test starts

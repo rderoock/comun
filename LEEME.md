@@ -66,6 +66,7 @@ Con `--omnilingual`, Sala subtitula cualquiera de las más de 1,600 lenguas que 
 
 - Guarda una lista de palabras propias del grupo (nombres, lugares, su lengua) para los subtítulos y la traducción.
 - Un taller fuera de las reuniones: traducir, decir una carta en palabras sencillas, escribir una carta, resumir, o preguntar en una conversación seguida (los últimos doce turnos se quedan en la página, nada se guarda). Al recargar la página sigue en la sala; al cerrar la pestaña, no.
+- Modelos de voz: en «Modelo de voz» quien facilita puede descargar el modelo Whisper más grande y exacto cuando la computadora tenga internet, y cambiar entre los modelos instalados antes de una reunión (el grande es más lento, unos 10 segundos por frase en una laptop sin tarjeta gráfica). Solo se pueden bajar los modelos de `scripts/models.txt`, por https y verificados con su huella. Las cartas de solo memoria apagan las descargas. Requiere `comun up`; con `comun run` los modelos se arrancan a mano y la lista no aparece.
 - Quién habla: Sala no reconoce voces. Quien facilita lleva una lista corta de nombres o letras y toca a quien habla (o las teclas 1 a 9); cada subtítulo lleva la etiqueta vigente cuando terminó, y el acta y la transcripción guardada la usan. La lista vive solo en la memoria.
 - Responde preguntas sobre las actas guardadas, con las fechas de las reuniones.
 - La facilitación elige el idioma de cada reunión entre los que lista la carta, y puede grabar muestras cortas, con permiso, para medir qué tan bien escucha el modelo una lengua.

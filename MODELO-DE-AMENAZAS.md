@@ -36,6 +36,7 @@ Empiecen con `charters/alto-riesgo.md`: solo memoria, nada se guarda, conexión 
 - Todavía no hay auditoría independiente.
 - La laptop usa un Linux común, o la memoria de Sala, que es Debian sin el blindaje de Tails.
 - Python y los modelos pueden dejar texto en la memoria hasta que se reutiliza.
+- «Descargar» en la lista de modelos de voz hace que esta computadora se conecte a internet, solo a las direcciones fijas de Hugging Face de `scripts/models.txt`. No se envía nada de la reunión, pero la conexión muestra que la computadora usa Sala. Las cartas de solo memoria la apagan; antes de una reunión de alto riesgo, descarguen antes y en un lugar seguro.
 - Los archivos borrados en memorias flash se pueden recuperar. Lo que protege lo guardado es el cifrado.
 - Todavía no se ha publicado una versión firmada; `scripts/sign-release.sh` está listo para la primera. El instalador revisa los modelos contra huellas SHA-256 fijas.
 - Un paquete para Morral sale de la sala. La clave protege el archivo, pero cuando alguien lo abre en su propio dispositivo el grupo confía en esa persona. Morral borra cada acta en su fecha, pero cualquiera puede copiarla antes. El ajuste `carry` empieza en `nothing`.

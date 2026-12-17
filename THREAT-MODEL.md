@@ -36,6 +36,7 @@ Start from `charters/alto-riesgo.md`: memory only, nothing kept, encrypted conne
 - No independent audit yet.
 - The laptop runs ordinary Linux, or the Sala stick, which is Debian without Tails' hardening.
 - Python and the models may leave text in memory until it is reused.
+- "Download" in the speech model list makes this computer connect to the internet, to the fixed Hugging Face addresses in `scripts/models.txt` and nothing else. Nothing from the meeting is sent, but the connection shows that the computer runs Sala. Memory-only charters turn it off; for any high-risk meeting, download beforehand somewhere safe.
 - Deleted files on flash storage can be recovered. Encryption is what protects saved files.
 - No signed release has been published yet; `scripts/sign-release.sh` is ready for the first one. The installer checks the models against pinned SHA-256 fingerprints.
 - A package for Morral leaves the room. The passphrase protects the file, but once someone opens it on their own device the group is trusting that person. Morral deletes each set of minutes on its date, but anyone can copy them first. The `carry` setting starts at `nothing`.

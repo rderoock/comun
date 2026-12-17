@@ -30,9 +30,10 @@ import uvicorn
 from . import addons, audio
 from .charter import CharterError, load_charter
 from .engines import LocalLLM, MockEngines, WhisperServer
-from .launcher import DEFAULT_HOME, EngineFiles, Engines, LaunchError, plan
+from .launcher import DEFAULT_HOME, EngineFiles, Engines, LaunchError, plan, swap_model
 from .memdir import memory_dir
 from .server import Room, create_app
+from .speechmodels import SpeechModels, persist_in_engines_json
 from .storage import Storage, Vault, VaultError
 from .tls import ensure_certificate, fingerprint
 
@@ -277,11 +278,34 @@ def main(argv=None):
             found = addons.stage(storage, charter, files.llm_base)
             plan_ = plan(charter, files, args.whisper_url, args.llm_url, args.engine_output, args.omni_url, found)
             with Engines(plan_):
-                serve(args, charter, storage, found)
+                serve(args, charter, storage, found, speech_models(charter, files, plan_, Path(args.engines)))
         except LaunchError as exc:
             sys.exit(f"\n  {exc}\n")
     else:
         serve(args, charter, open_storage(args, charter))
+
+
+def speech_models(charter, files, engines, engines_path: Path) -> SpeechModels | None:
+    """The page's list of speech models. Only when this program started whisper itself."""
+    engine = next((e for e in engines if e.name == "whisper-server"), None)
+    if engine is None or engine.reused:
+        return None
+    off = charter.memory_only
+    return SpeechModels(
+        files.whisper_model.parent, files.whisper_model.name, lambda path: swap_model(engine, path),
+        persist_in_engines_json(engines_path),
+        can_download=not off,
+        why_not_es="Esta carta es de solo memoria: la computadora no debe conectarse a internet." if off else "",
+        why_not_en="This charter is memory-only: the computer should stay off the internet." if off else "")
+
+
+def demo_speech_models() -> SpeechModels:
+    """For --mock and --demo: a pretend model list, so the page can be tried without a download or a restart."""
+    folder = Path(tempfile.mkdtemp(prefix="comun-models-"))
+    atexit.register(shutil.rmtree, folder, True)
+    (folder / "ggml-small.bin").write_bytes(b"demo")
+    fake = httpx.MockTransport(lambda request: httpx.Response(200, content=b"demo" * 250_000))
+    return SpeechModels(folder, "ggml-small.bin", lambda path: None, transport=fake)
 
 
 def open_storage(args, charter) -> Storage:
@@ -300,7 +324,7 @@ def open_storage(args, charter) -> Storage:
     return Storage(data_dir, open_vault(data_dir, charter.encrypt))
 
 
-def serve(args, charter, storage, found=()):
+def serve(args, charter, storage, found=(), speech=None):
     data_dir, vault = storage.root, storage.vault
     if args.mock:
         mock = MockEngines(delay=float(os.environ.get("COMUN_MOCK_DELAY", "0.3")))   # tests speed it up
@@ -324,6 +348,7 @@ def serve(args, charter, storage, found=()):
     key = args.key or secrets.token_urlsafe(12)
     room = Room(charter, storage, engines, source, chunk, args.silence, key)
     room.demo = bool(getattr(args, "demo", False))
+    room.speech_models = demo_speech_models() if args.mock else speech
     app = create_app(room)
     if charter.memory_only:
         # Remove the tmpfs folder on shutdown.
