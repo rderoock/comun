@@ -21,6 +21,7 @@ from . import audio, langtest, package
 from .charter import (AMENDABLE, LANGUAGE_NAMES, WELL_SUPPORTED, Charter, CharterError, differences,
                       proposed, write_amended)
 from .engines import WORKSHOP_MAX_CHARS, WORKSHOP_TASKS
+from .prompts import clean_history
 from .storage import Storage, VaultError
 
 log = logging.getLogger("comun")
@@ -740,7 +741,8 @@ async def workshop(room: "Room", client_id: str, role: str, ws: WebSocket, msg: 
             await say("start")
             examples = (room.storage.translation_examples(text, target)
                         if task == "translate" and room.charter.translations else [])
-            async for piece in room.llm.workshop(task, text, target, room.charter.words, examples, addon):
+            history = clean_history(msg.get("history")) if task == "ask" else []
+            async for piece in room.llm.workshop(task, text, target, room.charter.words, examples, addon, history):
                 await say("chunk", text=piece)
             await say("done")
             room.last_activity = time.monotonic()

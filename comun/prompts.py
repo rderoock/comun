@@ -84,6 +84,8 @@ def glossary_instructions(words, target: str) -> str:
 # Workshop tasks.
 WORKSHOP_TASKS = ("translate", "plain", "letter", "summary", "ask")
 WORKSHOP_MAX_CHARS = 6000
+HISTORY_MAX_TURNS = 12          # messages, so six questions and six answers
+HISTORY_MAX_CHARS = 12000       # the model reads about 8k tokens; older turns drop first
 
 
 # Small models soften: a roadblock became "a peaceful protest on the road" in plain words.
@@ -123,12 +125,29 @@ def workshop_prompt(task: str, text: str, target: str, words=(), examples=()) ->
             "are not sure." + NO_MARKDOWN) + keep
 
 
-def workshop_messages(task: str, text: str, target: str, words=(), examples=(), no_think: bool = False) -> list[dict]:
-    """The chat the workshop sends to the text model. Aprende trains add-ons on exactly this shape."""
+def workshop_messages(task: str, text: str, target: str, words=(), examples=(), no_think: bool = False,
+                      history=()) -> list[dict]:
+    """The chat the workshop sends to the text model. Aprende trains add-ons on exactly this shape.
+    `history` holds the earlier turns of a conversation (task "ask" only), oldest first."""
     system = workshop_prompt(task, text, target, words, examples)
     if no_think:
         system += " /no_think"
-    return [{"role": "system", "content": system}, {"role": "user", "content": text}]
+    return [{"role": "system", "content": system}, *history, {"role": "user", "content": text}]
+
+
+def clean_history(raw) -> list[dict]:
+    """Earlier turns sent by a page: only user and assistant text, the newest turns that fit."""
+    turns = []
+    for item in raw if isinstance(raw, list) else []:
+        if (isinstance(item, dict) and item.get("role") in ("user", "assistant")
+                and isinstance(item.get("content"), str) and item["content"].strip()):
+            turns.append({"role": item["role"], "content": item["content"][:WORKSHOP_MAX_CHARS]})
+    turns = turns[-HISTORY_MAX_TURNS:]
+    while turns and sum(len(t["content"]) for t in turns) > HISTORY_MAX_CHARS:
+        turns.pop(0)
+    while turns and turns[0]["role"] != "user":      # a conversation starts with the person
+        turns.pop(0)
+    return turns
 
 
 class ThinkFilter:

@@ -45,6 +45,7 @@ Start from `charters/alto-riesgo.md`: memory only, nothing kept, encrypted conne
 - A translation add-on is trained from those pairs on the computer that runs Aprende, which sees them in memory while it trains. The add-on is encrypted on the drive and is decrypted only into memory when Sala starts. It can't forget a pair: if someone withdraws one, Sala marks the add-on and won't let the group vote for it. It holds patterns from the group's language, so treat it like the samples: if it goes in a package for Morral, it is as sensitive as what it was trained on.
 - Language samples are voice recordings. They are encrypted with `encrypt: true`, and the high-risk charter turns them off.
 - Training a group model (Aprende) means the computer that trains sees the decrypted samples in memory for a night. Use one the group trusts, with swap off; a compromised one could copy them. The model it writes can be compared to its report in Sala, but not checked for what it learned.
+- The page keeps the facilitator key or the join code in the tab's session storage so a reload doesn't lock you out. It is gone when the tab closes, but anyone using the same open tab can still act as that person. Close the tab on a shared device. The workshop conversation lives only in the page and is sent back to the laptop with each question.
 - Phone keyboards and clipboards can keep workshop text. Use the workshop on the laptop for anything sensitive.
 - Speech models for Indigenous languages can be confidently wrong. Communities test them first.
 

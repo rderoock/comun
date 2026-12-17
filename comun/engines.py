@@ -118,12 +118,13 @@ class LocalLLM:
         ) + glossary
         return await self._chat(system, transcript, max_tokens=1500)
 
-    async def workshop(self, task: str, text: str, target: str, words=(), examples=(), addon: str | None = None):
+    async def workshop(self, task: str, text: str, target: str, words=(), examples=(), addon: str | None = None,
+                       history=()):
         """Stream the reply as it is generated. `addon` is a language whose translation add-on to switch on
         for this one request; llama-server keeps every add-on off otherwise."""
         body = {
             "model": self.model,
-            "messages": workshop_messages(task, text, target, words, examples, self.no_think),
+            "messages": workshop_messages(task, text, target, words, examples, self.no_think, history),
             "temperature": 0.3,
             "max_tokens": 1500,
             "stream": True,
@@ -257,7 +258,8 @@ class MockEngines:
         await asyncio.sleep(self.delay * 3)
         return MOCK_MINUTES
 
-    async def workshop(self, task: str, text: str, target: str, words=(), examples=(), addon: str | None = None):
+    async def workshop(self, task: str, text: str, target: str, words=(), examples=(), addon: str | None = None,
+                       history=()):
         """Stream a canned reply. With an add-on on, it says so, so tests can tell the two apart."""
         reply = MOCK_WORKSHOP[task].format(lang=_lang_es(target)) + (" (con complemento)" if addon else "")
         for piece in re.findall(r"\S+\s*", reply):

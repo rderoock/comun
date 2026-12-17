@@ -2,12 +2,18 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
-  const key = params.get("key") || "";
-  // Strip the key from the URL and history.
+  let key = params.get("key") || "";
+  // Strip the key from the URL and history. This tab keeps it (and a join code) only until the tab
+  // closes, so reloading the page does not send the person back to the start.
   if (key) history.replaceState(null, "", location.pathname);
+  const remember = (name, value) => {
+    try { value ? sessionStorage.setItem(name, value) : sessionStorage.removeItem(name); } catch (_) { /* private mode */ }
+  };
+  const recall = (name) => { try { return sessionStorage.getItem(name) || ""; } catch (_) { return ""; } };
+  if (key) remember("sala-key", key); else key = recall("sala-key");
   const isScreen = location.pathname === "/screen";
   if (isScreen) document.body.classList.add("screen");
-  let code = "";
+  let code = recall("sala-code");
   let waitingForCode = false;
   let role = "participant";
   let myVote = null;
@@ -441,9 +447,12 @@
     letter: ["Escribir la carta", "Write the letter"], summary: ["Resumir", "Summarize"], ask: ["Preguntar", "Ask"],
   };
   let workshopBusy = false;
+  let chat = [];            // earlier turns of the conversation, kept only in this page
+  let chatTurn = null;      // the turn being written: { ask, box }
 
   function workshopTask() {
     const task = $("workshop-task").value;
+    showChatMode();
     const [es, en] = WORKSHOP_VERB[task];
     $("btn-workshop").innerHTML = `${es} <span class="en">/ ${en}</span>`;
     $("workshop-target").classList.toggle("hidden", task !== "translate");
@@ -482,16 +491,56 @@
       status.innerHTML = `Escribiendo en esta computadora… <span class="en">Writing on this computer…</span>`;
       $("workshop-result").value = "";
     } else if (m.state === "chunk") {
-      const out = $("workshop-result");
-      out.value += m.text;
-      out.scrollTop = out.scrollHeight;
+      if (chatTurn) {
+        chatTurn.box.textContent += m.text;
+        $("workshop-chat").scrollTop = $("workshop-chat").scrollHeight;
+      } else {
+        const out = $("workshop-result");
+        out.value += m.text;
+        out.scrollTop = out.scrollHeight;
+      }
     } else if (m.state === "done") {
+      if (chatTurn) {
+        chat.push({ role: "user", content: chatTurn.ask }, { role: "assistant", content: chatTurn.box.textContent });
+        chatTurn = null;
+      }
       status.innerHTML = `Listo. No se guardó. <span class="en">Done. Not saved.</span>`;
       setWorkshopBusy(false);
     } else {   // refused or stopped
+      if (chatTurn) {          // take the unfinished turn back, so the question can be sent again
+        chatTurn.box.closest(".turn").previousElementSibling?.remove();
+        chatTurn.box.closest(".turn").remove();
+        $("workshop-text").value = chatTurn.ask;
+        chatTurn = null;
+      }
       status.innerHTML = `${esc(m.es)} <span class="en">${esc(m.en)}</span>`;
       setWorkshopBusy(false);
     }
+  }
+
+  function addTurn(me, text) {
+    const turn = document.createElement("div");
+    turn.className = `turn ${me ? "me" : "model"}`;
+    turn.innerHTML = me ? `<span class="who">Usted <span class="en">/ You</span></span>`
+                        : `<span class="who">Modelo <span class="en">/ Model</span></span>`;
+    const box = document.createElement("span");
+    box.textContent = text;
+    turn.append(box);
+    $("workshop-chat").append(turn);
+    $("workshop-chat").scrollTop = $("workshop-chat").scrollHeight;
+    return box;
+  }
+
+  function resetChat() {
+    chat = [];
+    chatTurn = null;
+    $("workshop-chat").replaceChildren();
+  }
+
+  function showChatMode() {
+    const ask = $("workshop-task").value === "ask";
+    $("workshop-chat").classList.toggle("hidden", !ask);
+    $("workshop-result").classList.toggle("hidden", ask);
   }
 
   function send(msg) {
@@ -510,6 +559,7 @@
       const m = JSON.parse(ev.data);
       if (m.type === "hello") {
         role = m.role;
+        if (role === "participant" && code) remember("sala-code", code);
         document.body.classList.toggle("facilitator", role === "facilitator");
         if (location.pathname.startsWith("/facilitator") && role !== "facilitator") {
           notice("El enlace de facilitación no es válido.", "The facilitator link is not valid.");
@@ -523,11 +573,14 @@
       else if (m.type === "notice") notice(m.es, m.en);
       else if (m.type === "need_code") {
         code = "";
+        key = "";            // a key the room no longer accepts (the program was restarted)
+        remember("sala-code", ""); remember("sala-key", "");
         showJoin(m.blocked
           ? "Demasiados intentos. Esperen unos minutos. <span class='en'>Too many tries. Wait a few minutes.</span>"
           : m.wrong ? "Ese código no es. <span class='en'>That code is not right.</span>" : "");
       } else if (m.type === "gone") {
         code = "";
+        remember("sala-code", ""); remember("sala-key", "");
         notice(m.es, m.en);
       }
     };
@@ -590,6 +643,7 @@
   $("btn-forget").onclick = () => {
     if (confirm("¿Olvidar todo ahora? Se borra la reunión de la memoria, se olvida la clave y salen todos los teléfonos. / " +
                 "Forget everything now? The meeting is erased from memory, the key is forgotten, and every phone is sent away.")) {
+      remember("sala-code", ""); remember("sala-key", "");
       send({ action: "forget_now" });
     }
   };
@@ -712,24 +766,36 @@
     setWorkshopBusy(true);
     $("workshop-out").classList.remove("hidden");
     $("workshop-status").innerHTML = `Enviando… <span class="en">Sending…</span>`;
-    send({ action: "workshop", task: $("workshop-task").value, target: $("workshop-target").value,
-      source: $("workshop-source").value, text });
+    const task = $("workshop-task").value;
+    const msg = { action: "workshop", task, target: $("workshop-target").value, source: $("workshop-source").value, text };
+    if (task === "ask") {
+      msg.history = chat;
+      addTurn(true, text);
+      chatTurn = { ask: text, box: addTurn(false, "") };
+      $("workshop-text").value = "";
+    }
+    send(msg);
   };
   $("btn-workshop-stop").onclick = () => send({ action: "workshop_stop" });
   $("btn-workshop-clear").onclick = () => {
     if (workshopBusy) send({ action: "workshop_stop" });
     $("workshop-text").value = "";
     $("workshop-result").value = "";
+    resetChat();
     $("workshop-out").classList.add("hidden");
   };
   $("btn-workshop-copy").onclick = async () => {
+    const chatMode = $("workshop-task").value === "ask";
     const out = $("workshop-result");
+    if (chatMode) out.value = chat.map((t) => `${t.role === "user" ? "Usted / You" : "Modelo / Model"}: ${t.content}`).join("\n\n");
     try {
       await navigator.clipboard.writeText(out.value);
     } catch (_) {          // without https, phones only allow copying a selection
+      out.classList.remove("hidden");
       out.focus();
       out.select();
       document.execCommand("copy");
+      showChatMode();
     }
     notice("Copiado.", "Copied.");
   };

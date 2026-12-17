@@ -175,7 +175,7 @@
         </select>
       </div>
       <textarea id="workshop-text" rows="7" maxlength="6000" spellcheck="false"
-                aria-label="Texto / Text" placeholder="Pega o escribe aquí. / Paste or type here."></textarea>
+                aria-label="Texto / Text" placeholder="Pega o escribe aquí. Con «Preguntar» pueden seguir conversando. / Paste or type here. With Ask you can keep the conversation going."></textarea>
       <div class="buttons">
         <button type="submit" id="btn-workshop"></button>
         <button type="button" id="btn-workshop-stop" class="quiet hidden">Detener <span class="en">/ Stop</span></button>
@@ -184,6 +184,7 @@
     </form>
     <div id="workshop-out" class="hidden">
       <p id="workshop-status" class="small" role="status"></p>
+      <div id="workshop-chat" class="hidden" role="log" tabindex="0" aria-label="Conversación / Conversation"></div>
       <textarea id="workshop-result" rows="10" readonly aria-label="Resultado / Result"></textarea>
       <button type="button" id="btn-workshop-copy" class="quiet small-btn">Copiar <span class="en">/ Copy</span></button>
     </div>

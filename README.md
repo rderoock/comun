@@ -65,7 +65,7 @@ With `--omnilingual`, Sala captions any of the 1,600+ languages Meta's Omnilingu
 ## What else it does
 
 - Keeps a list of the group's own words (names, places, its own language) for captions and translation.
-- A workshop outside meetings: translate, put a letter in plain words, draft a letter, summarize. Nothing is saved.
+- A workshop outside meetings: translate, put a letter in plain words, draft a letter, summarize, or ask questions in a running conversation (the last twelve turns stay in the page, nothing is saved). Reloading the page keeps you in the room; closing the tab does not.
 - Answers questions about saved minutes, citing meeting dates.
 - The facilitator picks each meeting's language from those the charter lists, and can record short samples, with consent, to measure how well the speech model hears a language.
 - With the charter's `training` rule and each person's consent, samples can train the group's own model with Aprende Común, on another computer, overnight. The group votes on whether to use it.

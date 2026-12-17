@@ -263,6 +263,11 @@ details[open] > summary { margin-bottom: 14px; }
 #workshop-form textarea { margin-top: 10px; }
 #workshop-out { margin-top: 6px; }
 #workshop-result { background: var(--raised); border-color: var(--line); }
+#workshop-chat { background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; max-height: 24rem; overflow-y: auto; }
+#workshop-chat:focus-visible { border-color: var(--edge); }
+.turn { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.turn .who { display: block; font-weight: 700; font-size: 0.85em; }
+.turn.me { border-left: 3px solid var(--edge); padding-left: 8px; }
 #workshop-result:focus-visible { border-color: var(--edge); }
 .answer { border-left: 2px solid var(--vela); padding-left: 14px; }
 
