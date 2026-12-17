@@ -2,6 +2,8 @@
 
 [Español](LEEME.md)
 
+Sala is one tool in [Común](https://rderoock.github.io/proyecto-comun/en/), which centers on communities documenting their own languages.
+
 Sala Común runs a group's meeting on a laptop the group owns, with no internet. People in the room join from their phones and see live captions, in Spanish with English underneath. At the end, the laptop drafts minutes in both languages and the group votes on them. Nothing leaves the room.
 
 The group writes its rules in a charter: what is kept, for how long, how minutes are approved and who can take a copy. Sala follows those rules, shows a receipt after each meeting of what was kept, and lets the group change the rules by vote.

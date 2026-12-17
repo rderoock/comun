@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+Sala es una herramienta de [Común](https://rderoock.github.io/proyecto-comun/), que se centra en que las comunidades documenten su propia lengua.
+
 Sala Común lleva la reunión de un grupo en una laptop que es del grupo, sin internet. Las personas en la sala se conectan desde sus teléfonos y ven subtítulos en vivo, en español con inglés debajo. Al final, la laptop escribe un borrador del acta en los dos idiomas y el grupo lo vota. Nada sale de la sala.
 
 El grupo escribe sus reglas en una carta: qué se guarda, por cuánto tiempo, cómo se aprueba el acta y quién puede sacar una copia. Sala cumple esas reglas, muestra después de cada reunión un recibo de lo que se guardó, y deja que el grupo cambie las reglas votando.
