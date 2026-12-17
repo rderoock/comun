@@ -8,7 +8,7 @@ Sala Común runs a meeting on a laptop the group owns. Phones in the room join t
 
 The group's rules live in `charter.md`: what is kept, for how long, how minutes are approved, and who can take a copy. The program enforces them, shows a receipt after every meeting, and lets the group change its rules by vote.
 
-Sala Común is the first tool of Común, community-held AI on devices people already own. The second, [Aprende Común](https://github.com/rderoock/aprende), trains a group's own speech model on samples it keeps. The third, [Morral Común](https://github.com/rderoock/morral), is an offline assistant for one person, on a second USB stick for Tails.
+Sala Común is the first tool of Común, community-held AI on devices people already own. The second, [Aprende Común](https://github.com/rderoock/aprende), trains a group's own speech model on samples it keeps. The third, [Morral Común](https://github.com/rderoock/morral), is an offline assistant for one person, on a second USB stick for Tails. A fourth, Enseña Común, is an early prototype: [Serambi](https://github.com/rderoock/serambi), a phone app in which young people run sessions where the model tries a line in a community's language and a speaker corrects it. It still calls an online model unless pointed at a local server.
 
 ## Try it
 
