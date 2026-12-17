@@ -48,13 +48,13 @@ Then, offline:
 
 `live/build.sh` makes a USB stick that starts a laptop the group already has, Windows or not, straight into Sala, without touching its disk. Sala keeps the group's charter and minutes on the group's own USB drive, in a folder called `comun`, and offers to set one up the first time; "Back up to another drive" copies it to a second stick, still encrypted. With no drive, nothing is kept after shutting down. At start it turns on a Wi-Fi hotspot with a random name and password, shows them, and opens the facilitator page. The person at the laptop can't become administrator.
 
-Build it on any Linux computer with Docker and internet, then write `live/out/sala-comun.iso` to a stick of 8 GB or more with balenaEtcher, Rufus (DD mode) or dd:
+You can get the image two ways. Either let GitHub build it: in this repository open Actions, then `stick`, then Run workflow, tick "models" and choose the desktop language (es or en). It takes roughly 30 to 40 minutes, and the image (about 6 GB) can be downloaded from the run page for 14 days. Or build it on any Linux computer with Docker and internet (on Fedora or Bazzite, Podman should take the same command in place of Docker, but that has not been tried). Then write `live/out/sala-comun.iso` to a stick of 8 GB or more with balenaEtcher, Rufus (DD mode) or dd:
 
 ```
 docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh --models
 ```
 
-The laptop needs 8 GB of RAM and a processor from about 2013 or later (AVX2). Start it from the stick through its boot menu, often F12, F9 or Esc at power-on; Secure Boot can stay on. For a site in the US, `--lang=en` gives the laptop an English desktop and keyboard (Sala itself is always in both languages), and `--timezone=America/Phoenix` suits Arizona. Whenever the stick changes, CI builds it and starts it in a virtual machine with Secure Boot on. It hasn't been tried on a real laptop yet.
+The laptop needs 8 GB of RAM and a processor from about 2013 or later (AVX2). Start it from the stick through its boot menu, often F12, F9 or Esc at power-on; Secure Boot can stay on. For a site in the US, `--lang=en` gives the laptop an English desktop and keyboard (Sala itself is always in both languages), and `--timezone=America/Phoenix` suits Arizona. Whenever the stick changes, CI builds it and starts it in a virtual machine with Secure Boot on. **The stick has not been started on a real laptop yet**, with or without models; see "What has been tested".
 
 MacBooks with Apple chips can't start the stick, and Chromebooks generally can't either. A native macOS install is planned but not built: the engines run well on Apple chips, a small travel router would make the Wi-Fi network, and Sala would record through ffmpeg instead of the Linux recorders it uses now. Whether Omnilingual's speech toolkit installs on macOS still has to be checked.
 
@@ -79,8 +79,27 @@ With `--omnilingual`, Sala captions any of the 1,600+ languages Meta's Omnilingu
 
 The charter can require a join code, encrypt the connection and saved files, keep everything in memory only, and allow emergency buttons that erase the meeting or destroy the key. Nothing logs who connected. Read [THREAT-MODEL.md](THREAT-MODEL.md) before using it where people are at risk. It has not been audited.
 
-## Status
+## What has been tested
 
-Early prototype. The tests (`python -m pytest tests/`) run on every change with stand-in models; a GitHub job runs a meeting through the real models on request. [Add real meetings here.]
+Early prototype. Everything below was tried on the developer's own equipment: one Linux laptop (Bazzite, a Fedora-based system) and one Android phone. It has not been tried on other hardware, and no group has used it for a real meeting yet.
+
+Tried, on that laptop and phone:
+- The demo, in a browser on the laptop and on the phone.
+- Real models: Whisper small and Whisper large-v3-turbo for speech, Qwen3-4B for translation and minutes, in two test meetings with phones joining over home Wi-Fi. Captions arrive about 5 seconds late with the small model and about 10 with the large one. The large model is more accurate, but both make mistakes with background noise or a speaker far from the laptop's microphone, and Sala does not recognize voices (the facilitator labels who speaks).
+- The workshop (translate, plain words, ask), the speaker labels, and downloading and switching speech models from the page, against stand-in downloads.
+
+Tried only by the automated tests, which run on every change with stand-in models:
+- The stick without models, built by CI and started in a virtual machine with Secure Boot on.
+- Everything else in the page, the charter rules, saving, encryption and the threat-model checks.
+
+Not tried at all:
+- The stick on a real laptop (with or without models), and starting it on Windows laptops, which is the point of it.
+- The laptop's own Wi-Fi hotspot, the stick's hotspot, and a meeting with more than a few phones.
+- Macs (`Demo.command`, `Sala.command`) and Android (Termux).
+- Downloading a model over the real internet from the page.
+- Aprende and Morral at full size (see their READMEs).
+- Anyone but the developer setting it up or running a meeting.
+
+Treat each of these as a test to run before you depend on it. If you try one, please open an issue and say what worked and what did not.
 
 AGPL-3.0-or-later (see LICENSE). Uses whisper.cpp and llama.cpp (MIT), Qwen3 (Apache 2.0), Meta's Omnilingual ASR (Apache 2.0), and the Atkinson Hyperlegible Next typeface (SIL Open Font License, in `comun/static`).

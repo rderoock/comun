@@ -48,13 +48,13 @@ Después, sin internet:
 
 `live/build.sh` hace una memoria USB que arranca una laptop que el grupo ya tiene, con Windows o no, directo en Sala, sin tocar su disco. Sala guarda la carta y las actas en la memoria USB del propio grupo, en una carpeta llamada `comun`, y la primera vez ofrece prepararla; «Copiar a otra memoria» la copia a una segunda memoria, cifrada igual. Sin esa memoria, nada se guarda al apagar. Al arrancar enciende un Wi-Fi con nombre y contraseña al azar, los muestra y abre la página de facilitación. Quien usa la laptop no puede volverse administrador.
 
-Se hace en cualquier computadora con Linux, Docker e internet, y luego se graba `live/out/sala-comun.iso` en una memoria de 8 GB o más con balenaEtcher, Rufus (modo DD) o dd:
+La imagen se puede conseguir de dos maneras. Una: que la haga GitHub. En este repositorio abran Actions, luego `stick`, luego Run workflow, marquen «models» y elijan el idioma del escritorio (es o en). Tarda unos 30 a 40 minutos, y la imagen (unos 6 GB) se puede bajar de la página de la corrida durante 14 días. La otra: hacerla en cualquier computadora con Linux, Docker e internet (en Fedora o Bazzite, Podman debería aceptar el mismo comando en lugar de Docker, pero no se ha probado). Luego se graba `live/out/sala-comun.iso` en una memoria de 8 GB o más con balenaEtcher, Rufus (modo DD) o dd:
 
 ```
 docker run --rm --privileged -v "$PWD":/src -w /src debian:trixie live/build.sh --models
 ```
 
-La laptop necesita 8 GB de RAM y un procesador de 2013 en adelante, más o menos (AVX2). Se arranca desde la memoria con el menú de arranque, muchas veces F12, F9 o Esc al encender; el arranque seguro (Secure Boot) puede quedarse activado. Para un sitio en Estados Unidos, `--lang=en` deja el escritorio y el teclado en inglés (Sala siempre está en los dos idiomas), y `--timezone=America/Phoenix` sirve para Arizona. Cada vez que la memoria cambia, CI la hace y la arranca en una máquina virtual con arranque seguro. Todavía no se ha probado en una laptop real.
+La laptop necesita 8 GB de RAM y un procesador de 2013 en adelante, más o menos (AVX2). Se arranca desde la memoria con el menú de arranque, muchas veces F12, F9 o Esc al encender; el arranque seguro (Secure Boot) puede quedarse activado. Para un sitio en Estados Unidos, `--lang=en` deja el escritorio y el teclado en inglés (Sala siempre está en los dos idiomas), y `--timezone=America/Phoenix` sirve para Arizona. Cada vez que la memoria cambia, CI la hace y la arranca en una máquina virtual con arranque seguro. **La memoria todavía no se ha arrancado en una laptop real**, con modelos o sin ellos; vean «Qué se ha probado».
 
 Las MacBook con chip de Apple no pueden arrancar la memoria, y en general las Chromebook tampoco. Está planeada una instalación nativa para macOS, pero no existe todavía: los motores corren bien en chips de Apple, un router de viaje pequeño haría la red Wi-Fi, y Sala grabaría con ffmpeg en vez de los programas de Linux que usa ahora. Falta comprobar si las herramientas de voz de Omnilingual se instalan en macOS.
 
@@ -79,8 +79,27 @@ Con `--omnilingual`, Sala subtitula cualquiera de las más de 1,600 lenguas que 
 
 La carta puede pedir un código para entrar, cifrar la conexión y lo guardado, trabajar solo en la memoria y permitir botones de emergencia que borran la reunión o destruyen la clave. No se anota quién se conecta. Lean [MODELO-DE-AMENAZAS.md](MODELO-DE-AMENAZAS.md) antes de usarlo donde hay personas en riesgo. No ha tenido una auditoría.
 
-## Estado
+## Qué se ha probado
 
-Prototipo temprano. Las pruebas (`python -m pytest tests/`) corren en cada cambio con modelos simulados; una tarea en GitHub corre una reunión con los modelos reales cuando se pide. [Agregar aquí las reuniones reales.]
+Prototipo temprano. Todo lo de abajo se probó con el equipo de quien lo desarrolla: una laptop con Linux (Bazzite, un sistema basado en Fedora) y un teléfono Android. No se ha probado en otro equipo, y ningún grupo lo ha usado todavía en una reunión de verdad.
+
+Probado en esa laptop y ese teléfono:
+- La demostración, en el navegador de la laptop y del teléfono.
+- Modelos reales: Whisper small y Whisper large-v3-turbo para la voz, Qwen3-4B para traducir y escribir el acta, en dos reuniones de prueba con teléfonos conectados por el Wi-Fi de una casa. Los subtítulos llegan con unos 5 segundos de retraso con el modelo pequeño y unos 10 con el grande. El grande es más exacto, pero los dos fallan con ruido de fondo o con alguien lejos del micrófono de la laptop, y Sala no reconoce voces (quien facilita etiqueta quién habla).
+- El taller (traducir, palabras sencillas, preguntar), las etiquetas de quién habla, y descargar y cambiar modelos de voz desde la página, con descargas simuladas.
+
+Probado solo por las pruebas automáticas, que corren en cada cambio con modelos simulados:
+- La memoria USB sin modelos, hecha por CI y arrancada en una máquina virtual con Secure Boot.
+- Todo lo demás de la página, las reglas de la carta, el guardado, el cifrado y las revisiones del modelo de amenazas.
+
+No probado todavía:
+- La memoria USB en una laptop real (con o sin modelos) y su arranque en laptops con Windows, que es para lo que sirve.
+- El punto de acceso Wi-Fi de la laptop, el de la memoria, y una reunión con más de unos pocos teléfonos.
+- Macs (`Demo.command`, `Sala.command`) y Android (Termux).
+- Descargar un modelo desde la página con internet de verdad.
+- Aprende y Morral a tamaño completo (vean sus LEEME).
+- Que alguien distinto de quien la desarrolla la instale o lleve una reunión.
+
+Tomen cada punto como una prueba que hay que hacer antes de depender de eso. Si prueban alguno, abran un issue y cuenten qué funcionó y qué no.
 
 AGPL-3.0-or-later (ver LICENSE). Usa whisper.cpp y llama.cpp (MIT), Qwen3 (Apache 2.0), Omnilingual ASR de Meta (Apache 2.0) y la letra Atkinson Hyperlegible Next (SIL Open Font License, en `comun/static`).

@@ -2,7 +2,7 @@
 
 [Español](EMPIEZA-AQUI.md)
 
-Sala Común runs a meeting on one laptop with no internet. People join from their phones, see live captions in Spanish and English, and at the end the group votes on the minutes. Nothing leaves the room. It is an early prototype that has not yet been used in a real meeting, so try it with the group before you rely on it.
+Sala Común runs a meeting on one laptop with no internet. People join from their phones, see live captions in Spanish and English, and at the end the group votes on the minutes. Nothing leaves the room. It is an early prototype. It has been tried only on the developer's own laptop (Linux) and Android phone, in test meetings, and no group has used it in a real meeting, so try it with the group before you rely on it. The README lists what has and has not been tested.
 
 ## Choose how you will use it
 
@@ -35,7 +35,7 @@ The page prints two links. Open one as the facilitator and one as a participant.
 
 A USB stick of 8 GB or more starts a laptop the group already has, Windows or not, straight into Sala. It does not touch the laptop's disk. It makes its own Wi-Fi network and shows the name and password on the screen.
 
-**Making the stick** happens once and is the one technical step. Someone with a Linux computer and Docker builds the file (`live/build.sh`, see the README), then writes it to the stick with balenaEtcher or Rufus, which have buttons and no commands. The stick has not yet been tried on a real laptop, and it cannot start MacBooks with Apple chips or most Chromebooks.
+**Making the stick** happens once and is the one technical step. Someone gets the file, either from GitHub (Actions, then `stick`, then Run workflow with "models" ticked; about 30 to 40 minutes, a 6 GB download) or by building it on a Linux computer with Docker (`live/build.sh`, see the README), then writes it to the stick with balenaEtcher or Rufus, which have buttons and no commands. The stick has not yet been started on a real laptop (CI has only booted a no-models copy in a virtual machine), so expect to troubleshoot the first time, and it cannot start MacBooks with Apple chips or most Chromebooks.
 
 **Running a meeting:**
 

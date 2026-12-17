@@ -2,7 +2,7 @@
 
 [English](START-HERE.md)
 
-Sala Común lleva una reunión en una sola laptop, sin internet. La gente se conecta desde sus teléfonos, ve subtítulos en vivo en español y en inglés, y al final el grupo vota el acta. Nada sale de la sala. Es un prototipo temprano que todavía no se ha usado en una reunión de verdad, así que pruébenlo primero con el grupo antes de depender de él.
+Sala Común lleva una reunión en una sola laptop, sin internet. La gente se conecta desde sus teléfonos, ve subtítulos en vivo en español y en inglés, y al final el grupo vota el acta. Nada sale de la sala. Es un prototipo temprano. Solo se ha probado en la laptop con Linux y el teléfono Android de quien lo desarrolla, en reuniones de prueba, y ningún grupo lo ha usado en una reunión de verdad; pruébenlo primero con el grupo antes de depender de él. El LEEME dice qué se ha probado y qué no.
 
 ## Elijan cómo usarlo
 
@@ -35,7 +35,7 @@ La página imprime dos enlaces. Abran uno como facilitador y otro como participa
 
 Una memoria USB de 8 GB o más arranca una laptop que el grupo ya tiene, con Windows o sin él, directo en Sala. No toca el disco de la laptop. Crea su propia red de Wi-Fi y muestra el nombre y la contraseña en la pantalla.
 
-**Preparar la memoria** se hace una vez y es el único paso técnico. Alguien con una computadora Linux y Docker genera el archivo (`live/build.sh`, vean el README) y lo escribe en la memoria con balenaEtcher o Rufus, que tienen botones y no piden comandos. La memoria todavía no se ha probado en una laptop real, y no arranca MacBooks con chip de Apple ni la mayoría de las Chromebooks.
+**Preparar la memoria** se hace una vez y es el único paso técnico. Alguien consigue el archivo, ya sea en GitHub (Actions, luego `stick`, luego Run workflow con «models» marcado; unos 30 a 40 minutos y una descarga de 6 GB) o generándolo en una computadora Linux con Docker (`live/build.sh`, vean el README), y lo escribe en la memoria con balenaEtcher o Rufus, que tienen botones y no piden comandos. La memoria todavía no se ha arrancado en una laptop real (CI solo ha arrancado una copia sin modelos en una máquina virtual), así que cuenten con resolver problemas la primera vez, y no arranca MacBooks con chip de Apple ni la mayoría de las Chromebooks.
 
 **Hacer una reunión:**
 
