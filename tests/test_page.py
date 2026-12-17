@@ -94,3 +94,24 @@ def test_ask_keeps_a_conversation_and_clear_all_ends_it(demo, browser):
     assert page.locator("#workshop-chat .turn").count() == 4
     page.locator("#btn-workshop-clear").click()
     assert page.locator("#workshop-chat .turn").count() == 0
+
+
+def test_speaker_buttons_label_the_captions(demo, browser):
+    page = browser.new_page()
+    page.goto(f"{demo}/facilitator?key={KEY}")
+    page.wait_for_selector("#speaker-pick:not(.hidden)")
+    for name in ("María", "Luis"):
+        page.fill("#speaker-input", name)
+        page.press("#speaker-input", "Enter")
+        page.wait_for_selector(f"#speaker-buttons [data-speaker='{name}']")
+    assert page.get_attribute("#speaker-buttons [data-speaker='Luis']", "aria-pressed") == "true"
+    page.locator("body").click(position={"x": 5, "y": 5})
+    page.keyboard.press("1")                      # the number keys pick the first name
+    page.wait_for_selector("#speaker-buttons [data-speaker='María'][aria-pressed='true']")
+    page.locator("#btn-start").click()
+    page.wait_for_selector("#captions .cap .who:has-text('María')", timeout=20000)
+    page.locator("#speaker-buttons [data-speaker='Luis']").click()
+    page.wait_for_selector("#captions .cap .who:has-text('Luis')", timeout=20000)
+    page.locator("#btn-stop").click()
+    page.wait_for_selector("#review:not(.hidden)", timeout=20000)
+    page.locator("#btn-discard").click()

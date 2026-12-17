@@ -64,10 +64,11 @@
     box._t = setTimeout(() => box.classList.add("hidden"), 6000);
   }
 
-  function addCaption(src, tgt) {
+  function addCaption(src, tgt, who) {
     const div = document.createElement("div");
     div.className = "cap";
-    div.innerHTML = `<div class="src">${esc(src)}</div><div class="tgt">${esc(tgt)}</div>`;
+    div.innerHTML = (who ? `<div class="who">${esc(who)}</div>` : "") +
+      `<div class="src">${esc(src)}</div><div class="tgt">${esc(tgt)}</div>`;
     const box = $("captions");
     const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
     box.appendChild(div);
@@ -177,6 +178,28 @@
     select.value = value;
   }
 
+  // Who is speaking: the facilitator's labels, one tap to switch.
+  let speakerNames = [];
+  function renderSpeakers(sp) {
+    $("speaker-pick").classList.toggle("hidden", role !== "facilitator" || !sp);
+    if (!sp) return;
+    speakerNames = sp.names;
+    const box = $("speaker-buttons");
+    const on = (name) => (sp.current === name ? "true" : "false");
+    const html = `<button type="button" data-speaker="" aria-pressed="${on("")}">Nadie <span class="en">/ Nobody</span></button>` +
+      sp.names.map((n, i) =>
+        `<span class="speaker-item"><button type="button" data-speaker="${esc(n)}" aria-pressed="${on(n)}">${i < 9 ? `${i + 1} ` : ""}${esc(n)}</button>` +
+        `<button type="button" class="quiet small-btn" data-remove="${esc(n)}" aria-label="Quitar ${esc(n)} / Remove ${esc(n)}">×</button></span>`).join("");
+    if (box.dataset.html !== html) {
+      const hadFocus = box.contains(document.activeElement) ? document.activeElement.dataset.speaker : null;
+      box.innerHTML = html; box.dataset.html = html;
+      if (hadFocus !== null && hadFocus !== undefined) {
+        const again = [...box.querySelectorAll("[data-speaker]")].find((b) => b.dataset.speaker === hadFocus);
+        if (again) again.focus();
+      }
+    }
+  }
+
   function renderLanguages(L, meetingRunning) {
     if (!L) return;
     const none = { code: "none", es: "sin traducción", en: "none" };
@@ -224,7 +247,8 @@
     $("connected").textContent = `${englishFirst ? "Connected / Conectados" : "Conectados / Connected"}: ${s.connected}`;
 
     $("captions").innerHTML = "";
-    s.captions.forEach((c) => addCaption(c.src, c.tgt));
+    s.captions.forEach((c) => addCaption(c.src, c.tgt, c.who));
+    renderSpeakers(s.speakers);
     $("waiting").classList.toggle("hidden", s.captions.length > 0 || s.status !== "idle");
     $("captions-card").classList.toggle("hidden", s.status === "closed" || (s.status === "idle" && (s.amendment || s.charter_notice)));
 
@@ -565,7 +589,7 @@
           notice("El enlace de facilitación no es válido.", "The facilitator link is not valid.");
         }
       } else if (m.type === "state") render(m);
-      else if (m.type === "caption") addCaption(m.src, m.tgt);
+      else if (m.type === "caption") addCaption(m.src, m.tgt, m.who);
       else if (m.type === "tally") $("tally").innerHTML = tallyHTML(m.tally);
       else if (m.type === "amend_tally") $("amend-tally").innerHTML = tallyHTML(m.tally);
       else if (m.type === "answer") showAnswer(m);
@@ -635,6 +659,25 @@
     if (code) connect();
   };
   $("btn-new-code").onclick = () => send({ action: "new_code" });
+  $("speaker-buttons").onclick = (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.remove !== undefined) send({ action: "remove_speaker", name: b.dataset.remove });
+    else if (b.dataset.speaker !== undefined) send({ action: "set_speaker", name: b.dataset.speaker });
+  };
+  $("speaker-form").onsubmit = (ev) => {
+    ev.preventDefault();
+    const name = $("speaker-input").value.trim();
+    if (!name) return;
+    send({ action: "set_speaker", name });
+    $("speaker-input").value = "";
+  };
+  document.addEventListener("keydown", (ev) => {
+    if (role !== "facilitator" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName) || ev.target.isContentEditable) return;
+    const n = Number(ev.key);
+    if (n >= 1 && n <= 9 && speakerNames[n - 1]) send({ action: "set_speaker", name: speakerNames[n - 1] });
+  });
   const pickLanguages = () => send({ action: "set_languages", speech: $("speech-lang").value, captions: $("caption-lang").value });
   $("speech-lang").onchange = pickLanguages;
   $("caption-lang").onchange = pickLanguages;

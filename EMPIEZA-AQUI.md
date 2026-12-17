@@ -66,7 +66,7 @@ Vean [SETUP-fedora.md](SETUP-fedora.md). Esta ruta usa la terminal para instalar
 2. **Arranquen Sala** por una de las rutas de arriba y abran la página de facilitación. Mantengan ese enlace en privado.
 3. **Los teléfonos se conectan** al Wi-Fi, abren la dirección y escriben el código. Un proyector o una segunda pantalla puede mostrar la página de la sala.
 4. **Lean la carta en voz alta** (las reglas del grupo: qué se guarda, por cuánto tiempo, quién puede copiarlo) y pidan consentimiento. Paren si alguien se opone.
-5. **Pulsen «Empezar» y hagan la reunión.** Los subtítulos aparecen en todos los teléfonos.
+5. **Pulsen «Empezar» y hagan la reunión.** Los subtítulos aparecen en todos los teléfonos. Sala no distingue las voces y el micrófono es el de la laptop, así que pongan la laptop cerca de quien habla. Si quieren nombres en los subtítulos, quien facilita agrega nombres (o letras) en «Quién habla» y toca a quien tiene la palabra, o pulsa 1 a 9.
 6. **Pulsen «Terminar y escribir el acta».** Sala escribe el acta en los dos idiomas. El grupo la lee y la vota.
 7. **Lean el recibo** que muestra Sala: qué se guardó y qué no.
 8. **Apaguen.** La memoria no guarda nada, salvo lo que la carta y una memoria del grupo permitan.

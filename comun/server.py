@@ -40,6 +40,8 @@ SECURITY_HEADERS = {
     "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",   # microphone: language samples
 }
 MAX_CODE_FAILURES = 8
+MAX_SPEAKERS = 12            # labels the facilitator can keep at once
+MAX_SPEAKER_CHARS = 30
 MAX_CATCH_UP_SECONDS = 24   # when captions fall behind, hear up to this much waiting speech at once
 OUTBOX_LIMIT = 400     # messages waiting for one phone before it counts as gone (asleep, out of range)
 FAILURE_WINDOW = 600   # seconds
@@ -144,6 +146,9 @@ class Session:
         self.id = dt.datetime.now().strftime("%Y-%m-%d-%H%M%S")
         self.status = "idle"            # idle | live | drafting | reviewing | closed
         self.captions: list[tuple[str, str]] = []
+        self.who: list[str] = []        # who was speaking for each caption, as the facilitator labelled it ("" = nobody)
+        self.speakers: list[str] = []   # the facilitator's list of labels, in memory only
+        self.speaker = ""               # the label in use right now
         self.pcm = bytearray()          # only filled if the charter keeps audio
         self.minutes = ""
         self.votes: dict[str, str] = {}
@@ -152,6 +157,9 @@ class Session:
     def forget(self):
         """Erase what the charter did not ask to keep."""
         self.captions.clear()
+        self.who.clear()
+        self.speakers.clear()
+        self.speaker = ""
         self.pcm = bytearray()
         self.minutes = ""
 
@@ -260,7 +268,9 @@ class Room:
             "demo": self.demo,
             "status": s.status,
             "session_id": s.id,
-            "captions": [{"src": a, "tgt": b} for a, b in s.captions[-50:]],
+            "captions": [{"src": a, "tgt": b, "who": w}
+                         for (a, b), w in list(zip(s.captions, s.who))[-50:]],
+            "speakers": {"names": list(s.speakers), "current": s.speaker} if role == "facilitator" else None,
             "minutes": s.minutes if s.status == "reviewing" else "",
             "tally": tally(s.votes),
             "connected": len(self.clients),
@@ -345,7 +355,7 @@ class Room:
                         break
                     if self.charter.keep_audio:
                         s.pcm.extend(pcm)
-                    waiting.put_nowait(pcm)
+                    waiting.put_nowait((pcm, s.speaker))     # the label in use when this stretch ended
                 waiting.put_nowait(None)
             except asyncio.CancelledError:
                 raise
@@ -353,20 +363,24 @@ class Room:
                 waiting.put_nowait(exc)
 
         recorder = asyncio.create_task(record())
+        held = None         # a stretch by another speaker, taken off the queue while merging, captioned next
         try:
             while True:
-                item = await waiting.get()
+                item, held = (held, None) if held is not None else (await waiting.get(), None)
                 if isinstance(item, Exception):
                     raise item
                 if item is None or s.status != "live":
                     break
-                pcm = bytearray(item)
+                pcm, who = bytearray(item[0]), item[1]
                 while not waiting.empty() and len(pcm) < most:
                     more = waiting.get_nowait()
-                    if not isinstance(more, bytes):     # the end, or an error: it is always last, so put it back
+                    if not isinstance(more, tuple):     # the end, or an error: it is always last, so put it back
                         waiting.put_nowait(more)
                         break
-                    pcm += more
+                    if more[1] != who:                  # never merge two speakers into one caption
+                        held = more
+                        break
+                    pcm += more[0]
                 if audio.loudness(bytes(pcm)) < self.silence:
                     continue
                 try:
@@ -385,7 +399,8 @@ class Room:
                 if s.status != "live":
                     break
                 s.captions.append((text, translated))
-                await self.broadcast({"type": "caption", "src": text, "tgt": translated})
+                s.who.append(who)
+                await self.broadcast({"type": "caption", "src": text, "tgt": translated, "who": who})
         except Exception as exc:
             log.error("audio stopped: %s", exc)
             await self.broadcast({"type": "notice", "es": f"El audio se detuvo: {exc}",
@@ -454,11 +469,33 @@ class Room:
         await self.use_group_model(self.speech_language)
         self.stop_workshop(None, "La reunión empezó: el modelo se usa para los subtítulos.",
                            "The meeting started: the model is needed for captions.")
+        names, now = self.session.speakers, self.session.speaker
         self.session = Session()
+        self.session.speakers, self.session.speaker = names, now   # the same people usually speak again; Forget clears them
         self.session.status = "live"
         self.charter_notice = None
         self.task = asyncio.create_task(self.caption_loop())
         await self.broadcast_state()
+
+    async def set_speaker(self, name: str, add: bool = False):
+        """The facilitator says who is speaking. A new label is added to the list; "" means nobody in particular."""
+        s = self.session
+        name = " ".join(name.split())[:MAX_SPEAKER_CHARS]
+        if name and name not in s.speakers:
+            if len(s.speakers) >= MAX_SPEAKERS:
+                return
+            s.speakers.append(name)
+        if not add:
+            s.speaker = name
+        await self.broadcast_state()
+
+    async def remove_speaker(self, name: str):
+        s = self.session
+        if name in s.speakers:
+            s.speakers.remove(name)
+            if s.speaker == name:
+                s.speaker = ""
+            await self.broadcast_state()
 
     async def stop_and_draft(self):
         s = self.session
@@ -468,7 +505,7 @@ class Room:
         if self.task:
             self.task.cancel()
         await self.broadcast_state()
-        transcript = "\n".join(src for src, _ in s.captions)
+        transcript = "\n".join(f"{w}: {src}" if w else src for (src, _), w in zip(s.captions, s.who))
         speech = self.speech_language
         second = self.caption_language if self.caption_language != "none" else ("en" if speech != "en" else "es")
         if speech not in WELL_SUPPORTED:
@@ -506,7 +543,9 @@ class Room:
             approved, why_es, why_en = decide(counts, self.charter.decision)
             if approved:
                 try:
-                    receipt = self.storage.save(self.charter, s.id, s.minutes, counts, list(s.captions), bytes(s.pcm))
+                    receipt = self.storage.save(
+                        self.charter, s.id, s.minutes, counts,
+                        [(f"{w}: {a}" if w else a, b) for (a, b), w in zip(s.captions, s.who)], bytes(s.pcm))
                 except (OSError, VaultError) as exc:
                     log.error("saving failed: %s", exc)
                     await self.broadcast({"type": "notice", "es": f"No se pudo guardar: {exc}",
@@ -1136,6 +1175,10 @@ def create_app(room: Room) -> FastAPI:
                     await room.destroy_key(str(msg.get("confirm", "")), socket)
                 elif action == "set_languages":
                     await room.set_languages(str(msg.get("speech", "")), str(msg.get("captions", "")))
+                elif action == "set_speaker":
+                    await room.set_speaker(str(msg.get("name", "")), add=bool(msg.get("add")))
+                elif action == "remove_speaker":
+                    await room.remove_speaker(str(msg.get("name", "")))
                 elif action == "new_code" and room.charter.join_code:
                     room.join_code = new_join_code()
                     await room.broadcast_state()

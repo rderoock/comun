@@ -66,6 +66,7 @@ Con `--omnilingual`, Sala subtitula cualquiera de las más de 1,600 lenguas que 
 
 - Guarda una lista de palabras propias del grupo (nombres, lugares, su lengua) para los subtítulos y la traducción.
 - Un taller fuera de las reuniones: traducir, decir una carta en palabras sencillas, escribir una carta, resumir, o preguntar en una conversación seguida (los últimos doce turnos se quedan en la página, nada se guarda). Al recargar la página sigue en la sala; al cerrar la pestaña, no.
+- Quién habla: Sala no reconoce voces. Quien facilita lleva una lista corta de nombres o letras y toca a quien habla (o las teclas 1 a 9); cada subtítulo lleva la etiqueta vigente cuando terminó, y el acta y la transcripción guardada la usan. La lista vive solo en la memoria.
 - Responde preguntas sobre las actas guardadas, con las fechas de las reuniones.
 - La facilitación elige el idioma de cada reunión entre los que lista la carta, y puede grabar muestras cortas, con permiso, para medir qué tan bien escucha el modelo una lengua.
 - Con la regla `training` de la carta y el permiso de cada persona, las muestras pueden entrenar un modelo propio del grupo con Aprende Común, en otra computadora, durante la noche. El grupo vota si lo usa.

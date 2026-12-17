@@ -46,6 +46,7 @@ Empiecen con `charters/alto-riesgo.md`: solo memoria, nada se guarda, conexión 
 - Las muestras de idioma son grabaciones de voz. Se cifran con `encrypt: true`, y la carta de alto riesgo las apaga.
 - Entrenar un modelo del grupo (Aprende) significa que la computadora que entrena ve las muestras descifradas en su memoria durante una noche. Usen una de confianza, con el swap apagado; una comprometida podría copiarlas. El modelo que escribe se puede comparar con su informe en Sala, pero no revisar qué aprendió.
 - La página guarda la clave de quien facilita o el código de entrada en el almacenamiento de sesión de la pestaña, para que recargar no deje afuera a nadie. Desaparece al cerrar la pestaña, pero quien use esa pestaña abierta puede actuar como esa persona. Cierren la pestaña en un aparato compartido. La conversación del taller vive solo en la página y se envía de nuevo a la laptop con cada pregunta.
+- Las etiquetas de quién habla son lo que escribió quien facilita. Salen en los subtítulos, en el acta y en la transcripción guardada, y la lista queda en memoria hasta que se detenga el programa o se use «Olvidar todo ahora». Usen letras, no nombres, donde nombrar a alguien sea un riesgo.
 - Los teclados y el portapapeles del teléfono pueden guardar el texto del taller. Para algo delicado, usen el taller en la laptop.
 - Los modelos de voz para lenguas indígenas pueden equivocarse con mucha seguridad. Cada comunidad los prueba primero.
 

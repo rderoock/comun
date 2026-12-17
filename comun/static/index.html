@@ -91,6 +91,16 @@
       <label>Traducción <span class="en">Translation</span>
         <select id="caption-lang"></select></label>
     </div>
+    <div id="speaker-pick" class="hidden">
+      <h3>Quién habla <span class="en">/ Who is speaking</span></h3>
+      <div id="speaker-buttons" class="buttons" role="group" aria-label="Quién habla / Who is speaking"></div>
+      <form id="speaker-form" class="speaker-form">
+        <input id="speaker-input" maxlength="30" autocomplete="off" placeholder="Nombre o letra / Name or letter"
+               aria-label="Añadir a alguien que habla / Add someone who speaks">
+        <button type="submit" class="small-btn">Añadir <span class="en">/ Add</span></button>
+      </form>
+      <p class="small">Toque a quien habla; sus palabras llevan su nombre en los subtítulos y en el acta. Con las teclas 1 a 9 también. Si hay riesgo, use letras en vez de nombres. <span class="en">Tap whoever is speaking; their words carry that name in the captions and minutes. Keys 1 to 9 work too. If there is risk, use letters instead of names.</span></p>
+    </div>
     <p id="connected" class="small"></p>
     <div id="code-line" class="hidden">
       <span>Código para entrar <span class="en">/ Join code</span></span>

@@ -114,7 +114,8 @@ class LocalLLM:
             f"Write two sections in Markdown. First '## Acta ({_lang_es(source)})' "
             f"written in {_lang(source)}, then '## Minutes ({_lang(target)})' written in {_lang(target)}. "
             "Each section has three short lists: topics discussed, decisions made, and next steps with who "
-            "agreed to do them. If nothing was decided, say so."
+            "agreed to do them. If nothing was decided, say so. A line may start with a label and a colon "
+            "that names who was speaking; use those names, and never guess who said a line that has none."
         ) + glossary
         return await self._chat(system, transcript, max_tokens=1500)
 

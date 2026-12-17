@@ -66,7 +66,7 @@ See [SETUP-fedora.md](SETUP-fedora.md). This route uses the terminal for setup a
 2. **Start Sala** by one of the routes above and open the facilitator page. Keep that link private.
 3. **Phones join** the Wi-Fi, open the address and type the code. A projector or second screen can show the room page.
 4. **Read the charter aloud** (the group's rules: what is kept, for how long, who may copy it) and ask for consent. Stop if anyone objects.
-5. **Press Start and hold the meeting.** Captions appear on every phone.
+5. **Press Start and hold the meeting.** Captions appear on every phone. Sala cannot tell voices apart, and the microphone is the laptop's, so seat the laptop near whoever is speaking. If you want names on the captions, the facilitator adds names (or letters) under "Who is speaking" and taps whoever has the floor, or presses 1 to 9.
 6. **Press "End and draft minutes".** Sala drafts minutes in both languages. The group reads and votes on them.
 7. **Read the receipt** Sala shows: what was saved and what was not.
 8. **Shut down.** The stick keeps nothing unless the charter and a group drive say so.

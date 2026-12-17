@@ -287,6 +287,13 @@ input[type=file]::file-selector-button {
 
 /* Facilitator controls */
 #lang-pick { margin: 6px 0 14px; }
+#speaker-pick { margin: 6px 0 14px; }
+#speaker-buttons { margin: 8px 0; align-items: center; }
+#speaker-buttons .speaker-item { display: inline-flex; gap: 2px; }
+#speaker-buttons button[aria-pressed="true"] { outline: 3px solid var(--cal); outline-offset: 2px; font-weight: 700; }
+.speaker-form { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.speaker-form input { flex: 1 1 12rem; }
+.cap .who { font-size: 0.8em; font-weight: 700; color: var(--cal); }
 #lang-now { margin: 0 0 6px; }
 body.screen #lang-now { font-size: clamp(1rem, 1.3vw, 1.3rem); }
 #code-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 6px 0 4px; }

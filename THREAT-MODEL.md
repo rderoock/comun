@@ -46,6 +46,7 @@ Start from `charters/alto-riesgo.md`: memory only, nothing kept, encrypted conne
 - Language samples are voice recordings. They are encrypted with `encrypt: true`, and the high-risk charter turns them off.
 - Training a group model (Aprende) means the computer that trains sees the decrypted samples in memory for a night. Use one the group trusts, with swap off; a compromised one could copy them. The model it writes can be compared to its report in Sala, but not checked for what it learned.
 - The page keeps the facilitator key or the join code in the tab's session storage so a reload doesn't lock you out. It is gone when the tab closes, but anyone using the same open tab can still act as that person. Close the tab on a shared device. The workshop conversation lives only in the page and is sent back to the laptop with each question.
+- Speaker labels are what the facilitator typed. They appear in captions, in the minutes and in a saved transcript, and the list stays in memory until the program stops or "Forget everything now". Use letters, not names, where naming someone is a risk.
 - Phone keyboards and clipboards can keep workshop text. Use the workshop on the laptop for anything sensitive.
 - Speech models for Indigenous languages can be confidently wrong. Communities test them first.
 

@@ -229,3 +229,55 @@ def test_no_package_when_the_charter_carries_nothing(server):
     base = f"http://127.0.0.1:{server['port']}"
     r = httpx.post(f"{base}/api/package?key={KEY}", timeout=60)
     assert r.status_code == 400 and "carried" in r.json()["detail"]
+
+
+def test_facilitator_labels_who_speaks(server):
+    async def run():
+        port = server["port"]
+        fac, _ = await connect(port, KEY)
+        code = (await until(fac, lambda m: m["type"] == "state"))["join_code"]
+        part, _ = await connect(port, code=code)
+        first = await until(part, lambda m: m["type"] == "state")
+        assert first["speakers"] is None                     # only the facilitator sees the list
+        await fac.send(json.dumps({"action": "set_speaker", "name": "  Ana   M "}))
+        st = await until(fac, lambda m: m["type"] == "state" and m["speakers"]["current"] == "Ana M")
+        assert st["speakers"]["names"] == ["Ana M"]
+        await fac.send(json.dumps({"action": "start"}))
+        cap = await until(part, lambda m: m["type"] == "caption")
+        assert cap["who"] == "Ana M"
+        await part.send(json.dumps({"action": "set_speaker", "name": "Intruso"}))   # a participant can't
+        await fac.send(json.dumps({"action": "set_speaker", "name": "Beto"}))
+        cap = await until(part, lambda m: m["type"] == "caption" and m["who"] == "Beto")
+        late, _ = await connect(port, code=code)
+        state = await until(late, lambda m: m["type"] == "state")
+        assert {c["who"] for c in state["captions"]} <= {"Ana M", "Beto"} and "Intruso" not in json.dumps(state)
+        await fac.send(json.dumps({"action": "remove_speaker", "name": "Beto"}))
+        st = await until(fac, lambda m: m["type"] == "state" and m["speakers"]["current"] == "")
+        assert st["speakers"]["names"] == ["Ana M"]       # removing the one in use clears it
+        await fac.send(json.dumps({"action": "stop"}))
+        await until(fac, lambda m: m["type"] == "state" and m["status"] == "reviewing")
+        await fac.send(json.dumps({"action": "discard"}))
+        for w in (fac, part, late):
+            await w.close()
+    asyncio.run(run())
+
+
+def test_a_saved_transcript_carries_the_labels(server):
+    async def run():
+        fac, _ = await connect(server["port"], KEY)
+        await until(fac, lambda m: m["type"] == "state")
+        await fac.send(json.dumps({"action": "set_speaker", "name": "Carmen"}))
+        await fac.send(json.dumps({"action": "start"}))
+        for _ in range(2):
+            await until(fac, lambda m: m["type"] == "caption")
+        await fac.send(json.dumps({"action": "stop"}))
+        await until(fac, lambda m: m["type"] == "state" and m["status"] == "reviewing")
+        await fac.send(json.dumps({"action": "vote", "vote": "support"}))
+        await until(fac, lambda m: m["type"] == "tally")
+        await fac.send(json.dumps({"action": "finalize"}))
+        await until(fac, lambda m: m["type"] == "state" and m["status"] == "closed")
+        await fac.close()
+    asyncio.run(run())
+    files = list((server["dir"] / "data").rglob("transcripts/*.txt*"))
+    if files and files[0].suffix == ".txt":
+        assert files[0].read_text().startswith("Carmen: ")
