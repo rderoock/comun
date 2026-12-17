@@ -15,7 +15,8 @@ cd comun
 Then, on the host, from inside that folder:
 
 ```
-scripts/install.sh            # --omnilingual adds Mixtec, O'odham and 1,600+ other languages
+scripts/install.sh            # --omnilingual adds Mixtec, O'odham and 1,600+ other languages;
+                              # --better-speech installs the larger Whisper model (slower, more accurate)
 ```
 
 It makes a distrobox container called `comun`, builds whisper.cpp and llama.cpp, and downloads about 3 GB of models. Allow 15 to 30 minutes. If a step fails, the commands are in the script.
@@ -43,6 +44,10 @@ cd ~/comun
 5. For a projector, open `http://127.0.0.1:8000/screen` on the laptop.
 
 Read the charter aloud at the start and ask for consent. Stop if anyone objects.
+
+### A first test on your home Wi-Fi
+
+Before you rely on the hotspot, you can try a meeting with phones on the same home Wi-Fi as the laptop. Skip the hotspot, and on the host open the port with `sudo firewall-cmd --add-port=8000/tcp`. Start Sala as in step 3 and have the phones open the `Participants` address it prints, something like `http://192.168.1.20:8000/`. Captions arrive about 5 seconds late with the default speech model, and about 10 with `--better-speech`. Put the laptop close to whoever is speaking: its microphone is the only one Sala uses, and phones are not microphones.
 
 ## Higher risk
 

@@ -29,7 +29,8 @@ Las páginas se revisan con axe-core en un navegador real en cada cambio (`tests
 Una vez, con internet:
 
 ```
-scripts/install.sh            # --omnilingual agrega el mixteco, el o'odham y más de 1,600 lenguas
+scripts/install.sh            # --omnilingual agrega el mixteco, el o'odham y más de 1,600 lenguas;
+                              # --better-speech instala el Whisper más grande (más lento, más exacto)
 ```
 
 En Fedora se instala dentro de un contenedor distrobox; en Ubuntu 24.04, directamente; en un Mac usa Homebrew y Metal (ver [MAC-es.md](MAC-es.md), todavía un prototipo).
@@ -90,12 +91,13 @@ Probado en esa laptop y ese teléfono:
 
 Probado solo por las pruebas automáticas, que corren en cada cambio con modelos simulados:
 - La memoria USB sin modelos, hecha por CI y arrancada en una máquina virtual con Secure Boot.
+- Cuando se pide, una tarea de GitHub instala los modelos reales y corre una reunión con ellos, y otra hace la instalación para Mac en una máquina Mac de GitHub.
 - Todo lo demás de la página, las reglas de la carta, el guardado, el cifrado y las revisiones del modelo de amenazas.
 
 No probado todavía:
 - La memoria USB en una laptop real (con o sin modelos) y su arranque en laptops con Windows, que es para lo que sirve.
 - El punto de acceso Wi-Fi de la laptop, el de la memoria, y una reunión con más de unos pocos teléfonos.
-- Macs (`Demo.command`, `Sala.command`) y Android (Termux).
+- Macs de verdad (`Demo.command`, `Sala.command`) y Android (Termux).
 - Descargar un modelo desde la página con internet de verdad.
 - Aprende y Morral a tamaño completo (vean sus LEEME).
 - Que alguien distinto de quien la desarrolla la instale o lleve una reunión.

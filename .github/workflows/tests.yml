@@ -59,7 +59,7 @@ jobs:
       - run: pip install -r requirements.txt pytest playwright
       - run: python -m playwright install --with-deps chromium
       - run: npm install --no-save axe-core
-      - run: python -m pytest -q tests/test_accessibility.py tests/test_demo.py
+      - run: python -m pytest -q tests/test_accessibility.py tests/test_demo.py tests/test_page.py
         env:
           COMUN_AXE: ${{ github.workspace }}/node_modules/axe-core/axe.min.js
 

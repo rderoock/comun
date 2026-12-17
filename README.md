@@ -29,7 +29,8 @@ The pages are checked with axe-core in a real browser on every change (`tests/te
 Once, with internet:
 
 ```
-scripts/install.sh            # --omnilingual adds Mixtec, O'odham and 1,600+ other languages
+scripts/install.sh            # --omnilingual adds Mixtec, O'odham and 1,600+ other languages;
+                              # --better-speech installs the larger Whisper model (slower, more accurate)
 ```
 
 On Fedora it builds inside a distrobox container; on Ubuntu 24.04 it installs directly; on a Mac it uses Homebrew and Metal (see [MAC.md](MAC.md), still a prototype).
@@ -90,12 +91,13 @@ Tried, on that laptop and phone:
 
 Tried only by the automated tests, which run on every change with stand-in models:
 - The stick without models, built by CI and started in a virtual machine with Secure Boot on.
+- On request, a GitHub job installs the real models and runs a meeting through them, and another builds the Mac install on a GitHub Mac runner.
 - Everything else in the page, the charter rules, saving, encryption and the threat-model checks.
 
 Not tried at all:
 - The stick on a real laptop (with or without models), and starting it on Windows laptops, which is the point of it.
 - The laptop's own Wi-Fi hotspot, the stick's hotspot, and a meeting with more than a few phones.
-- Macs (`Demo.command`, `Sala.command`) and Android (Termux).
+- Macs on a real machine (`Demo.command`, `Sala.command`) and Android (Termux).
 - Downloading a model over the real internet from the page.
 - Aprende and Morral at full size (see their READMEs).
 - Anyone but the developer setting it up or running a meeting.

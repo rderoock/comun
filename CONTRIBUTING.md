@@ -1,6 +1,6 @@
 # Contributing / Cómo contribuir
 
-Común is three tools: Sala (this repo), [Aprende](https://github.com/rderoock/aprende) and [Morral](https://github.com/rderoock/morral).
+Común is a set of tools: Sala (this repo), [Aprende](https://github.com/rderoock/aprende), [Morral](https://github.com/rderoock/morral) and, as an early prototype, Enseña ([Serambi](https://github.com/rderoock/serambi)).
 
 **Who decides.** Today one maintainer, Roberto de Roock, decides what is merged. As partner sites start using Común, each site's facilitators will review changes that affect their charters, and a change that weakens a site's charter or consent rules needs that site's agreement. This file will change as that happens.
 
