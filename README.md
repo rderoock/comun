@@ -66,7 +66,7 @@ If you try one of these, please open an issue and say what worked and what did n
 
 ## Común
 
-Sala is one of the Común tools, community-held AI on devices people already own: [Aprende](https://github.com/rderoock/aprende) trains a group's own speech model, [Morral](https://github.com/rderoock/morral) is an offline assistant for one person on Tails, and Enseña ([Serambi](https://github.com/rderoock/serambi), a prototype) is for learning a language from the people who speak it. Project site: https://rderoock.github.io/proyecto-comun/
+Sala is one of the Común tools, community-held AI on devices people already own: [Aprende](https://github.com/rderoock/aprende) trains a group's own speech model, [Morral](https://github.com/rderoock/morral) is an offline assistant for one person on Tails, and [Enseña](https://github.com/rderoock/ensena) (a prototype) is for learning a language from the people who speak it. Project site: https://rderoock.github.io/proyecto-comun/
 
 ## For the person setting it up
 

@@ -66,7 +66,7 @@ Si prueban alguna de estas cosas, abran un issue y cuenten qué funcionó y qué
 
 ## Común
 
-Sala es una de las herramientas de Común, inteligencia artificial en manos de la comunidad, en aparatos que la gente ya tiene: [Aprende](https://github.com/rderoock/aprende) entrena un modelo de voz propio del grupo, [Morral](https://github.com/rderoock/morral) es un asistente sin internet para una persona en Tails, y Enseña ([Serambi](https://github.com/rderoock/serambi), un prototipo) es para aprender una lengua con quienes la hablan. Sitio del proyecto: https://rderoock.github.io/proyecto-comun/
+Sala es una de las herramientas de Común, inteligencia artificial en manos de la comunidad, en aparatos que la gente ya tiene: [Aprende](https://github.com/rderoock/aprende) entrena un modelo de voz propio del grupo, [Morral](https://github.com/rderoock/morral) es un asistente sin internet para una persona en Tails, y [Enseña](https://github.com/rderoock/ensena) (un prototipo) es para aprender una lengua con quienes la hablan. Sitio del proyecto: https://rderoock.github.io/proyecto-comun/
 
 ## Para quien lo instala
 
